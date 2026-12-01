@@ -1,0 +1,27 @@
+PROMPT TEST VISUAL — tempel PERSIS ke Claude Code DAN Gemini CLI/Antigravity (prompt sama = test adil)
+================================================================================================
+
+Pakai skill bang-motion. Buat motion graphic ala Spotify Wrapped dari file data.json
+di folder ini (SEMUA angka di data.json adalah DUMMY untuk test visual).
+
+Buat HANYA Beat 2 (Total Karyawan) dan Beat 7 (Sistem Baru) dari brief.md,
+total ±22 detik, 16:9, stage 1920x1080, output satu file index.html.
+
+ATURAN WAJIB — supaya data final nanti tinggal diganti, bukan dibangun ulang:
+1. Semua angka, persen, nama, dan teks headline WAJIB dibaca dari SATU objek
+   const DATA = { ... } di bagian paling atas <script>. Dilarang hardcode angka
+   atau nama di tengah HTML/CSS/timeline.
+2. Count-up, tinggi bar chart, dan isi donut/podium WAJIB dihitung dari DATA
+   (persen dinormalisasi dari nilai), bukan angka mati.
+3. Semua gambar WAJIB dirujuk dari folder assets/ dengan nama file persis
+   kontrak di assets/README-ASSETS.md. Kalau file belum ada, tampilkan blok
+   warna + label nama filenya sebagai placeholder — jangan generate gambar
+   pengganti dan jangan pakai URL gambar dari internet.
+4. Musik dari assets/audio/musik-utama.mp3 bila ada; bila belum ada, video
+   tetap jalan tanpa audio.
+5. Warna: pakai palette color-block berani ala Spotify Wrapped sebagai
+   placeholder dan tulis palette sebagai variabel CSS di :root — warna brand
+   resmi akan diganti belakangan dari variabel itu saja.
+6. Selesai: tampilkan cara membuka index.html dan daftar persis bagian mana
+   yang harus diedit saat data final masuk (harusnya hanya objek DATA,
+   variabel :root, dan isi folder assets/).

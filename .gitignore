@@ -1,0 +1,7 @@
+*.zip
+node_modules/
+frames/
+export-frames/
+*.mp4
+.DS_Store
+Thumbs.db

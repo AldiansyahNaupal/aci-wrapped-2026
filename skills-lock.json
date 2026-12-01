@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "bang-motion": {
+      "source": "bangtutorial/bang-motion",
+      "commit": "c1aa65e921c970d858705fcb4a53a8294d1a4131",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "c83f81593fa6a25c8949b2ab95d8ef5c31da61e60a6d238902e6d1c8c8a2b8f4"
+    }
+  }
+}

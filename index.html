@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>ACI Wrapped 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+:root{
+  --ink:#191414; --paper:#FFFFFF;
+  --coral:#FF6437; --violet:#A056FF; --yellow:#FFC864;
+  --blue:#2D9CDB; --pink:#EB5C8E; --green:#1ED760;
+  --font:"Poppins","Montserrat","DM Sans",system-ui,sans-serif;
+  --t-hero-number:440px; --t-hero-word:200px; --t-setup:64px;
+  --t-list:68px; --t-label:32px; --t-min:24px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%;
+  background: var(--ink);
+  overflow: hidden;
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+#loader-gate {
+  position: fixed; inset: 0;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font);
+  font-size: 48px; font-weight: 700;
+  z-index: 80;
+}
+
+#stage {
+  position: fixed; left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform: translate(-50%, -50%) scale(1);
+  overflow: hidden;
+  background: var(--ink);
+  perspective: 1400px;
+}
+#world {
+  position: absolute; inset: 0;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+
+/* Scene containers — visibility (BUKAN display:none) agar bitmap foto tetap panas di GPU */
+.scene {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.scene.is-active {
+  visibility: visible;
+  pointer-events: auto;
+}
+.scene:not(.is-active),
+.scene:not(.is-active) * {
+  visibility: hidden !important;
+}
+
+/* 3 Lapis Parallax Depth (far 0.4x, mid 1.0x, near 1.5x) */
+.layer-far, .layer-mid, .layer-near {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.layer-far  { z-index: 1; }
+.layer-mid  { z-index: 4; transform-style: preserve-3d; }
+.layer-near { z-index: 7; transform-style: preserve-3d; }
+
+/* Latar datar per scene */
+#sc1  { background: var(--violet); }
+#sc2  { background: var(--coral); }
+#sc3  { background: var(--yellow); }
+#sc4  { background: var(--blue); }
+#sc5  { background: var(--ink); }
+#sc6  { background: var(--pink); }
+#sc7  { background: var(--green); }
+#sc8  { background: var(--yellow); }
+#sc9  { background: var(--violet); }
+#sc10 { background: var(--coral); }
+#sc11 { background: var(--blue); }
+#sc12 { background: var(--ink); }
+
+.bg-pattern {
+  position: absolute; inset: -120px;
+  pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden;
+}
+.bg-pat-row {
+  font-family: var(--font);
+  font-weight: 900;
+  line-height: 0.85;
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: 300px;
+  opacity: 0.13;
+}
+#sc2 .bg-pat-row { font-size: 360px; opacity: 0.14; }
+#sc5 .bg-pat-row, #sc12 .bg-pat-row { color: var(--paper); opacity: 0.08; }
+
+.mask-box { overflow: hidden; }
+.mask-inner { display: inline-block; }
+
+/* Angka Hero Extruded 3D */
+.extrude-wrap {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+.extrude-layer {
+  position: absolute;
+  left: 0; top: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.extrude-face {
+  position: relative;
+  display: inline-block;
+}
+
+.sticker-svg {
+  position: absolute;
+  overflow: visible;
+  filter: drop-shadow(12px 12px 0 var(--ink));
+  visibility: hidden;
+  pointer-events: none;
+}
+.doodle-svg {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.doodle-path {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Foto 3D Card: border putih stiker + ketebalan tepi hard berlapis (zero blur) */
+.photo-stamp {
+  position: absolute;
+  border: 10px solid var(--paper);
+  background: var(--ink);
+  box-shadow: 4px 4px 0 var(--paper), 8px 8px 0 var(--ink), 12px 12px 0 var(--ink), 16px 16px 0 var(--ink);
+  overflow: hidden;
+  visibility: hidden;
+}
+.photo-stamp img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.asset-fallback {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--t-min);
+  font-weight: 700;
+}
+
+/* === SCENE 1: OPENING === */
+#s1-logo-box {
+  position: absolute; left: 96px; top: 88px;
+  width: 150px; height: 150px;
+  background: var(--paper);
+  border: 8px solid var(--ink);
+  box-shadow: 12px 12px 0 var(--ink);
+  overflow: hidden;
+  visibility: hidden;
+}
+#s1-logo-box img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.75); display: block; }
+#s1-setup-wrap { position: absolute; left: 96px; top: 290px; }
+#s1-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
+#s1-hero-wrap { position: absolute; left: 96px; top: 390px; }
+#s1-hero { font-size: 220px; font-weight: 900; line-height: 0.92; letter-spacing: -0.03em; color: var(--ink); display: inline-block; visibility: hidden; }
+#s1-year { font-size: 220px; font-weight: 900; line-height: 0.92; color: var(--yellow); display: inline-block; visibility: hidden; margin-left: 28px; font-variant-numeric: tabular-nums; }
+#s1-pill { position: absolute; left: 96px; top: 690px; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 18px 44px; font-size: var(--t-label); font-weight: 700; visibility: hidden; }
+
+/* Lipatan stiker untuk Transisi E: Sticker Peel */
+#peel-flap {
+  position: absolute;
+  right: -200px; top: -200px;
+  width: 2400px; height: 1800px;
+  background: var(--paper);
+  border-left: 16px solid var(--ink);
+  transform-origin: 0% 100%;
+  visibility: hidden;
+  z-index: 32;
+  pointer-events: none;
+}
+
+/* === SCENE 2: TOTAL KARYAWAN === */
+#s2-setup-wrap { position: absolute; left: 96px; top: 80px; }
+#s2-setup { font-size: var(--t-setup); font-weight: 700; line-height: 1.1; color: var(--ink); letter-spacing: -0.02em; }
+#dd-exclaim { left: 1042px; top: 58px; width: 64px; height: 92px; }
+#s2-hero-wrap { position: absolute; left: 96px; top: 285px; padding: 0 54px 30px 0; }
+#s2-hero-num {
+  font-size: var(--t-hero-number); font-weight: 900; line-height: 0.88;
+  color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: 0.06em;
+  transform-origin: 0% 80%; display: inline-block;
+}
+#s2-pill {
+  position: absolute; left: 96px; top: 724px;
+  background: var(--paper); color: var(--ink);
+  border-radius: 999px; padding: 18px 46px;
+  font-size: var(--t-label); font-weight: 700; line-height: 1.15;
+  visibility: hidden;
+}
+.pill-target { position: relative; display: inline-block; }
+#dd-circle { position: absolute; left: -18px; top: -14px; width: calc(100% + 36px); height: calc(100% + 28px); overflow: visible; pointer-events: none; }
+#dd-squiggle { left: 108px; top: 822px; width: 340px; height: 32px; }
+#dd-arrow { left: 1118px; top: 455px; width: 195px; height: 130px; }
+#s2-eq {
+  position: absolute; left: 96px; top: 892px;
+  width: 370px; height: 108px;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; align-items: end;
+}
+.eq-slot { height: 100%; overflow: hidden; display: flex; align-items: flex-end; }
+.eq-bar { width: 100%; height: 100%; background: var(--ink); transform-origin: 50% 100%; }
+.eq-slot:nth-child(odd) .eq-bar { background: var(--paper); }
+#st-team { left: 1410px; top: 58px; width: 410px; height: 280px; }
+#st-star { left: 1150px; top: 115px; width: 210px; height: 210px; }
+#s2-photo-frame { left: 1370px; top: 390px; width: 440px; height: 295px; }
+#s2-photo-frame img { object-position: center 25%; }
+
+/* Pin Badge 3D Koin 2-Sisi (parent perspective: 900px; tidak pakai filter di preserve-3d parent) */
+#badge-pin-wrap {
+  position: absolute; left: 1570px; top: 750px;
+  width: 244px; height: 244px;
+  perspective: 900px;
+  pointer-events: none;
+}
+#pin-echo {
+  position: absolute; inset: 12px;
+  border-radius: 50%; border: 8px solid var(--paper);
+  visibility: hidden;
+}
+#pin-coin {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  visibility: hidden;
+}
+.coin-face {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  backface-visibility: hidden;
+}
+#badge-pin-front { transform: translateZ(6px); }
+#badge-pin-mid   { position: absolute; inset: 10px; border-radius: 50%; background: var(--ink); transform: translateZ(0px); }
+#badge-pin-back  { transform: rotateY(180deg) translateZ(6px); }
+
+#s2-confetti { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.conf-piece { position: absolute; left: 560px; top: 520px; visibility: hidden; }
+
+/* === SCENE 3: KARYAWAN BARU === */
+#s3-setup-wrap { position: absolute; left: 96px; top: 80px; }
+#s3-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
+#s3-hero-wrap { position: absolute; left: 96px; top: 210px; padding: 0 54px 30px 0; }
+#s3-hero-num { font-size: var(--t-hero-number); font-weight: 900; line-height: 0.88; color: var(--ink); font-variant-numeric: tabular-nums; display: inline-block; }
+#s3-pill { position: absolute; left: 96px; top: 645px; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 18px 44px; font-size: var(--t-label); font-weight: 700; visibility: hidden; }
+#s3-bars { position: absolute; left: 96px; top: 775px; width: 900px; height: 215px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; align-items: end; }
+.s3-m-slot { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 10px; }
+.s3-m-wrap { width: 100%; height: 165px; overflow: hidden; display: flex; align-items: flex-end; }
+.s3-m-fill { width: 100%; background: var(--ink); transform-origin: 50% 100%; }
+.s3-m-slot.is-peak .s3-m-fill { background: var(--coral); }
+.s3-m-lbl { font-size: var(--t-min); font-weight: 700; color: var(--ink); }
+#s3-photo-1 { left: 1120px; top: 130px; width: 680px; height: 420px; }
+#s3-photo-2 { left: 1220px; top: 590px; width: 580px; height: 370px; }
+
+/* === SCENE 4: GENERASI === */
+#s4-setup-wrap { position: absolute; left: 96px; top: 80px; }
+#s4-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
+#s4-hero { position: absolute; left: 96px; top: 170px; font-size: var(--t-hero-word); font-weight: 900; line-height: 0.94; color: var(--ink); visibility: hidden; }
+#s4-donut { position: absolute; left: 130px; top: 430px; width: 520px; height: 520px; overflow: visible; }
+#s4-legend { position: absolute; left: 760px; top: 450px; width: 1040px; display: flex; flex-direction: column; gap: 26px; }
+.s4-leg-row { display: flex; align-items: center; gap: 24px; padding: 18px 28px; background: var(--paper); border: 6px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); visibility: hidden; }
+.s4-leg-dot { width: 34px; height: 34px; border: 4px solid var(--ink); flex-shrink: 0; }
+.s4-leg-name { font-size: 46px; font-weight: 900; color: var(--ink); }
+.s4-leg-pct { margin-left: auto; font-size: 54px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* === SCENE 5: MASA KERJA TERLAMA === */
+#s5-setup-wrap { position: absolute; left: 96px; top: 80px; }
+#s5-setup { font-size: var(--t-setup); font-weight: 700; color: var(--paper); }
+#s5-hero-wrap { position: absolute; left: 96px; top: 210px; padding: 0 54px 30px 0; }
+#s5-hero-num { font-size: var(--t-hero-number); font-weight: 900; line-height: 0.88; color: var(--yellow); font-variant-numeric: tabular-nums; display: inline-block; }
+#s5-pill { position: absolute; left: 96px; top: 700px; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 18px 44px; font-size: var(--t-label); font-weight: 700; visibility: hidden; }
+#s5-nama { position: absolute; left: 96px; top: 810px; font-size: 48px; font-weight: 700; color: var(--paper); visibility: hidden; }
+#s5-photo { left: 1140px; top: 150px; width: 670px; height: 780px; }
+#s5-photo img { object-position: center 20%; }
+
+/* === SCENE 6: TRAINING & KEGIATAN === */
+#s6-setup-wrap { position: absolute; left: 96px; top: 80px; }
+#s6-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
+#s6-stats { position: absolute; left: 96px; top: 220px; width: 880px; display: flex; flex-direction: column; gap: 36px; }
+.s6-stat-box { background: var(--paper); border: 8px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); padding: 24px 36px; display: flex; align-items: baseline; justify-content: space-between; visibility: hidden; }
+.s6-stat-num { font-size: 112px; font-weight: 900; line-height: 0.95; color: var(--ink); font-variant-numeric: tabular-nums; }
+.s6-stat-lbl { font-size: 44px; font-weight: 700; color: var(--ink); }
+#s6-photo-1 { left: 1060px; top: 120px; width: 380px; height: 270px; }
+#s6-photo-2 { left: 1470px; top: 120px; width: 350px; height: 270px; }
+#s6-photo-3 { left: 1060px; top: 430px; width: 380px; height: 270px; }
+#s6-photo-4 { left: 1470px; top: 430px; width: 350px; height: 480px; }
+
+/* === SCENE 7: SISTEM BARU === */
+#s7-head-group { position: absolute; left: 96px; top: 80px; right: 96px; transform-origin: 0% 0%; }
+#s7-setup-wrap { margin-bottom: 12px; }
+#s7-setup { font-size: var(--t-setup); font-weight: 700; line-height: 1.1; color: var(--ink); letter-spacing: -0.02em; }
+.s7-hero-line { position: relative; display: inline-block; }
+#s7-hero-word { font-size: var(--t-hero-word); font-weight: 900; line-height: 0.94; letter-spacing: -0.03em; color: var(--ink); transform-origin: 0% 50%; display: inline-block; visibility: hidden; }
+#dd-underline { position: relative; display: block; width: 620px; height: 24px; margin-top: 6px; overflow: visible; pointer-events: none; }
+#badge-baru {
+  position: absolute; right: -96px; top: -18px;
+  background: var(--yellow); color: var(--ink);
+  border: 6px solid var(--paper); box-shadow: 10px 10px 0 var(--ink);
+  padding: 10px 30px; font-size: 36px; font-weight: 900; letter-spacing: 0.04em;
+  transform: rotate(-8deg); visibility: hidden;
+}
+#s7-list { position: absolute; left: 0; right: 0; top: 230px; height: 665px; display: flex; flex-direction: column; }
+.s7-row { height: 133px; padding: 0 96px; display: flex; align-items: center; gap: 28px; position: relative; }
+.s7-row.is-band { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.s7-chip { width: 96px; height: 96px; flex-shrink: 0; overflow: visible; filter: drop-shadow(10px 10px 0 var(--ink)); visibility: hidden; }
+.s7-text-mask { overflow: hidden; flex: 1; min-width: 0; }
+.s7-row-inner { width: 100%; display: flex; align-items: baseline; }
+.s7-num { font-size: 90px; font-weight: 900; line-height: 1; color: var(--paper); font-variant-numeric: tabular-nums; min-width: 138px; flex-shrink: 0; display: inline-block; transform-origin: 0% 60%; }
+.s7-name { font-size: var(--t-list); font-weight: 900; line-height: 1.05; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+.s7-impact { font-size: var(--t-label); font-weight: 400; line-height: 1.2; color: var(--ink); margin-left: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s7-thumb { margin-left: auto; align-self: center; width: 160px; height: 96px; border: 5px solid var(--paper); background: var(--ink); overflow: hidden; flex-shrink: 0; visibility: hidden; }
+.s7-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#s7-install-wrap { position: absolute; left: 96px; top: 916px; height: 70px; overflow: hidden; }
+#s7-install { height: 70px; display: flex; align-items: center; gap: 24px; }
+#s7-install-progress { display: flex; align-items: center; gap: 20px; }
+.install-label { font-size: 26px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.install-track { width: 360px; height: 24px; background: color-mix(in srgb, var(--ink) 16%, transparent); border: 4px solid var(--ink); overflow: hidden; }
+.install-fill { width: 100%; height: 100%; background: var(--paper); transform-origin: 0% 50%; }
+#s7-install-done { display: none; align-items: center; gap: 18px; }
+.done-badge { width: 58px; height: 58px; border-radius: 50%; background: var(--yellow); border: 5px solid var(--paper); box-shadow: 6px 6px 0 var(--ink); display: flex; align-items: center; justify-content: center; }
+#dd-check { width: 38px; height: 38px; overflow: visible; }
+.done-text { font-size: 32px; font-weight: 900; color: var(--ink); }
+.sparkle-svg { position: absolute; overflow: visible; pointer-events: none; visibility: hidden; }
+.sparkle-svg .doodle-path { fill: var(--yellow); }
+#dd-sparkle-2 .doodle-path { fill: var(--paper); }
+#dd-sparkle-1 { left: 530px; top: 912px; width: 64px; height: 64px; }
+#dd-sparkle-2 { left: 1710px; top: 68px; width: 78px; height: 78px; }
+#dd-sparkle-3 { left: 1785px; top: 910px; width: 58px; height: 58px; }
+#s7-marquee { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: var(--ink); color: var(--paper); display: flex; align-items: center; overflow: hidden; }
+#s7-marquee-track { white-space: nowrap; font-size: 28px; font-weight: 700; letter-spacing: 0.02em; }
+
+/* === SCENE 8: MENU FAVORIT === */
+#s8-setup-wrap { position: absolute; left: 96px; top: 80px; }
+#s8-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
+#s8-hero { position: absolute; left: 96px; top: 170px; font-size: 136px; font-weight: 900; line-height: 0.96; color: var(--ink); visibility: hidden; }
+#s8-podium { position: absolute; left: 96px; bottom: 80px; width: 1020px; height: 560px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: end; }
+.s8-pod { background: var(--paper); border: 8px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transform-origin: 50% 100%; visibility: hidden; }
+.s8-pod-rank { font-size: 86px; font-weight: 900; color: var(--coral); line-height: 0.9; }
+.s8-pod-pct { font-size: 72px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+.s8-pod-name { font-size: 34px; font-weight: 700; color: var(--ink); }
+#s8-photo { left: 1180px; top: 240px; width: 640px; height: 640px; }
+
+/* === SCENE 9: JUMAT BUGAR === */
+#s9-setup-wrap { position: absolute; left: 96px; top: 80px; }
+#s9-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
+#s9-hero-wrap { position: absolute; left: 96px; top: 190px; padding: 0 54px 30px 0; }
+#s9-hero-num { font-size: 300px; font-weight: 900; line-height: 0.88; color: var(--paper); font-variant-numeric: tabular-nums; visibility: hidden; display: inline-block; }
+#s9-pill { position: absolute; left: 96px; top: 495px; background: var(--yellow); color: var(--ink); border: 6px solid var(--ink); border-radius: 999px; padding: 16px 38px; font-size: var(--t-label); font-weight: 900; visibility: hidden; }
+#s9-cal { position: absolute; left: 96px; top: 610px; width: 760px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px; }
+.s9-dot { height: 54px; background: var(--ink); border: 4px solid var(--ink); visibility: hidden; }
+#s9-photo-1 { left: 960px; top: 120px; width: 420px; height: 420px; }
+#s9-photo-2 { left: 1420px; top: 120px; width: 400px; height: 420px; }
+#s9-photo-3 { left: 960px; top: 580px; width: 860px; height: 400px; }
+
+/* === SCENE 10: EVENT TERBESAR === */
+#s10-setup-wrap { position: absolute; left: 96px; top: 80px; }
+#s10-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
+#s10-hero { position: absolute; left: 96px; top: 190px; font-size: 164px; font-weight: 900; line-height: 0.94; color: var(--ink); max-width: 820px; visibility: hidden; }
+#s10-pill { position: absolute; left: 96px; top: 570px; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 20px 44px; font-size: 42px; font-weight: 900; visibility: hidden; }
+#s10-photo { left: 960px; top: 140px; width: 860px; height: 780px; }
+
+/* === SCENE 11: REKAP SUPERLATIF === */
+#s11-setup-wrap { position: absolute; left: 96px; top: 80px; }
+#s11-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
+#s11-split { position: absolute; left: 96px; top: 240px; width: 1728px; height: 340px; display: flex; border: 10px solid var(--ink); box-shadow: 16px 16px 0 var(--ink); overflow: hidden; }
+.s11-side { display: flex; flex-direction: column; justify-content: center; padding: 0 56px; overflow: hidden; }
+#s11-kopi { background: var(--yellow); color: var(--ink); }
+#s11-teh { background: var(--paper); color: var(--ink); border-left: 10px solid var(--ink); }
+.s11-pct { font-size: 148px; font-weight: 900; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.s11-lbl { font-size: 46px; font-weight: 900; }
+#s11-jargon { position: absolute; left: 96px; top: 680px; background: var(--ink); color: var(--paper); padding: 28px 52px; font-size: 64px; font-weight: 900; visibility: hidden; }
+
+/* === SCENE 12: CLOSING === */
+#s12-logo { position: absolute; left: 96px; top: 100px; width: 190px; height: 190px; background: var(--paper); border: 8px solid var(--yellow); box-shadow: 14px 14px 0 var(--coral); overflow: hidden; visibility: hidden; }
+#s12-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.75); display: block; }
+#s12-hero-wrap { position: absolute; left: 96px; top: 340px; }
+#s12-hero { font-size: 168px; font-weight: 900; line-height: 0.95; color: var(--paper); visibility: hidden; }
+#s12-sub { position: absolute; left: 96px; top: 720px; font-size: 64px; font-weight: 700; color: var(--yellow); visibility: hidden; }
+
+/* Wipe Cincin / Hyperloop (Transisi D) */
+#ring-wipe {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 2400px; height: 2400px;
+  margin: -1200px 0 0 -1200px;
+  border-radius: 50%;
+  border: 520px solid var(--yellow);
+  box-shadow: inset 0 0 0 40px var(--ink), 0 0 0 40px var(--ink);
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 35;
+}
+
+@keyframes grainSteps {
+  0%   { background-position: 0px 0px; }
+  25%  { background-position: -32px 18px; }
+  50%  { background-position: 24px -28px; }
+  75%  { background-position: -18px -22px; }
+  100% { background-position: 14px 30px; }
+}
+#grain {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  z-index: 40;
+  background-repeat: repeat;
+  animation: grainSteps 0.75s steps(8) infinite;
+}
+#grain.is-off { display: none; }
+
+#ui {
+  position: fixed; left: 50%; bottom: 20px;
+  transform: translateX(-50%);
+  display: none; align-items: center; gap: 12px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 2px solid var(--paper);
+  font-family: var(--font);
+  font-size: var(--t-min);
+  font-weight: 700;
+  color: var(--paper);
+  z-index: 60;
+}
+#ui.on { display: flex; }
+#ui button {
+  background: var(--coral); color: var(--ink);
+  border: none; padding: 6px 14px;
+  border-radius: 999px; font: inherit; cursor: pointer;
+}
+#scrub { width: 320px; accent-color: var(--green); }
+#clock { font-variant-numeric: tabular-nums; min-width: 7ch; text-align: right; }
+</style>
+</head>
+<body>
+
+<div id="loader-gate">memuat…</div>
+
+<div id="stage">
+  <div id="world">
+    <!-- BEAT 1: OPENING -->
+    <section class="scene" id="sc1">
+      <div class="layer-far"><div class="bg-pattern" id="s1-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div id="s1-logo-box"></div>
+        <div class="mask-box" id="s1-setup-wrap"><div class="mask-inner" id="s1-setup"></div></div>
+        <div id="s1-hero-wrap"><span id="s1-hero"></span><span id="s1-year"></span></div>
+      </div>
+      <div class="layer-near"><div id="s1-pill"></div></div>
+      <div id="peel-flap"></div>
+    </section>
+
+    <!-- BEAT 2: TOTAL KARYAWAN -->
+    <section class="scene" id="sc2">
+      <div class="layer-far"><div class="bg-pattern" id="s2-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div class="mask-box" id="s2-setup-wrap"><div class="mask-inner" id="s2-setup"></div></div>
+        <div class="mask-box" id="s2-hero-wrap"><div class="mask-inner"><span id="s2-hero-num"></span></div></div>
+        <div id="s2-eq"></div>
+        <div class="photo-stamp" id="s2-photo-frame"></div>
+      </div>
+      <div class="layer-near">
+        <svg class="doodle-svg" id="dd-exclaim" viewBox="0 0 64 92">
+          <path class="doodle-path" stroke="var(--yellow)" d="M36 8 C30 28 28 44 26 60"/>
+          <path class="doodle-path" stroke="var(--yellow)" d="M25 76 C27 76 28 79 25 80 C22 80 22 76 25 76"/>
+        </svg>
+        <div id="s2-pill">
+          <span id="s2-pill-pre"></span>
+          <span class="pill-target">
+            <span id="s2-pill-target"></span>
+            <svg id="dd-circle" viewBox="0 0 220 76" preserveAspectRatio="none">
+              <path class="doodle-path" stroke="var(--coral)" d="M22 44 C18 16 74 6 142 10 C196 13 212 36 196 54 C178 72 62 72 24 54 C4 44 12 22 46 14 C86 6 154 8 186 22"/>
+            </svg>
+          </span>
+        </div>
+        <svg class="doodle-svg" id="dd-squiggle" viewBox="0 0 340 32">
+          <path class="doodle-path" stroke="var(--paper)" d="M8 18 Q28 4 48 18 T88 18 T128 18 T168 18 T208 18 T248 18 T288 18 T328 18"/>
+        </svg>
+        <svg class="doodle-svg" id="dd-arrow" viewBox="0 0 195 130">
+          <path class="doodle-path" stroke="var(--paper)" d="M180 20 C135 8 72 28 24 88"/>
+          <path class="doodle-path" stroke="var(--paper)" d="M58 84 L20 92 L26 52"/>
+        </svg>
+        <svg class="sticker-svg" id="st-team" viewBox="0 0 410 280">
+          <path fill="var(--paper)" stroke="var(--paper)" stroke-width="20" stroke-linejoin="round" d="M44 224 L28 156 L58 86 L124 44 L208 32 L292 46 L354 92 L380 162 L364 228 Z"/>
+          <path fill="none" stroke="var(--coral)" stroke-width="8" stroke-linecap="round" d="M62 66 L44 42 M205 26 L205 8 M348 68 L368 44"/>
+          <path fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" d="M86 150 L60 102 M116 150 L132 106"/>
+          <rect x="78" y="138" width="46" height="82" rx="18" fill="var(--violet)" stroke="var(--ink)" stroke-width="7"/>
+          <circle cx="101" cy="108" r="24" fill="var(--yellow)" stroke="var(--ink)" stroke-width="7"/>
+          <path fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" d="M158 134 L138 78 M194 134 L212 76"/>
+          <rect x="148" y="122" width="54" height="98" rx="20" fill="var(--blue)" stroke="var(--ink)" stroke-width="7"/>
+          <circle cx="175" cy="90" r="26" fill="var(--pink)" stroke="var(--ink)" stroke-width="7"/>
+          <path fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" d="M234 138 L216 84 M270 138 L292 80"/>
+          <rect x="224" y="126" width="54" height="94" rx="20" fill="var(--yellow)" stroke="var(--ink)" stroke-width="7"/>
+          <circle cx="251" cy="94" r="25" fill="var(--green)" stroke="var(--ink)" stroke-width="7"/>
+          <path fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" d="M306 152 L288 104 M336 152 L358 100"/>
+          <rect x="298" y="140" width="46" height="80" rx="18" fill="var(--pink)" stroke="var(--ink)" stroke-width="7"/>
+          <circle cx="321" cy="110" r="23" fill="var(--paper)" stroke="var(--ink)" stroke-width="7"/>
+        </svg>
+        <svg class="sticker-svg" id="st-star" viewBox="0 0 210 210">
+          <path fill="var(--paper)" stroke="var(--paper)" stroke-width="24" stroke-linejoin="round" d="M105 22 L129 73 L185 80 L144 119 L155 174 L105 147 L55 174 L66 119 L25 80 L81 73 Z"/>
+          <path fill="var(--yellow)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" d="M105 22 L129 73 L185 80 L144 119 L155 174 L105 147 L55 174 L66 119 L25 80 L81 73 Z"/>
+          <circle cx="90" cy="100" r="6" fill="var(--ink)"/><circle cx="120" cy="100" r="6" fill="var(--ink)"/>
+          <path fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" d="M92 118 Q105 130 118 118"/>
+        </svg>
+        <!-- Pin Badge 3D Koin 2-Sisi -->
+        <div id="badge-pin-wrap">
+          <div id="pin-echo"></div>
+          <div id="pin-coin">
+            <div id="badge-pin-mid"></div>
+            <svg class="coin-face" id="badge-pin-front" viewBox="0 0 244 244">
+              <defs><path id="pin-ring-path" d="M122,122 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+              <circle cx="122" cy="122" r="110" fill="var(--yellow)" stroke="var(--paper)" stroke-width="12"/>
+              <circle cx="122" cy="122" r="98" fill="none" stroke="var(--ink)" stroke-width="5"/>
+              <circle cx="122" cy="122" r="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/>
+              <text font-family="var(--font)" font-weight="900" font-size="24" fill="var(--ink)" letter-spacing="3.5">
+                <textPath href="#pin-ring-path" startOffset="2%">ACI • 2026 • ACI • 2026 • </textPath>
+              </text>
+              <path fill="var(--coral)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"
+                    d="M122 80 L132 106 L160 108 L138 125 L146 152 L122 137 L98 152 L106 125 L84 108 L112 106 Z"/>
+            </svg>
+            <svg class="coin-face" id="badge-pin-back" viewBox="0 0 244 244">
+              <circle cx="122" cy="122" r="110" fill="var(--coral)" stroke="var(--paper)" stroke-width="12"/>
+              <circle cx="122" cy="122" r="96" fill="none" stroke="var(--ink)" stroke-width="6"/>
+              <path fill="var(--yellow)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"
+                    d="M122 48 L143 96 L195 101 L156 135 L168 186 L122 159 L76 186 L88 135 L49 101 L101 96 Z"/>
+            </svg>
+          </div>
+        </div>
+        <div id="s2-confetti"></div>
+      </div>
+    </section>
+
+    <!-- BEAT 3: KARYAWAN BARU -->
+    <section class="scene" id="sc3">
+      <div class="layer-far"><div class="bg-pattern" id="s3-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div class="mask-box" id="s3-setup-wrap"><div class="mask-inner" id="s3-setup"></div></div>
+        <div class="mask-box" id="s3-hero-wrap"><div class="mask-inner"><span id="s3-hero-num"></span></div></div>
+        <div id="s3-bars"></div>
+        <div class="photo-stamp" id="s3-photo-1"></div>
+        <div class="photo-stamp" id="s3-photo-2"></div>
+      </div>
+      <div class="layer-near"><div id="s3-pill"></div></div>
+    </section>
+
+    <!-- BEAT 4: GENERASI -->
+    <section class="scene" id="sc4">
+      <div class="layer-far"><div class="bg-pattern" id="s4-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div class="mask-box" id="s4-setup-wrap"><div class="mask-inner" id="s4-setup"></div></div>
+        <div id="s4-hero"></div>
+        <svg id="s4-donut" viewBox="0 0 520 520"></svg>
+        <div id="s4-legend"></div>
+      </div>
+      <div class="layer-near"></div>
+    </section>
+
+    <!-- BEAT 5: MASA KERJA TERLAMA -->
+    <section class="scene" id="sc5">
+      <div class="layer-far"><div class="bg-pattern" id="s5-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div class="mask-box" id="s5-setup-wrap"><div class="mask-inner" id="s5-setup"></div></div>
+        <div class="mask-box" id="s5-hero-wrap"><div class="mask-inner"><span id="s5-hero-num"></span></div></div>
+        <div class="photo-stamp" id="s5-photo"></div>
+      </div>
+      <div class="layer-near"><div id="s5-pill"></div><div id="s5-nama"></div></div>
+    </section>
+
+    <!-- BEAT 6: TRAINING & KEGIATAN -->
+    <section class="scene" id="sc6">
+      <div class="layer-far"><div class="bg-pattern" id="s6-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div class="mask-box" id="s6-setup-wrap"><div class="mask-inner" id="s6-setup"></div></div>
+        <div id="s6-stats"></div>
+        <div class="photo-stamp" id="s6-photo-1"></div>
+        <div class="photo-stamp" id="s6-photo-2"></div>
+        <div class="photo-stamp" id="s6-photo-3"></div>
+        <div class="photo-stamp" id="s6-photo-4"></div>
+      </div>
+      <div class="layer-near"></div>
+    </section>
+
+    <!-- BEAT 7: SISTEM BARU -->
+    <section class="scene" id="sc7">
+      <div class="layer-far"><div class="bg-pattern" id="s7-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div id="s7-head-group">
+          <div class="mask-box" id="s7-setup-wrap"><div class="mask-inner" id="s7-setup"></div></div>
+          <div class="s7-hero-line">
+            <span id="s7-hero-word"></span>
+            <div id="badge-baru">BARU</div>
+          </div>
+          <svg id="dd-underline" viewBox="0 0 620 24">
+            <path class="doodle-path" stroke="var(--paper)" d="M8 14 C160 4 380 22 612 9"/>
+          </svg>
+        </div>
+        <div id="s7-list"></div>
+      </div>
+      <div class="layer-near">
+        <div id="s7-install-wrap">
+          <div id="s7-install">
+            <div id="s7-install-progress">
+              <span class="install-label">memasang sistem…</span>
+              <div class="install-track"><div class="install-fill" id="install-fill"></div></div>
+            </div>
+            <div id="s7-install-done">
+              <div class="done-badge">
+                <svg id="dd-check" viewBox="0 0 38 38"><path class="doodle-path" stroke="var(--ink)" d="M7 20 L16 29 L32 9"/></svg>
+              </div>
+              <span class="done-text">semua sistem nyala</span>
+            </div>
+          </div>
+        </div>
+        <svg class="sparkle-svg" id="dd-sparkle-1" viewBox="0 0 64 64"><path class="doodle-path" stroke="var(--yellow)" d="M32 6 L37 27 L58 32 L37 37 L32 58 L27 37 L6 32 L27 27 Z"/></svg>
+        <svg class="sparkle-svg" id="dd-sparkle-2" viewBox="0 0 78 78"><path class="doodle-path" stroke="var(--paper)" d="M39 8 L45 33 L70 39 L45 45 L39 70 L33 45 L8 39 L33 33 Z"/></svg>
+        <svg class="sparkle-svg" id="dd-sparkle-3" viewBox="0 0 58 58"><path class="doodle-path" stroke="var(--yellow)" d="M29 6 L33 25 L52 29 L33 33 L29 52 L25 33 L6 29 L25 25 Z"/></svg>
+        <div id="s7-marquee"><div id="s7-marquee-track"></div></div>
+      </div>
+    </section>
+
+    <!-- BEAT 8: MENU FAVORIT -->
+    <section class="scene" id="sc8">
+      <div class="layer-far"><div class="bg-pattern" id="s8-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div class="mask-box" id="s8-setup-wrap"><div class="mask-inner" id="s8-setup"></div></div>
+        <div id="s8-hero"></div>
+        <div id="s8-podium"></div>
+        <div class="photo-stamp" id="s8-photo"></div>
+      </div>
+      <div class="layer-near"></div>
+    </section>
+
+    <!-- BEAT 9: JUMAT BUGAR -->
+    <section class="scene" id="sc9">
+      <div class="layer-far"><div class="bg-pattern" id="s9-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div class="mask-box" id="s9-setup-wrap"><div class="mask-inner" id="s9-setup"></div></div>
+        <div id="s9-hero-wrap"><span id="s9-hero-num"></span></div>
+        <div id="s9-cal"></div>
+        <div class="photo-stamp" id="s9-photo-1"></div>
+        <div class="photo-stamp" id="s9-photo-2"></div>
+        <div class="photo-stamp" id="s9-photo-3"></div>
+      </div>
+      <div class="layer-near"><div id="s9-pill"></div></div>
+    </section>
+
+    <!-- BEAT 10: EVENT TERBESAR -->
+    <section class="scene" id="sc10">
+      <div class="layer-far"><div class="bg-pattern" id="s10-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div class="mask-box" id="s10-setup-wrap"><div class="mask-inner" id="s10-setup"></div></div>
+        <div id="s10-hero"></div>
+        <div class="photo-stamp" id="s10-photo"></div>
+      </div>
+      <div class="layer-near"><div id="s10-pill"></div></div>
+    </section>
+
+    <!-- BEAT 11: REKAP SUPERLATIF -->
+    <section class="scene" id="sc11">
+      <div class="layer-far"><div class="bg-pattern" id="s11-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div class="mask-box" id="s11-setup-wrap"><div class="mask-inner" id="s11-setup"></div></div>
+        <div id="s11-split">
+          <div class="s11-side" id="s11-kopi"></div>
+          <div class="s11-side" id="s11-teh"></div>
+        </div>
+      </div>
+      <div class="layer-near"><div id="s11-jargon"></div></div>
+    </section>
+
+    <!-- BEAT 12: CLOSING -->
+    <section class="scene" id="sc12">
+      <div class="layer-far"><div class="bg-pattern" id="s12-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div id="s12-logo"></div>
+        <div id="s12-hero-wrap"><div id="s12-hero"></div></div>
+      </div>
+      <div class="layer-near"><div id="s12-sub"></div></div>
+    </section>
+  </div>
+
+  <div id="ring-wipe"></div>
+</div>
+
+<div id="grain"></div>
+
+<div id="ui">
+  <button id="btn-restart">Ulang</button>
+  <input id="scrub" type="range" min="0" max="1000" value="0">
+  <span id="clock">0.00s</span>
+</div>
+
+<audio id="bgm" src="assets/audio/musik-utama.mp3" preload="auto"></audio>
+
+<script>
+/* ============================================================================
+   1. SATU OBJEK DATA (Salin dari data.json — ganti dengan data FINAL di sini)
+   ============================================================================ */
+const DATA = {
+  "_peringatan": "SELURUH angka di file ini DUMMY untuk test animasi di Claude/Gemini. BUKAN data asli. Ganti dengan kolom FINAL dari Template_Data_ACI_Wrapped_2026.xlsx sebelum produksi.",
+  "project": {
+    "judul": "ACI Wrapped 2026",
+    "scope": "ACI saja (satu entitas) — DIPUTUSKAN user 1 Des 2026",
+    "format": "16:9 1920x1080",
+    "durasi_detik_target": 120,
+    "voice_over": false,
+    "musik": "1 track instrumental upbeat BPM 110-130 (isi judul setelah dipilih)",
+    "engine": "bang-motion (skill) via Claude Code / Gemini CLI / Antigravity",
+    "mcp_diperlukan": false
+  },
+  "totalKaryawan": 248,
+  "divisi": [96, 58, 42, 31, 21, 72],
+  "karyawanBaruBulanan": [2, 3, 2, 4, 3, 5, 4, 3, 6, 2, 2, 1],
+  "sistemBaru": [
+    { "nama": "GLPI", "dampak": "tiket & aset rapi dalam 1 tempat", "gambar": "assets/sistem/sistem-1.jpg" },
+    { "nama": "Paperless-ngx", "dampak": "arsip legal digital", "gambar": "assets/sistem/sistem-2.jpg" },
+    { "nama": "PenMark", "dampak": "tanda tangan digital", "gambar": "assets/sistem/sistem-3.jpg" },
+    { "nama": "Kaspersky", "dampak": "endpoint terpusat", "gambar": "assets/sistem/sistem-4.jpg" },
+    { "nama": "Jaringan baru", "dampak": "Wi-Fi area baru nyala", "gambar": "assets/sistem/sistem-5.jpg" }
+  ],
+  "menuTop3": [
+    { "nama": "Nasi Rendang", "persen": 38 },
+    { "nama": "Ayam Bakar", "persen": 27 },
+    { "nama": "Soto Betawi", "persen": 19 }
+  ],
+  "kopiTeh": { "kopi": 64, "teh": 36, "jargon": "Gas teruuus!" },
+  "copy": {
+    "scene2": { "setup": "Tahun ini, keluarga ACI jadi", "label": "orang. satu tim.", "foto": "assets/foto/grup-besar.jpg" },
+    "scene3": { "setup": "Tahun ini ada", "label": "wajah baru bergabung" },
+    "scene7": { "setup": "Tahun ini kalian pindah ke", "heroSatuan": "sistem baru" }
+  },
+  "assets": {
+    "logo": "assets/logo/logo-aci.png",
+    "foto": [
+      "assets/foto/grup-besar.jpg",
+      "assets/foto/onboarding-1.jpg",
+      "assets/foto/onboarding-2.jpg",
+      "assets/foto/masa-kerja-terlama.jpg",
+      "assets/foto/training-1.jpg",
+      "assets/foto/training-2.jpg",
+      "assets/foto/training-3.jpg",
+      "assets/foto/top-learner.jpg",
+      "assets/foto/menu-1.jpg",
+      "assets/foto/jumat-bugar-1.jpg",
+      "assets/foto/jumat-bugar-2.jpg",
+      "assets/foto/jumat-bugar-3.jpg",
+      "assets/foto/event-terbesar-1.jpg"
+    ],
+    "sistem": [
+      "assets/sistem/sistem-1.jpg",
+      "assets/sistem/sistem-2.jpg",
+      "assets/sistem/sistem-3.jpg",
+      "assets/sistem/sistem-4.jpg",
+      "assets/sistem/sistem-5.jpg"
+    ]
+  },
+  "beats": [
+    { "beat": 1, "segmen": "Opening", "durasi_detik": 8, "headline": "WRAPPED 2026", "visual": "kinetic typography, color-block", "aset": ["logo"] },
+    { "beat": 2, "segmen": "Total Karyawan", "durasi_detik": 10, "headline": "KITA SEKARANG 248 ORANG", "nilai": 248, "satuan": "orang", "visual": "count-up angka raksasa + bar per divisi", "field_id": "TK-01" },
+    { "beat": 3, "segmen": "Karyawan Baru", "durasi_detik": 10, "headline": "37 WAJAH BARU BERGABUNG", "nilai": 37, "satuan": "orang", "visual": "count-up + grafik batang per bulan", "field_id": "KB-01" },
+    { "beat": 4, "segmen": "Generasi", "durasi_detik": 12, "headline": "SATU KANTOR, 4 GENERASI", "breakdown_persen": { "Gen Z": 46, "Milenial": 38, "Gen X": 13, "Boomer": 3 }, "visual": "donut chart animasi", "field_id": "GN-01..GN-04" },
+    { "beat": 5, "segmen": "Masa Kerja Terlama", "durasi_detik": 10, "headline": "17 TAHUN — SATU ORANG, SATU LOYALITAS", "nilai": 17, "satuan": "tahun", "nama": "[NAMA — WAJIB IZIN]", "visual": "angka raksasa lalu foto fade-in pelan", "field_id": "MK-01..MK-03" },
+    { "beat": 6, "segmen": "Training & Kegiatan", "durasi_detik": 12, "headline": "24 TRAINING • 68 JAM • 410 PESERTA", "nilai": { "sesi": 24, "jam": 68, "peserta": 410 }, "visual": "tiga count-up berurutan", "field_id": "TR-01..TR-03" },
+    { "beat": 7, "segmen": "Sistem Baru", "durasi_detik": 12, "headline": "5 SISTEM BARU HIDUP TAHUN INI", "nilai": 5, "satuan": "sistem", "daftar_kandidat_contoh": ["GLPI", "Paperless-ngx / DMS", "PenMark", "Kaspersky", "Jaringan area baru"], "visual": "kartu sistem muncul satu-satu + angka dampak", "field_id": "SB-01..SB-06" },
+    { "beat": 8, "segmen": "Menu Favorit", "durasi_detik": 8, "headline": "JUARA MAKAN SIANG: [MENU #1]", "top3_persen": { "menu_1": 38, "menu_2": 27, "menu_3": 19 }, "responden": 86, "visual": "podium Top 3", "field_id": "MN-01..MN-04" },
+    { "beat": 9, "segmen": "Jumat Bugar", "durasi_detik": 10, "headline": "HARI PALING DITUNGGU: JUMAT — 34 KALI KITA BUGAR BARENG", "nilai": 34, "satuan": "sesi", "visual": "kalender Jumat menyala satu-satu + count-up", "field_id": "JB-01" },
+    { "beat": 10, "segmen": "Event Terbesar", "durasi_detik": 10, "headline": "MOMEN TERBESAR: [NAMA EVENT]", "nilai": 215, "satuan": "peserta", "visual": "full-bleed foto event + angka di atas foto", "field_id": "EV-01..EV-02" },
+    { "beat": 11, "segmen": "Rekap Superlatif", "durasi_detik": 8, "headline": "KOPI 64% — TEH 36%", "visual": "fun fact kilat bergantian", "field_id": "FN-01..FN-03" },
+    { "beat": 12, "segmen": "Closing", "durasi_detik": 10, "headline": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027", "visual": "teks penutup + logo lockup", "aset": ["logo"] }
+  ]
+};
+
+/* ============================================================================
+   2. PETA BEAT AUDIO LENGKAP (Salinan utuh dari beats.json)
+   ============================================================================ */
+const BEATS = {
+  "file_audio": "assets/audio/musik-utama.mp3",
+  "bpm_estimasi": 117.5,
+  "beats_detik": [
+    1.068, 1.579, 2.067, 2.577, 3.065, 3.576, 4.087, 4.574, 5.062, 5.573, 6.084, 6.571,
+    7.059, 7.57, 8.081, 8.568, 9.056, 9.567, 10.077, 10.565, 11.076, 11.587, 12.074, 12.562,
+    13.073, 13.584, 14.071, 14.559, 15.07, 15.581, 16.068, 16.556, 17.067, 17.578, 18.065, 18.553,
+    19.064, 19.574, 20.062, 20.55, 21.06, 21.571, 22.059, 22.547, 23.057, 23.568, 24.056, 24.567,
+    25.054, 25.565, 26.053, 26.564, 27.051, 27.562, 28.05, 28.561, 29.048, 29.559, 30.07, 30.557,
+    31.068, 31.556, 32.067, 32.578, 33.065, 33.576, 34.064, 34.551, 35.062, 35.573, 36.061, 36.548,
+    37.059, 37.57, 38.058, 38.568, 39.056, 39.567, 40.054, 40.565, 41.053, 41.564, 42.051, 42.562,
+    43.073, 43.561, 44.071, 44.559, 45.07, 45.558, 46.068, 46.556, 47.067, 47.554, 48.065, 48.553,
+    49.064, 49.575, 50.062, 50.55, 51.061, 51.572, 52.059, 52.57, 53.058, 53.568, 54.056, 54.567,
+    55.055, 55.565, 56.053, 56.564, 57.051, 57.562, 58.073, 58.561, 59.072, 59.559, 60.07, 60.558,
+    61.068, 61.556, 62.067, 62.555, 63.065, 63.576, 64.064, 64.575, 65.062, 65.573, 66.084, 66.572,
+    67.059, 67.57, 68.081, 68.569, 69.079, 69.567, 70.078, 70.565, 71.076, 71.564, 72.075, 72.562,
+    73.073, 73.584, 74.072, 74.559, 75.07, 75.581, 76.069, 76.556, 77.067, 77.578, 78.089, 78.576,
+    79.064, 79.575, 80.062, 80.573, 81.061, 81.572, 82.059, 82.57, 83.058, 83.569, 84.056, 84.567,
+    85.055, 85.566, 86.053, 86.564, 87.052, 87.562, 88.073, 88.561, 89.072, 89.559, 90.07, 90.558,
+    91.069, 91.556, 92.067, 92.555, 93.066, 93.553, 94.064, 94.552, 95.062, 95.573, 96.061, 96.572,
+    97.059, 97.57, 98.058, 98.569, 99.056, 99.567, 100.055, 100.566, 101.053, 101.564, 102.052, 102.563,
+    103.073, 103.561, 104.072, 104.559, 105.07, 105.558, 106.069, 106.556, 107.067, 107.578, 108.066, 108.553,
+    109.064, 109.575, 110.063, 110.55, 111.061, 111.572, 112.06, 112.57, 113.081, 113.569, 114.08, 114.567,
+    115.078, 115.589, 116.1, 116.587, 117.075, 117.586, 118.073, 118.561, 119.072
+  ],
+  "downbeats_detik": [
+    1.068, 3.065, 5.062, 7.059, 9.056, 11.076, 13.073, 15.07, 17.067, 19.064, 21.06, 23.057,
+    25.054, 27.051, 29.048, 31.068, 33.065, 35.062, 37.059, 39.056, 41.053, 43.073, 45.07, 47.067,
+    49.064, 51.061, 53.058, 55.055, 57.051, 59.072, 61.068, 63.065, 65.062, 67.059, 69.079, 71.076,
+    73.073, 75.07, 77.067, 79.064, 81.061, 83.058, 85.055, 87.052, 89.072, 91.069, 93.066, 95.062,
+    97.059, 99.056, 101.053, 103.073, 105.07, 107.067, 109.064, 111.061, 113.081, 115.078, 117.075, 119.072
+  ],
+  "snap_scene": [
+    { "beat": 1,  "judul": "WRAPPED 2026", "snap_downbeat": [0.0, 7.059] },
+    { "beat": 2,  "judul": "KITA SEKARANG 248 ORANG", "snap_downbeat": [7.059, 17.067] },
+    { "beat": 3,  "judul": "37 WAJAH BARU BERGABUNG", "snap_downbeat": [17.067, 27.051] },
+    { "beat": 4,  "judul": "SATU KANTOR, 4 GENERASI", "snap_downbeat": [27.051, 39.056] },
+    { "beat": 5,  "judul": "17 TAHUN — SATU ORANG, SATU LOYALITAS", "snap_downbeat": [39.056, 49.064] },
+    { "beat": 6,  "judul": "24 TRAINING • 68 JAM • 410 PESERTA", "snap_downbeat": [49.064, 61.068] },
+    { "beat": 7,  "judul": "5 SISTEM BARU HIDUP TAHUN INI", "snap_downbeat": [61.068, 73.073] },
+    { "beat": 8,  "judul": "JUARA MAKAN SIANG: [MENU #1]", "snap_downbeat": [73.073, 81.061] },
+    { "beat": 9,  "judul": "HARI PALING DITUNGGU: JUMAT — 34 KALI KITA BUGAR BARENG", "snap_downbeat": [81.061, 91.069] },
+    { "beat": 10, "judul": "MOMEN TERBESAR: [NAMA EVENT]", "snap_downbeat": [91.069, 101.053] },
+    { "beat": 11, "judul": "KOPI 64% — TEH 36%", "snap_downbeat": [101.053, 109.064] },
+    { "beat": 12, "judul": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027", "snap_downbeat": [109.064, 119.072] }
+  ]
+};
+
+/* ============================================================================
+   3. KONSTANTA 3D, EXTRUDE BUILDER, & PRELOAD/DECODE ASET
+   ============================================================================ */
+const W = 1920, H = 1080;
+const EXTRUDE_LAYERS = 6; // 6 lapis extrude 3D (ringan & bebas stutter)
+const $ = (s, r = document) => r.querySelector(s);
+const Q = new URLSearchParams(location.search);
+const DURATION = BEATS.snap_scene[BEATS.snap_scene.length - 1].snap_downbeat[1]; // 119.072
+
+gsap.ticker.lagSmoothing(0);
+
+const PRELOAD_ASSETS = [
+  DATA.assets.logo,
+  ...DATA.assets.foto,
+  ...DATA.assets.sistem
+];
+const PRELOADED_IMAGES = [];
+const DOM_MOUNTED_IMGS = [];
+
+function mountAssetImg(container, src, altText) {
+  const img = document.createElement('img');
+  img.decoding = 'async';
+  img.src = src;
+  img.alt = altText || src;
+  img.onerror = () => {
+    container.innerHTML = `<div class="asset-fallback">${src}</div>`;
+  };
+  container.appendChild(img);
+  DOM_MOUNTED_IMGS.push(img);
+  return img;
+}
+
+function mountExtrudeNum(el, initialText, bgToken) {
+  el.classList.add('extrude-wrap');
+  el.textContent = '';
+  const layers = [];
+  const extrudeColor = `color-mix(in srgb, var(${bgToken}) 46%, var(--ink))`;
+  for (let i = EXTRUDE_LAYERS; i >= 1; i--) {
+    const sp = document.createElement('span');
+    sp.className = 'extrude-layer';
+    sp.textContent = initialText;
+    sp.style.color = extrudeColor;
+    sp.style.transform = `translate3d(${i * 2}px, ${i * 2}px, ${-i}px)`;
+    el.appendChild(sp);
+    layers.push(sp);
+  }
+  const face = document.createElement('span');
+  face.className = 'extrude-face';
+  face.textContent = initialText;
+  el.appendChild(face);
+  return { el, spans: [...layers, face] };
+}
+
+function setExtrudeText(handle, txt) {
+  for (let i = 0; i < handle.spans.length; i++) {
+    handle.spans[i].textContent = txt;
+  }
+}
+
+function preloadAndDecodeAll() {
+  const jobs = PRELOAD_ASSETS.map(src => new Promise(resolve => {
+    const img = new Image();
+    img.src = src;
+    PRELOADED_IMAGES.push(img);
+    const done = () => resolve(src);
+    if (typeof img.decode === 'function') {
+      img.decode().then(done).catch(() => {
+        if (img.complete) done();
+        else { img.onload = done; img.onerror = done; }
+      });
+    } else {
+      img.onload = done; img.onerror = done;
+    }
+  }));
+  return Promise.all(jobs);
+}
+
+function decodeMountedDomImages() {
+  return Promise.all(DOM_MOUNTED_IMGS.map(img => (typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve())));
+}
+
+function waitAudioReady(audioEl) {
+  if (Q.has('clean') || Q.has('t')) return Promise.resolve();
+  return new Promise(resolve => {
+    if (audioEl.readyState >= 2) return resolve();
+    const fin = () => {
+      audioEl.removeEventListener('canplay', fin);
+      audioEl.removeEventListener('loadeddata', fin);
+      audioEl.removeEventListener('error', fin);
+      resolve();
+    };
+    audioEl.addEventListener('canplay', fin);
+    audioEl.addEventListener('loadeddata', fin);
+    audioEl.addEventListener('error', fin);
+    setTimeout(fin, 1500);
+  });
+}
+
+function initGrainTile() {
+  const grainEl = $('#grain');
+  if (Q.has('nograin')) { grainEl.classList.add('is-off'); return; }
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 128;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(128, 128);
+  let seed = 424242;
+  for (let i = 0; i < img.data.length; i += 4) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const v = (seed >>> 24) & 255;
+    img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v; img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  grainEl.style.backgroundImage = `url(${c.toDataURL()})`;
+}
+initGrainTile();
+
+const CONFETTI_SPEC = [
+  [-420,-340,18,25,'--yellow',0], [-360,-280,14,-40,'--paper',1], [-290,-380,20,65,'--violet',0],
+  [-210,-310,15,-18,'--blue',1], [-120,-390,19,82,'--pink',0], [-30,-330,13,12,'--yellow',1],
+  [60,-395,20,-55,'--paper',0], [160,-320,16,35,'--green',1], [260,-375,18,-72,'--violet',0],
+  [350,-290,14,48,'--yellow',1], [440,-340,20,-22,'--paper',0], [510,-230,16,74,'--blue',1],
+  [-460,-140,17,-62,'--green',0], [-390,-60,13,30,'--pink',1], [-450,80,19,-34,'--yellow',0],
+  [-380,170,15,58,'--paper',1], [-260,220,20,-48,'--violet',0], [-140,260,14,18,'--blue',1],
+  [-20,245,18,-80,'--yellow',0], [110,270,16,42,'--paper',1], [230,235,20,-26,'--pink',0],
+  [340,190,15,64,'--green',1], [450,120,18,-50,'--yellow',0], [530,20,14,22,'--violet',1],
+  [540,-100,20,-68,'--paper',0], [420,-180,16,15,'--blue',1], [290,-220,13,88,'--pink',0],
+  [180,-190,19,-32,'--yellow',1], [40,-210,15,54,'--violet',0], [-90,-195,18,-15,'--paper',1],
+  [-220,-180,14,70,'--green',0], [-320,-120,20,-45,'--blue',1], [150,140,12,38,'--yellow',0],
+  [-180,135,13,-76,'--pink',1], [310,60,16,28,'--paper',0], [-340,20,15,-58,'--violet',1]
+];
+
+const CHIP_SVGS = [
+  `<svg class="s7-chip" viewBox="0 0 96 96"><rect x="6" y="6" width="84" height="84" rx="18" fill="var(--yellow)" stroke="var(--paper)" stroke-width="8"/><path fill="var(--coral)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" d="M20 30 H76 V42 A6 6 0 0 0 76 54 V66 H20 V54 A6 6 0 0 0 20 42 Z"/><circle cx="48" cy="40" r="3.5" fill="var(--ink)"/><circle cx="48" cy="49" r="3.5" fill="var(--ink)"/><circle cx="48" cy="58" r="3.5" fill="var(--ink)"/></svg>`,
+  `<svg class="s7-chip" viewBox="0 0 96 96"><rect x="6" y="6" width="84" height="84" rx="18" fill="var(--pink)" stroke="var(--paper)" stroke-width="8"/><rect x="28" y="22" width="40" height="24" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/><path fill="var(--yellow)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" d="M18 32 H42 L48 39 H78 V72 H18 Z"/></svg>`,
+  `<svg class="s7-chip" viewBox="0 0 96 96"><rect x="6" y="6" width="84" height="84" rx="18" fill="var(--blue)" stroke="var(--paper)" stroke-width="8"/><rect x="22" y="22" width="42" height="52" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/><path fill="none" stroke="var(--coral)" stroke-width="5" stroke-linecap="round" d="M30 58 Q38 48 46 58 T56 56"/><path fill="var(--yellow)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" d="M66 20 L78 32 L52 58 L38 60 L40 46 Z"/></svg>`,
+  `<svg class="s7-chip" viewBox="0 0 96 96"><rect x="6" y="6" width="84" height="84" rx="18" fill="var(--violet)" stroke="var(--paper)" stroke-width="8"/><path fill="var(--yellow)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" d="M48 18 L74 28 V48 C74 64 48 78 48 78 C48 78 22 64 22 48 V28 Z"/><path fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M36 48 L45 57 L62 39"/></svg>`,
+  `<svg class="s7-chip" viewBox="0 0 96 96"><rect x="6" y="6" width="84" height="84" rx="18" fill="var(--coral)" stroke="var(--paper)" stroke-width="8"/><path fill="var(--ink)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" d="M48 42 L34 76 H62 Z"/><circle cx="48" cy="38" r="8" fill="var(--yellow)" stroke="var(--ink)" stroke-width="4"/><path fill="none" stroke="var(--paper)" stroke-width="6" stroke-linecap="round" d="M32 28 Q48 16 64 28"/><path fill="none" stroke="var(--paper)" stroke-width="6" stroke-linecap="round" d="M23 20 Q48 4 73 20"/></svg>`
+];
+
+/* ============================================================================
+   4. POPULASI DOM & ANGKA EXTRUDED
+   ============================================================================ */
+function fillPattern(sel, word) {
+  const box = $(sel), rows = [];
+  for (let r = 0; r < 4; r++) {
+    const row = document.createElement('div');
+    row.className = 'bg-pat-row';
+    row.textContent = Array(5).fill(word).join(' · ');
+    box.appendChild(row);
+    rows.push(row);
+  }
+  return rows;
+}
+const patByScene = [
+  fillPattern('#s1-bg-pattern', 'ACI 2026'),
+  fillPattern('#s2-bg-pattern', String(DATA.totalKaryawan)),
+  fillPattern('#s3-bg-pattern', String(DATA.beats[2].nilai)),
+  fillPattern('#s4-bg-pattern', '4 GENERASI'),
+  fillPattern('#s5-bg-pattern', `${DATA.beats[4].nilai} TAHUN`),
+  fillPattern('#s6-bg-pattern', `${DATA.beats[5].nilai.sesi} TRAINING`),
+  fillPattern('#s7-bg-pattern', `${DATA.sistemBaru.length} ${DATA.copy.scene7.heroSatuan}`),
+  fillPattern('#s8-bg-pattern', DATA.menuTop3[0].nama),
+  fillPattern('#s9-bg-pattern', 'JUMAT BUGAR'),
+  fillPattern('#s10-bg-pattern', 'ACI 2026'),
+  fillPattern('#s11-bg-pattern', 'KOPI 64%'),
+  fillPattern('#s12-bg-pattern', '2027')
+];
+
+// Scene 1
+mountAssetImg($('#s1-logo-box'), DATA.assets.logo, 'Logo ACI');
+$('#s1-setup').textContent = DATA.project.judul;
+$('#s1-hero').textContent = 'Wrapped';
+$('#s1-year').textContent = '2026';
+$('#s1-pill').textContent = '1 Jan – 31 Des 2026';
+
+// Scene 2
+$('#s2-setup').textContent = DATA.copy.scene2.setup;
+const s2Extrude = mountExtrudeNum($('#s2-hero-num'), '0', '--coral');
+const pillParts = DATA.copy.scene2.label.split('satu tim.');
+$('#s2-pill-pre').textContent = pillParts[0] || '';
+$('#s2-pill-target').textContent = 'satu tim.';
+mountAssetImg($('#s2-photo-frame'), DATA.copy.scene2.foto, 'Foto Grup ACI');
+const eqVals = DATA.divisi.slice(0, 6);
+const maxEq = Math.max(...eqVals, 1);
+const eqFinalScales = eqVals.map(v => Math.max(0.24, +(v / maxEq).toFixed(2)));
+const eqBars = eqVals.map(() => {
+  const slot = document.createElement('div'); slot.className = 'eq-slot';
+  const bar = document.createElement('div'); bar.className = 'eq-bar';
+  slot.appendChild(bar); $('#s2-eq').appendChild(slot); return bar;
+});
+const confEls = CONFETTI_SPEC.map(([dx, dy, size, rot, colorVar, shape]) => {
+  const el = document.createElement('div'); el.className = 'conf-piece';
+  el.style.width = `${size}px`; el.style.height = `${shape === 1 ? Math.round(size * 0.6) : size}px`;
+  el.style.background = `var(${colorVar})`; el.style.borderRadius = shape === 0 ? '50%' : '2px';
+  $('#s2-confetti').appendChild(el); return { el, dx, dy, rot };
+});
+
+// Scene 3
+$('#s3-setup').textContent = DATA.copy.scene3.setup;
+const s3Extrude = mountExtrudeNum($('#s3-hero-num'), '0', '--yellow');
+$('#s3-pill').textContent = DATA.copy.scene3.label;
+mountAssetImg($('#s3-photo-1'), DATA.assets.foto[1], 'Onboarding 1');
+mountAssetImg($('#s3-photo-2'), DATA.assets.foto[2], 'Onboarding 2');
+const mNames = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+const maxM = Math.max(...DATA.karyawanBaruBulanan, 1);
+const s3BarEls = DATA.karyawanBaruBulanan.map((val, i) => {
+  const slot = document.createElement('div'); slot.className = 's3-m-slot' + (val === maxM ? ' is-peak' : '');
+  const wrap = document.createElement('div'); wrap.className = 's3-m-wrap';
+  const fill = document.createElement('div'); fill.className = 's3-m-fill';
+  fill.style.height = `${Math.max(16, Math.round((val / maxM) * 100))}%`;
+  const lbl = document.createElement('span'); lbl.className = 's3-m-lbl'; lbl.textContent = mNames[i];
+  wrap.appendChild(fill); slot.append(wrap, lbl); $('#s3-bars').appendChild(slot); return fill;
+});
+
+// Scene 4
+$('#s4-setup').textContent = 'Satu kantor,';
+$('#s4-hero').textContent = '4 generasi';
+const genData = DATA.beats[3].breakdown_persen;
+const genColors = ['--yellow', '--pink', '--paper', '--coral'];
+const svgNS = 'http://www.w3.org/2000/svg';
+const rDonut = 180, circDonut = 2 * Math.PI * rDonut;
+let accPct = 0;
+const s4LegRows = Object.keys(genData).map((k, idx) => {
+  const pct = genData[k], segLen = (pct / 100) * circDonut;
+  const c = document.createElementNS(svgNS, 'circle');
+  c.setAttribute('cx', '260'); c.setAttribute('cy', '260'); c.setAttribute('r', String(rDonut));
+  c.setAttribute('fill', 'none'); c.setAttribute('stroke', `var(${genColors[idx]})`);
+  c.setAttribute('stroke-width', '110'); c.setAttribute('stroke-dasharray', `${segLen} ${circDonut}`);
+  c.setAttribute('stroke-dashoffset', String(-accPct * circDonut / 100));
+  c.setAttribute('transform', 'rotate(-90 260 260)');
+  $('#s4-donut').appendChild(c); accPct += pct;
+  const row = document.createElement('div'); row.className = 's4-leg-row';
+  row.innerHTML = `<span class="s4-leg-dot" style="background:var(${genColors[idx]})"></span><span class="s4-leg-name">${k}</span><span class="s4-leg-pct">${pct}%</span>`;
+  $('#s4-legend').appendChild(row); return row;
+});
+
+// Scene 5
+$('#s5-setup').textContent = 'Masa kerja terlama';
+const s5Extrude = mountExtrudeNum($('#s5-hero-num'), '0', '--violet');
+$('#s5-pill').textContent = 'tahun — satu orang, satu loyalitas';
+$('#s5-nama').textContent = DATA.beats[4].nama;
+mountAssetImg($('#s5-photo'), DATA.assets.foto[3], 'Masa Kerja Terlama');
+
+// Scene 6
+$('#s6-setup').textContent = 'Terus belajar bersama';
+const s6Vals = DATA.beats[5].nilai;
+const s6Cards = [{ val: s6Vals.sesi, lbl: 'training' }, { val: s6Vals.jam, lbl: 'jam belajar' }, { val: s6Vals.peserta, lbl: 'peserta' }].map(item => {
+  const box = document.createElement('div'); box.className = 's6-stat-box';
+  const num = document.createElement('span'); num.className = 's6-stat-num'; num.textContent = '0';
+  const lbl = document.createElement('span'); lbl.className = 's6-stat-lbl'; lbl.textContent = item.lbl;
+  box.append(num, lbl); $('#s6-stats').appendChild(box); return { box, num, target: item.val };
+});
+mountAssetImg($('#s6-photo-1'), DATA.assets.foto[4], 'Training 1');
+mountAssetImg($('#s6-photo-2'), DATA.assets.foto[5], 'Training 2');
+mountAssetImg($('#s6-photo-3'), DATA.assets.foto[6], 'Training 3');
+mountAssetImg($('#s6-photo-4'), DATA.assets.foto[7], 'Top Learner');
+
+// Scene 7
+const s7HeroText = `${DATA.sistemBaru.length} ${DATA.copy.scene7.heroSatuan}`;
+$('#s7-setup').textContent = DATA.copy.scene7.setup;
+$('#s7-hero-word').textContent = s7HeroText;
+$('#s7-marquee-track').textContent = Array(14).fill(`${DATA.copy.scene7.heroSatuan} • `).join('');
+const chipRotations = [-6, 5, -4, 7, -5];
+const s7Rows = DATA.sistemBaru.map((sys, idx) => {
+  const row = document.createElement('div'); row.className = 's7-row' + (idx % 2 === 1 ? ' is-band' : '');
+  const chipWrap = document.createElement('div'); chipWrap.innerHTML = CHIP_SVGS[idx % CHIP_SVGS.length];
+  const chip = chipWrap.firstElementChild;
+  const mask = document.createElement('div'); mask.className = 's7-text-mask';
+  const inner = document.createElement('div'); inner.className = 's7-row-inner';
+  const num = document.createElement('span'); num.className = 's7-num'; num.textContent = String(idx + 1).padStart(2, '0');
+  const name = document.createElement('span'); name.className = 's7-name'; name.textContent = sys.nama;
+  const impact = document.createElement('span'); impact.className = 's7-impact'; impact.textContent = `— ${sys.dampak}`;
+  const thumb = document.createElement('div'); thumb.className = 's7-thumb';
+  mountAssetImg(thumb, sys.gambar, sys.nama);
+  inner.append(num, name, impact, thumb); mask.appendChild(inner); row.append(chip, mask);
+  $('#s7-list').appendChild(row);
+  return { row, chip, chipRot: chipRotations[idx], inner, num, thumb };
+});
+
+// Scene 8
+$('#s8-setup').textContent = 'Juara makan siang';
+$('#s8-hero').textContent = DATA.menuTop3[0].nama;
+const s8PodEls = [1, 0, 2].map((idx, colIdx) => {
+  const m = DATA.menuTop3[idx];
+  const el = document.createElement('div'); el.className = 's8-pod';
+  el.style.height = ['370px', '520px', '310px'][colIdx];
+  el.innerHTML = `<span class="s8-pod-rank">#${idx + 1}</span><span class="s8-pod-pct">${m.persen}%</span><span class="s8-pod-name">${m.nama}</span>`;
+  $('#s8-podium').appendChild(el); return el;
+});
+mountAssetImg($('#s8-photo'), DATA.assets.foto[8], 'Menu Favorit');
+
+// Scene 9
+$('#s9-setup').textContent = 'Hari paling ditunggu: Jumat';
+const s9Extrude = mountExtrudeNum($('#s9-hero-num'), '0', '--violet');
+$('#s9-pill').textContent = 'kali kita bugar bareng';
+const s9Dots = [];
+for (let i = 0; i < DATA.beats[8].nilai; i++) {
+  const d = document.createElement('div'); d.className = 's9-dot';
+  $('#s9-cal').appendChild(d); s9Dots.push(d);
+}
+mountAssetImg($('#s9-photo-1'), DATA.assets.foto[9], 'Jumat Bugar 1');
+mountAssetImg($('#s9-photo-2'), DATA.assets.foto[10], 'Jumat Bugar 2');
+mountAssetImg($('#s9-photo-3'), DATA.assets.foto[11], 'Jumat Bugar 3');
+
+// Scene 10
+$('#s10-setup').textContent = 'Momen terbesar';
+$('#s10-hero').textContent = 'ACI Gathering 2026';
+$('#s10-pill').textContent = `${DATA.beats[9].nilai} orang hadir`;
+mountAssetImg($('#s10-photo'), DATA.assets.foto[12], 'Event Terbesar');
+
+// Scene 11
+$('#s11-setup').textContent = 'Rekap suara kalian';
+$('#s11-kopi').style.width = `${DATA.kopiTeh.kopi}%`;
+$('#s11-kopi').innerHTML = `<span class="s11-pct">${DATA.kopiTeh.kopi}%</span><span class="s11-lbl">Kopi</span>`;
+$('#s11-teh').style.width = `${DATA.kopiTeh.teh}%`;
+$('#s11-teh').innerHTML = `<span class="s11-pct">${DATA.kopiTeh.teh}%</span><span class="s11-lbl">Teh</span>`;
+$('#s11-jargon').textContent = `Jargon kita: "${DATA.kopiTeh.jargon}"`;
+
+// Scene 12
+mountAssetImg($('#s12-logo'), DATA.assets.logo, 'Logo ACI');
+$('#s12-hero').textContent = 'Terima kasih, 2026.';
+$('#s12-sub').textContent = 'Satu tim, babak baru — 2027';
+
+const doodlePaths = Array.from(document.querySelectorAll('.doodle-path')).map(p => {
+  const len = Math.ceil(p.getTotalLength ? p.getTotalLength() : 500) + 4;
+  p.style.strokeDasharray = `${len}`;
+  p.style.strokeDashoffset = `${len}`;
+  return { el: p, len };
+});
+function doodleById(sel) {
+  return Array.from(document.querySelectorAll(`${sel} .doodle-path`)).map(el => doodlePaths.find(d => d.el === el) || { el, len: 500 });
+}
+
+/* ============================================================================
+   5. MASTER TIMELINE 12 SCENE + 3D ELEMEN + 11 TRANSISI
+   ============================================================================ */
+const sceneEls = Array.from({ length: 12 }, (_, i) => $(`#sc${i + 1}`));
+const snapRanges = BEATS.snap_scene.map(s => s.snap_downbeat);
+
+// Window overlap untuk transisi multi-scene (Sticker Peel & Parallax Push)
+const OVERLAP_WINDOWS = [
+  [6.45, 7.12, 0, 1],    // Beat 1 -> 2 Sticker Peel
+  [16.75, 17.40, 1, 2],  // Beat 2 -> 3 Parallax Push
+  [48.75, 49.40, 4, 5]   // Beat 5 -> 6 Parallax Push
+];
+
+function updateActiveScenes(t) {
+  let primary = 0;
+  for (let i = snapRanges.length - 1; i >= 0; i--) {
+    if (t >= snapRanges[i][0] - 1e-4) { primary = i; break; }
+  }
+  let secondary = -1;
+  for (let w = 0; w < OVERLAP_WINDOWS.length; w++) {
+    const [a, b, sA, sB] = OVERLAP_WINDOWS[w];
+    if (t >= a && t <= b) { secondary = primary === sA ? sB : sA; break; }
+  }
+  for (let i = 0; i < sceneEls.length; i++) {
+    sceneEls[i].classList.toggle('is-active', i === primary || i === secondary);
+  }
+  return primary;
+}
+
+function withWC(tlRef, target, at, dur) {
+  const pre = Math.max(0, +(at - 0.08).toFixed(3));
+  const post = +(at + dur + 0.06).toFixed(3);
+  tlRef.set(target, { willChange: 'transform' }, pre);
+  tlRef.set(target, { willChange: 'auto' }, post);
+}
+
+function drawDoodle(tlRef, sel, at, dur) {
+  doodleById(sel).forEach((d, i) => {
+    const start = at + i * 0.08;
+    const dDur = Math.max(0.18, dur - i * 0.08);
+    tlRef.to(d.el, { strokeDashoffset: 0, duration: dDur, ease: 'power2.out' }, start);
+  });
+}
+
+/* Helper Foto 3D Card: masuk rotationX 12->0 + translateZ + tilt hold maks +-4deg */
+function animPhoto3D(tlRef, sel, at, holdEnd, rotZ) {
+  tlRef.set(sel, { visibility: 'visible' }, at);
+  withWC(tlRef, sel, at, 0.38);
+  tlRef.fromTo(sel,
+    { transformPerspective: 1000, rotationX: 12, rotationY: -8, z: -160, scale: 1.18, rotation: rotZ + 5 },
+    { transformPerspective: 1000, rotationX: 0, rotationY: 0, z: 0, scale: 1, rotation: rotZ, duration: 0.36, ease: 'power4.out', immediateRender: false },
+    at
+  );
+  if (holdEnd > at + 0.5) {
+    tlRef.to(sel, { rotationY: 3.5, rotationX: -2, duration: holdEnd - at - 0.4, ease: 'sine.inOut' }, at + 0.38);
+  }
+}
+
+/* Helper Parallax Depth 3 Lapis saat Transisi A (Parallax Push dari kanan) */
+function parallaxPush(tlRef, outIdx, inIdx, atCut) {
+  const half = 0.25; // total 0.50s melintasi downbeat
+  const t0 = +(atCut - half).toFixed(3);
+  const t1 = +(atCut + half).toFixed(3);
+  const outScene = `#sc${outIdx}`, inScene = `#sc${inIdx}`;
+  const outFar = `#sc${outIdx} .layer-far`, outMid = `#sc${outIdx} .layer-mid`, outNear = `#sc${outIdx} .layer-near`;
+  const inFar  = `#sc${inIdx} .layer-far`,  inMid  = `#sc${inIdx} .layer-mid`,  inNear  = `#sc${inIdx} .layer-near`;
+
+  withWC(tlRef, [outScene, inScene, outFar, outMid, outNear, inFar, inMid, inNear], t0, 0.54);
+  tlRef.set(outScene, { zIndex: 2 }, t0);
+  tlRef.set(inScene, { zIndex: 4, x: 1920 }, t0);
+  tlRef.set(inFar,  { x: -1152 }, t0); // 1920 - 1152 = 768 (0.4x)
+  tlRef.set(inMid,  { x: 0 }, t0);     // 1920 + 0    = 1920 (1.0x)
+  tlRef.set(inNear, { x: 960 }, t0);   // 1920 + 960  = 2880 (1.5x)
+
+  tlRef.to(outFar,  { x: -768,  duration: 0.5, ease: 'power3.inOut' }, t0);
+  tlRef.to(outMid,  { x: -1920, duration: 0.5, ease: 'power3.inOut' }, t0);
+  tlRef.to(outNear, { x: -2880, duration: 0.5, ease: 'power3.inOut' }, t0);
+
+  tlRef.to(inScene, { x: 0, duration: 0.5, ease: 'power3.inOut' }, t0);
+  tlRef.to(inFar,   { x: 0, duration: 0.5, ease: 'power3.inOut' }, t0);
+  tlRef.to(inNear,  { x: 0, duration: 0.5, ease: 'power3.inOut' }, t0);
+
+  tlRef.set([outFar, outMid, outNear], { x: 0 }, t1 + 0.02);
+  tlRef.set([outScene, inScene], { zIndex: 1 }, t1 + 0.02);
+}
+
+/* Helper Transisi C: 3D Flip Cut (rotationY 90deg di downbeat) */
+function flipCut3D(tlRef, atCut) {
+  const half = 0.26;
+  const t0 = +(atCut - half).toFixed(3);
+  withWC(tlRef, '#world', t0, 0.54);
+  tlRef.to('#world', { transformPerspective: 1400, rotationY: 90, duration: half, ease: 'power2.in' }, t0);
+  tlRef.set('#world', { transformPerspective: 1400, rotationY: -90 }, atCut);
+  tlRef.to('#world', { transformPerspective: 1400, rotationY: 0, duration: half, ease: 'power2.out' }, atCut);
+}
+
+/* Helper Transisi D: Wipe Cincin / Hyperloop */
+function ringWipe(tlRef, atCut, colorVar) {
+  const half = 0.30;
+  const t0 = +(atCut - half).toFixed(3);
+  tlRef.set('#ring-wipe', { visibility: 'visible', borderColor: `var(${colorVar})` }, t0);
+  withWC(tlRef, '#ring-wipe', t0, 0.64);
+  tlRef.fromTo('#ring-wipe',
+    { transformPerspective: 1200, scale: 0.02, z: -400 },
+    { transformPerspective: 1200, scale: 1.5, z: 180, duration: half, ease: 'power2.in', immediateRender: false },
+    t0
+  );
+  tlRef.to('#ring-wipe', { transformPerspective: 1200, scale: 0.02, z: -400, duration: half, ease: 'power2.out' }, atCut);
+  tlRef.set('#ring-wipe', { visibility: 'hidden' }, atCut + half + 0.02);
+}
+
+function renderAmbient(t) {
+  const sIdx = updateActiveScenes(t);
+  const s2Start = snapRanges[1][0];
+  const s2Local = t - s2Start;
+  const effectiveS2 = s2Local < 4.65 ? s2Local : (s2Local <= 6.65 ? 4.65 : s2Local - 2.0);
+  const rows = patByScene[sIdx] || [];
+  const localT = sIdx === 1 ? Math.max(0, effectiveS2) : Math.max(0, t - snapRanges[sIdx][0]);
+  for (let i = 0; i < rows.length; i++) {
+    const dir = i % 2 === 0 ? -1 : 1;
+    const base = i % 2 === 0 ? -60 : -520;
+    rows[i].style.transform = `translateX(${(base + dir * localT * 38).toFixed(1)}px)`;
+  }
+}
+
+const tl = gsap.timeline({ paused: true });
+
+function buildTimeline() {
+  const s = idx => snapRanges[idx][0];
+  const beatsIn = (a, b) => BEATS.beats_detik.filter(x => x >= a - 1e-4 && x <= b + 1e-4);
+
+  tl.set('#world', { scale: 1, rotationY: 0, transformOrigin: '50% 50%' }, 0);
+  tl.set('#ring-wipe', { visibility: 'hidden' }, 0);
+  tl.set(doodlePaths.map(d => d.el), { strokeDashoffset: i => doodlePaths[i].len }, 0);
+
+  // Parallax drift halus (far 0.4x & mid 1.0x; drift lapisan dekat dimatikan saat hold untuk menjaga 60fps)
+  for (let i = 0; i < 12; i++) {
+    const startT = snapRanges[i][0] + 0.6;
+    const endT = snapRanges[i][1] - 0.6;
+    if (i !== 1 && endT > startT + 1) {
+      const midT = (startT + endT) / 2;
+      tl.to(`#sc${i + 1} .layer-far`, { x: -8,  duration: midT - startT, ease: 'sine.inOut' }, startT);
+      tl.to(`#sc${i + 1} .layer-mid`, { x: -20, duration: midT - startT, ease: 'sine.inOut' }, startT);
+      tl.to(`#sc${i + 1} .layer-far`, { x: 0,   duration: endT - midT,   ease: 'sine.inOut' }, midT);
+      tl.to(`#sc${i + 1} .layer-mid`, { x: 0,   duration: endT - midT,   ease: 'sine.inOut' }, midT);
+    }
+  }
+
+  /* --- BEAT 1: OPENING (0.000 -> 7.059) + TRANSISI E: STICKER PEEL --- */
+  tl.set('#sc1', { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', zIndex: 2 }, 0);
+  tl.set('#peel-flap', { visibility: 'hidden', x: 0, rotation: 0 }, 0);
+  tl.set('#s1-setup', { yPercent: 110 }, 0);
+  tl.to('#s1-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, 0.05);
+  tl.set('#s1-logo-box', { visibility: 'visible' }, BEATS.downbeats_detik[0]);
+  tl.fromTo('#s1-logo-box', { transformPerspective: 900, rotationY: -38, scale: 1.5, rotation: -8 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: -3, duration: 0.38, ease: 'back.out(2)', immediateRender: false }, BEATS.downbeats_detik[0]);
+  tl.set(['#s1-hero', '#s1-year'], { visibility: 'visible' }, BEATS.downbeats_detik[0]);
+  tl.fromTo('#s1-hero', { scale: 2.2 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, BEATS.downbeats_detik[0]);
+  tl.fromTo('#s1-year', { scale: 2.2 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, BEATS.downbeats_detik[0] + 0.12);
+  tl.set('#s1-pill', { visibility: 'visible' }, BEATS.downbeats_detik[1]);
+  tl.fromTo('#s1-pill', { scale: 1.4, rotation: 4 }, { scale: 1, rotation: -1, duration: 0.24, ease: 'power4.out', immediateRender: false }, BEATS.downbeats_detik[1]);
+
+  // Transisi E: Sticker Peel (6.50s -> 7.059s) menyingkap Scene 2 di bawahnya
+  const peelAt = s(1) - 0.55;
+  tl.set('#sc2', { zIndex: 1 }, peelAt);
+  tl.set('#sc1', { zIndex: 3 }, peelAt);
+  tl.set('#peel-flap', { visibility: 'visible' }, peelAt);
+  tl.to('#sc1', { clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)', duration: 0.55, ease: 'power3.inOut' }, peelAt);
+  tl.fromTo('#peel-flap', { x: 1850, rotation: 18 }, { x: -2400, rotation: -12, duration: 0.55, ease: 'power3.inOut', immediateRender: false }, peelAt);
+  tl.set('#sc1', { clipPath: 'none', zIndex: 1 }, s(1) + 0.02);
+  tl.set('#peel-flap', { visibility: 'hidden' }, s(1) + 0.02);
+
+  /* --- BEAT 2: TOTAL KARYAWAN (7.059 -> 17.067) --- */
+  const s2 = s(1), s2DB1 = s2 + 1.997; // 9.056
+  tl.set('#s2-setup', { yPercent: 110 }, s2);
+  tl.set('#s2-hero-num', { yPercent: 110, scale: 1, z: 0 }, s2);
+  tl.set(['#s2-pill', '#s2-photo-frame', '#st-team', '#st-star', '#pin-coin', '#pin-echo'], { visibility: 'hidden' }, s2);
+  eqBars.forEach(b => tl.set(b, { scaleY: 0 }, s2));
+
+  tl.to('#s2-setup', { yPercent: 0, duration: 0.42, ease: 'power4.out' }, s2);
+  const c2Start = +(s2DB1 - 1.6).toFixed(3);
+  const c2Obj = { v: 0 };
+  withWC(tl, '#s2-hero-num', c2Start, 1.85);
+  tl.to('#s2-hero-num', { yPercent: 0, duration: 0.45, ease: 'power4.out' }, c2Start);
+  tl.to(c2Obj, { v: DATA.totalKaryawan, duration: 1.6, ease: 'power3.out', onUpdate() { setExtrudeText(s2Extrude, String(Math.round(c2Obj.v))); } }, c2Start);
+
+  const eqFrames = [[0.85,0.42,0.94,0.35,0.72,0.58],[0.45,0.95,0.52,0.88,0.38,0.92],[0.92,0.54,0.78,0.44,0.96,0.50],[0.50,0.86,0.40,0.92,0.58,0.84],[0.88,0.48,0.96,0.52,0.80,0.44],[0.62,0.90,0.56,0.76,0.48,0.90]];
+  [0.511, 0.766, 1.022, 1.265, 1.509, 1.753].forEach((off, idx) => eqBars.forEach((b, bi) => tl.to(b, { scaleY: eqFrames[idx][bi], duration: 0.16, ease: 'power2.out' }, s2 + off)));
+
+  // Mendarat di Downbeat 9.056: translateZ pop + scale 1.06 -> 1
+  tl.fromTo('#s2-hero-num', { transformPerspective: 1100, z: 90, scale: 1.06 }, { transformPerspective: 1100, z: 0, scale: 1, duration: 0.24, ease: 'power2.out', immediateRender: false }, s2DB1);
+  eqBars.forEach((b, bi) => tl.to(b, { scaleY: eqFinalScales[bi], duration: 0.14, ease: 'power3.out' }, s2DB1));
+
+  confEls.forEach(c => {
+    tl.set(c.el, { visibility: 'visible', x: 0, y: 0, scale: 1, rotation: 0 }, s2DB1);
+    tl.to(c.el, { x: c.dx, y: c.dy, rotation: c.rot, scale: 1.1, duration: 0.48, ease: 'power3.out' }, s2DB1);
+    tl.to(c.el, { scale: 0, duration: 0.22, ease: 'power2.in' }, s2DB1 + 0.52);
+    tl.set(c.el, { visibility: 'hidden' }, s2DB1 + 0.76);
+  });
+
+  // Stiker Tilt (#st-team): rotationY -38 -> 0 + back.out(2.2) + tilt hold +-3deg
+  tl.set('#st-team', { visibility: 'visible' }, s2DB1);
+  withWC(tl, '#st-team', s2DB1, 0.4);
+  tl.fromTo('#st-team', { transformPerspective: 900, rotationY: -38, scale: 1.6, rotation: -10 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: 6, duration: 0.38, ease: 'back.out(2.2)', immediateRender: false }, s2DB1);
+  drawDoodle(tl, '#dd-arrow', s2DB1 + 0.05, 0.6);
+
+  const s2PillAt = s2 + 2.508; // 9.567
+  tl.set('#s2-pill', { visibility: 'visible' }, s2PillAt);
+  tl.fromTo('#s2-pill', { scale: 1.45, rotation: -4 }, { scale: 1, rotation: -1.5, duration: 0.2, ease: 'power4.out', immediateRender: false }, s2PillAt);
+  tl.set('#st-star', { visibility: 'visible' }, s2PillAt);
+  withWC(tl, '#st-star', s2PillAt, 0.4);
+  tl.fromTo('#st-star', { transformPerspective: 900, rotationY: -38, scale: 1.6, rotation: 10 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: -7, duration: 0.38, ease: 'back.out(2.2)', immediateRender: false }, s2PillAt);
+  drawDoodle(tl, '#dd-exclaim', s2PillAt, 0.42);
+  drawDoodle(tl, '#dd-circle', s2 + 3.018, 0.55);
+  drawDoodle(tl, '#dd-squiggle', s2 + 3.098, 0.6);
+
+  // Pin Badge 3D: jatuh bounce.out 0.5s di 11.076 -> putaran koin menerus (1 putaran 6 detik, ease none)
+  const s2PinAt = s2 + 4.017; // 11.076
+  tl.set('#pin-coin', { visibility: 'visible', rotationY: 0 }, s2PinAt);
+  withWC(tl, '#badge-pin-wrap', s2PinAt, 0.52);
+  tl.fromTo('#badge-pin-wrap', { y: -920, rotation: -12 }, { y: 0, rotation: 5, duration: 0.5, ease: 'bounce.out', immediateRender: false }, s2PinAt);
+  tl.set('#pin-echo', { visibility: 'visible' }, s2PinAt + 0.08);
+  tl.fromTo('#pin-echo', { scale: 0.9 }, { scale: 2.2, duration: 0.6, ease: 'power2.out', immediateRender: false }, s2PinAt + 0.08);
+  tl.set('#pin-echo', { visibility: 'hidden' }, s2PinAt + 0.70);
+  // Putar koin pelan setelah mendarat (6s = 360deg -> 5s = 300deg)
+  tl.to('#pin-coin', { rotationY: 300, duration: 5.0, ease: 'none' }, s2PinAt + 0.55);
+
+  // Foto 3D Card (grup-besar.jpg di 14.071) + hold tilt
+  const s2PhotoAt = s2 + 7.012; // 14.071
+  animPhoto3D(tl, '#s2-photo-frame', s2PhotoAt, s(2) - 0.3, -2);
+  tl.to('#st-team', { rotationY: 3, duration: 2.4, ease: 'sine.inOut' }, s2PhotoAt);
+  tl.to('#st-star', { rotationY: -3, duration: 2.4, ease: 'sine.inOut' }, s2PhotoAt);
+
+  // TRANSISI A: Parallax Push #1 (Beat 2 -> Beat 3 di 17.067)
+  parallaxPush(tl, 2, 3, s(2));
+
+  /* --- BEAT 3: KARYAWAN BARU (17.067 -> 27.051) --- */
+  const s3 = s(2), s3B = beatsIn(s3, s(3));
+  tl.set('#s3-setup', { yPercent: 110 }, s3);
+  tl.set('#s3-hero-num', { yPercent: 110 }, s3);
+  tl.set(['#s3-pill', '#s3-photo-1', '#s3-photo-2'], { visibility: 'hidden' }, s3);
+  s3BarEls.forEach(b => tl.set(b, { scaleY: 0 }, s3));
+
+  tl.to('#s3-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s3 + 0.25);
+  const c3Obj = { v: 0 };
+  tl.to('#s3-hero-num', { yPercent: 0, duration: 0.45, ease: 'power4.out' }, s3 + 0.35);
+  tl.to(c3Obj, { v: DATA.beats[2].nilai, duration: 1.6, ease: 'power3.out', onUpdate() { setExtrudeText(s3Extrude, String(Math.round(c3Obj.v))); } }, s3 + 0.397);
+  tl.fromTo('#s3-hero-num', { transformPerspective: 1100, z: 80, scale: 1.06 }, { transformPerspective: 1100, z: 0, scale: 1, duration: 0.22, ease: 'power2.out', immediateRender: false }, s3 + 1.997);
+
+  tl.set('#s3-pill', { visibility: 'visible' }, s3 + 2.507);
+  tl.fromTo('#s3-pill', { scale: 1.4, rotation: -3 }, { scale: 1, rotation: -1, duration: 0.2, ease: 'power4.out', immediateRender: false }, s3 + 2.507);
+  s3BarEls.forEach((b, i) => tl.to(b, { scaleY: 1, duration: 0.32, ease: 'power4.out' }, s3B[4] + i * 0.14));
+
+  // Foto 3D Card onboarding-1 & onboarding-2 + parallax tilt saat hold
+  animPhoto3D(tl, '#s3-photo-1', s3B[8], s(3) - 0.2, -2); // 21.060
+  animPhoto3D(tl, '#s3-photo-2', s3B[12], s(3) - 0.2, 2); // 23.057
+
+  /* --- BEAT 4: GENERASI (27.051 -> 39.056) — Hard Cut masuk, Ring Wipe keluar --- */
+  const s4 = s(3), s4B = beatsIn(s4, s(4));
+  tl.set('#s4-setup', { yPercent: 110 }, s4);
+  tl.set('#s4-hero', { visibility: 'hidden' }, s4);
+  s4LegRows.forEach(r => tl.set(r, { visibility: 'hidden' }, s4));
+  tl.to('#s4-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s4);
+  tl.set('#s4-hero', { visibility: 'visible' }, s4);
+  tl.fromTo('#s4-hero', { scale: 2.2 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, s4);
+  s4LegRows.forEach((r, idx) => {
+    const bt = s4B[4 + idx * 2] || (s4 + 2 + idx * 0.9);
+    tl.set(r, { visibility: 'visible' }, bt);
+    tl.fromTo(r, { x: 80, scale: 1.08 }, { x: 0, scale: 1, duration: 0.3, ease: 'power4.out', immediateRender: false }, bt);
+  });
+  // TRANSISI D: Wipe Cincin / Hyperloop #1 (Beat 4 -> Beat 5 di 39.056)
+  ringWipe(tl, s(4), '--yellow');
+
+  /* --- BEAT 5: MASA KERJA TERLAMA (39.056 -> 49.064) --- */
+  const s5 = s(4);
+  tl.set('#s5-setup', { yPercent: 110 }, s5);
+  tl.set('#s5-hero-num', { yPercent: 110 }, s5);
+  tl.set(['#s5-pill', '#s5-nama', '#s5-photo'], { visibility: 'hidden' }, s5);
+  tl.to('#s5-setup', { yPercent: 0, duration: 0.5, ease: 'power4.out' }, s5 + 0.15);
+  const c5Obj = { v: 0 };
+  tl.to('#s5-hero-num', { yPercent: 0, duration: 0.55, ease: 'power4.out' }, s5 + 0.3);
+  tl.to(c5Obj, { v: DATA.beats[4].nilai, duration: 1.4, ease: 'power3.out', onUpdate() { setExtrudeText(s5Extrude, String(Math.round(c5Obj.v))); } }, s5 + 0.3);
+  tl.set('#s5-pill', { visibility: 'visible' }, s5 + 2.0);
+  tl.fromTo('#s5-pill', { scale: 1.3 }, { scale: 1, duration: 0.25, ease: 'power4.out', immediateRender: false }, s5 + 2.0);
+  tl.set('#s5-nama', { visibility: 'visible' }, s5 + 2.6);
+  animPhoto3D(tl, '#s5-photo', s5 + 2.8, s(5) - 0.3, -1);
+
+  // TRANSISI A: Parallax Push #2 (Beat 5 -> Beat 6 di 49.064)
+  parallaxPush(tl, 5, 6, s(5));
+
+  /* --- BEAT 6: TRAINING & KEGIATAN (49.064 -> 61.068) — Hard Cut keluar --- */
+  const s6 = s(5), s6B = beatsIn(s6, s(6));
+  tl.set('#s6-setup', { yPercent: 110 }, s6);
+  s6Cards.forEach(c => tl.set(c.box, { visibility: 'hidden' }, s6));
+  tl.set(['#s6-photo-1', '#s6-photo-2', '#s6-photo-3', '#s6-photo-4'], { visibility: 'hidden' }, s6);
+  tl.to('#s6-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s6 + 0.2);
+  s6Cards.forEach((c, i) => {
+    const bt = s6B[1 + i * 2] || (s6 + 0.5 + i);
+    const co = { v: 0 };
+    tl.set(c.box, { visibility: 'visible' }, bt);
+    tl.fromTo(c.box, { scale: 1.18, x: -40 }, { scale: 1, x: 0, duration: 0.28, ease: 'power4.out', immediateRender: false }, bt);
+    tl.to(co, { v: c.target, duration: 0.85, ease: 'power3.out', onUpdate() { c.num.textContent = String(Math.round(co.v)); } }, bt);
+  });
+  ['#s6-photo-1', '#s6-photo-2', '#s6-photo-3', '#s6-photo-4'].forEach((sel, i) => {
+    const bt = s6B[7 + i * 2] || (s6 + 3.5 + i);
+    animPhoto3D(tl, sel, bt, s(6) - 0.2, i % 2 === 0 ? 1.5 : -1.5);
+  });
+
+  /* --- BEAT 7: SISTEM BARU (61.068 -> 73.073) --- */
+  const s7 = s(6), s7B = beatsIn(s7, s(7));
+  tl.set('#s7-setup', { yPercent: 110 }, s7);
+  tl.set('#s7-hero-word', { visibility: 'hidden', scale: 1 }, s7);
+  tl.set('#badge-baru', { visibility: 'hidden', rotation: -8, scale: 1, x: 0, y: 0 }, s7);
+  tl.set('#s7-head-group', { y: 0 }, s7);
+  tl.set('#dd-underline', { scaleX: 1, y: 0 }, s7);
+  tl.set('#s7-install', { yPercent: 115 }, s7);
+  tl.set('#s7-install-progress', { display: 'flex' }, s7);
+  tl.set('#s7-install-done', { display: 'none' }, s7);
+  tl.set('#install-fill', { scaleX: 0 }, s7);
+  tl.set(['#dd-sparkle-1', '#dd-sparkle-2', '#dd-sparkle-3'], { visibility: 'hidden', scale: 0 }, s7);
+  tl.set('#s7-marquee-track', { x: 0 }, s7);
+  s7Rows.forEach(r => { tl.set(r.inner, { yPercent: 115 }, s7); tl.set([r.chip, r.thumb], { visibility: 'hidden' }, s7); });
+
+  tl.to('#s7-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s7);
+  tl.set('#s7-hero-word', { visibility: 'visible' }, s7);
+  tl.fromTo('#s7-hero-word', { scale: 2.4 }, { scale: 1, duration: 0.44, ease: 'back.out(1.6)', immediateRender: false }, s7);
+  tl.set('#badge-baru', { visibility: 'visible' }, s7B[1]);
+  tl.fromTo('#badge-baru', { scale: 1.65, rotation: -18 }, { scale: 1, rotation: -8, duration: 0.36, ease: 'back.out(2.2)', immediateRender: false }, s7B[1]);
+  drawDoodle(tl, '#dd-underline', s7B[1] + 0.06, 0.48);
+
+  const wigAt = s7B[1] + 0.36 + 0.55;
+  tl.to('#badge-baru', { rotation: -14, duration: 0.10, ease: 'power2.out' }, wigAt);
+  tl.to('#badge-baru', { rotation: -2, duration: 0.12, ease: 'power2.inOut' }, wigAt + 0.10);
+  tl.to('#badge-baru', { rotation: -8, duration: 0.10, ease: 'power2.inOut' }, wigAt + 0.22);
+
+  const listStart = s7 + 1.997; // 63.065
+  tl.to('#s7-head-group', { y: -52, duration: 0.36, ease: 'power3.inOut' }, listStart);
+  tl.to('#s7-hero-word', { scale: 0.42, duration: 0.36, ease: 'power3.inOut' }, listStart);
+  tl.to('#badge-baru', { x: -710, y: 24, scale: 0.72, duration: 0.36, ease: 'power3.inOut' }, listStart);
+  tl.to('#dd-underline', { scaleX: 0.42, transformOrigin: '0% 50%', y: -76, duration: 0.36, ease: 'power3.inOut' }, listStart);
+
+  [s7B[4], s7B[6], s7B[8], s7B[10], s7B[12]].forEach((bt, idx) => {
+    const r = s7Rows[idx], chipAt = +(bt - 0.125).toFixed(3);
+    tl.set(r.chip, { visibility: 'visible' }, chipAt);
+    tl.fromTo(r.chip, { transformPerspective: 900, rotationY: -38, scale: 1.6, rotation: r.chipRot - 12 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: r.chipRot, duration: 0.38, ease: 'back.out(2.2)', immediateRender: false }, chipAt);
+    tl.to(r.inner, { yPercent: 0, duration: 0.36, ease: 'power4.out' }, bt);
+    tl.set(r.thumb, { visibility: 'visible' }, bt + 0.08);
+    withWC(tl, r.thumb, bt + 0.08, 0.22);
+    tl.fromTo(r.thumb, { scale: 1.35, rotation: idx % 2 === 0 ? 4 : -4 }, { scale: 1, rotation: 0, duration: 0.2, ease: 'power4.out', immediateRender: false }, bt + 0.08);
+  });
+
+  tl.to('#s7-install', { yPercent: 0, duration: 0.34, ease: 'power4.out' }, s7 + 4.892);
+  tl.to('#install-fill', { scaleX: 1, duration: 1.1, ease: 'power3.out' }, s7 + 4.992);
+  const doneAt = s7 + 6.092;
+  tl.set('#s7-install-progress', { display: 'none' }, doneAt);
+  tl.set('#s7-install-done', { display: 'flex' }, doneAt);
+  drawDoodle(tl, '#dd-check', doneAt, 0.36);
+  [{ sel: '#dd-sparkle-1', at: doneAt + 0.05 }, { sel: '#dd-sparkle-2', at: doneAt + 0.45 }, { sel: '#dd-sparkle-3', at: doneAt + 0.95 }].forEach(sp => {
+    tl.set(sp.sel, { visibility: 'visible' }, sp.at);
+    tl.fromTo(sp.sel, { scale: 0 }, { scale: 1, duration: 0.38, ease: 'back.out(2.2)', immediateRender: false }, sp.at);
+    drawDoodle(tl, sp.sel, sp.at, 0.28);
+  });
+  tl.to('#s7-marquee-track', { x: -1100, duration: 9.55, ease: 'none' }, listStart);
+
+  // TRANSISI C #1: 3D Flip Cut (Beat 7 -> Beat 8 reveal #1 menu di 73.073)
+  flipCut3D(tl, s(7));
+
+  /* --- BEAT 8: MENU FAVORIT (73.073 -> 81.061) --- */
+  const s8 = s(7), s8B = beatsIn(s8, s(8));
+  tl.set('#s8-setup', { yPercent: 110 }, s8);
+  tl.set(['#s8-hero', '#s8-photo', ...s8PodEls], { visibility: 'hidden' }, s8);
+  tl.to('#s8-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s8 + 0.15);
+  tl.set('#s8-hero', { visibility: 'visible' }, s8 + 0.15);
+  tl.fromTo('#s8-hero', { scale: 2.0 }, { scale: 1, duration: 0.4, ease: 'back.out(1.6)', immediateRender: false }, s8 + 0.15);
+  s8PodEls.forEach((p, i) => {
+    const bt = s8B[2 + i * 2] || (s8 + 1 + i * 0.8);
+    tl.set(p, { visibility: 'visible' }, bt);
+    tl.fromTo(p, { scaleY: 0 }, { scaleY: 1, duration: 0.38, ease: 'power4.out', immediateRender: false }, bt);
+  });
+  animPhoto3D(tl, '#s8-photo', s8B[6] || (s8 + 3), s(8) - 0.3, -2);
+
+  // TRANSISI D #2: Wipe Cincin / Hyperloop (Beat 8 -> Beat 9 di 81.061)
+  ringWipe(tl, s(8), '--violet');
+
+  /* --- BEAT 9: JUMAT BUGAR (81.061 -> 91.069) --- */
+  const s9 = s(8), s9B = beatsIn(s9, s(9));
+  tl.set('#s9-setup', { yPercent: 110 }, s9);
+  tl.set('#s9-hero-num', { z: 0, scale: 1 }, s9);
+  tl.set(['#s9-hero-num', '#s9-pill', '#s9-photo-1', '#s9-photo-2', '#s9-photo-3'], { visibility: 'hidden' }, s9);
+  s9Dots.forEach(d => tl.set(d, { visibility: 'hidden' }, s9));
+  tl.to('#s9-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s9 + 0.15);
+  const c9Obj = { v: 0 };
+  tl.set('#s9-hero-num', { visibility: 'visible' }, s9 + 0.2);
+  tl.to(c9Obj, { v: DATA.beats[8].nilai, duration: 1.5, ease: 'power3.out', onUpdate() { setExtrudeText(s9Extrude, String(Math.round(c9Obj.v))); } }, s9 + 0.2);
+  tl.set('#s9-pill', { visibility: 'visible' }, s9 + 1.8);
+  s9Dots.forEach((d, i) => tl.set(d, { visibility: 'visible', backgroundColor: 'var(--green)' }, s9 + 2.0 + i * 0.08));
+  ['#s9-photo-1', '#s9-photo-2', '#s9-photo-3'].forEach((sel, i) => {
+    const bt = s9B[6 + i * 2] || (s9 + 3 + i * 1.2);
+    animPhoto3D(tl, sel, bt, s(9) - 0.55, i % 2 === 0 ? 1.5 : -1.5);
+  });
+
+  // TRANSISI B #1: Zoom-Through Angka Hero 34 (Beat 9 -> Beat 10 di 91.069)
+  withWC(tl, '#s9-hero-num', s(9) - 0.51, 0.51);
+  tl.to('#s9-hero-num', { transformPerspective: 900, z: 950, scale: 9, duration: 0.51, ease: 'power2.in' }, s(9) - 0.51);
+
+  /* --- BEAT 10: EVENT TERBESAR (91.069 -> 101.053) --- */
+  const s10 = s(9);
+  tl.set('#s10-setup', { yPercent: 110 }, s10);
+  tl.set(['#s10-hero', '#s10-pill', '#s10-photo'], { visibility: 'hidden' }, s10);
+  tl.to('#s10-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s10);
+  tl.set('#s10-hero', { visibility: 'visible' }, s10 + 0.15);
+  tl.fromTo('#s10-hero', { scale: 1.8 }, { scale: 1, duration: 0.4, ease: 'back.out(1.6)', immediateRender: false }, s10 + 0.15);
+  tl.set('#s10-pill', { visibility: 'visible' }, s10 + 1.2);
+  tl.fromTo('#s10-pill', { scale: 1.35 }, { scale: 1, duration: 0.24, ease: 'power4.out', immediateRender: false }, s10 + 1.2);
+  animPhoto3D(tl, '#s10-photo', s10 + 1.6, s(10) - 0.3, -1.5);
+
+  // TRANSISI C #2: 3D Flip Cut (Beat 10 -> Beat 11 di 101.053)
+  flipCut3D(tl, s(10));
+
+  /* --- BEAT 11: REKAP SUPERLATIF (101.053 -> 109.064) --- */
+  const s11 = s(10);
+  tl.set('#s11-setup', { yPercent: 110 }, s11);
+  tl.set('#s11-split', { scaleX: 0, transformOrigin: '0% 50%' }, s11);
+  tl.set('#s11-jargon', { visibility: 'hidden', z: 0, scale: 1 }, s11);
+  tl.to('#s11-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s11 + 0.15);
+  tl.to('#s11-split', { scaleX: 1, duration: 0.65, ease: 'power4.out' }, s11 + 0.4);
+  tl.set('#s11-jargon', { visibility: 'visible' }, s11 + 2.0);
+  tl.fromTo('#s11-jargon', { scale: 1.3, rotation: -3 }, { scale: 1, rotation: -1.5, duration: 0.24, ease: 'power4.out', immediateRender: false }, s11 + 2.0);
+
+  // TRANSISI B #2: Zoom-Through Kata Hero (Beat 11 -> Beat 12 di 109.064)
+  withWC(tl, '#s11-jargon', s(11) - 0.51, 0.51);
+  tl.to('#s11-jargon', { transformPerspective: 900, z: 900, scale: 8, duration: 0.51, ease: 'power2.in' }, s(11) - 0.51);
+
+  /* --- BEAT 12: CLOSING (109.064 -> 119.072) --- */
+  const s12 = s(11);
+  tl.set(['#s12-logo', '#s12-hero', '#s12-sub'], { visibility: 'hidden' }, s12);
+  tl.set('#s12-logo', { visibility: 'visible' }, s12);
+  tl.fromTo('#s12-logo', { transformPerspective: 900, rotationY: -38, scale: 1.5, rotation: -8 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: -2, duration: 0.38, ease: 'back.out(2)', immediateRender: false }, s12);
+  tl.set('#s12-hero', { visibility: 'visible' }, s12 + 0.5);
+  tl.fromTo('#s12-hero', { scale: 1.8 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, s12 + 0.5);
+  tl.set('#s12-sub', { visibility: 'visible' }, s12 + 1.6);
+  tl.to({}, { duration: 0.01 }, DURATION - 0.01);
+
+  tl.eventCallback('onUpdate', () => renderAmbient(tl.time()));
+}
+
+/* ============================================================================
+   6. SATU ALIRAN AUDIO MENERUS & INSTRUMENTASI PERFORMA
+   ============================================================================ */
+const stageEl = $('#stage');
+const bgm = $('#bgm');
+const scrubEl = $('#scrub');
+const clockEl = $('#clock');
+const loaderGate = $('#loader-gate');
+let scrubbing = false;
+let playbackStarted = false;
+let resourcesAtStart = 0;
+
+const perfSamples = [];
+let lastRafTs = 0;
+
+function fitStage() {
+  const s = Math.min(innerWidth / W, innerHeight / H);
+  stageEl.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+addEventListener('resize', fitStage);
+fitStage();
+
+function seek(t) {
+  const ct = Math.max(0, Math.min(DURATION, t));
+  tl.pause();
+  tl.time(ct, false);
+  if (gsap.ticker.tick) gsap.ticker.tick();
+  renderAmbient(ct);
+  clockEl.textContent = ct.toFixed(2) + 's';
+  scrubEl.value = String((ct / DURATION) * 1000);
+}
+
+(function frame(ts) {
+  if (playbackStarted && lastRafTs > 0) {
+    perfSamples.push({ t: +tl.time().toFixed(3), dt: +(ts - lastRafTs).toFixed(2) });
+  }
+  lastRafTs = ts;
+  const tNow = tl.time();
+  renderAmbient(tNow);
+  clockEl.textContent = tNow.toFixed(2) + 's';
+  if (!scrubbing) scrubEl.value = String((tNow / DURATION) * 1000);
+  requestAnimationFrame(frame);
+})();
+
+function startShow() {
+  resourcesAtStart = performance.getEntriesByType('resource').filter(e => e.initiatorType === 'img').length;
+  bgm.currentTime = 0;
+  const p = bgm.play();
+  if (p && typeof p.then === 'function') {
+    p.then(() => {
+      playbackStarted = true;
+      tl.play(0);
+    }).catch(() => {
+      const unlock = () => {
+        removeEventListener('pointerdown', unlock);
+        removeEventListener('keydown', unlock);
+        bgm.play().then(() => {
+          playbackStarted = true;
+          tl.play(0);
+        }).catch(() => {
+          playbackStarted = true;
+          tl.play(0);
+        });
+      };
+      addEventListener('pointerdown', unlock, { once: true });
+      addEventListener('keydown', unlock, { once: true });
+    });
+  } else {
+    playbackStarted = true;
+    tl.play(0);
+  }
+}
+
+$('#btn-restart').onclick = () => location.reload();
+scrubEl.addEventListener('pointerdown', () => { scrubbing = true; tl.pause(); });
+addEventListener('pointerup', () => { scrubbing = false; });
+scrubEl.addEventListener('input', () => seek((Number(scrubEl.value) / 1000) * DURATION));
+
+addEventListener('keydown', e => {
+  if (/^[rR]$/.test(e.key)) location.reload();
+  if (/^[hH]$/.test(e.key)) $('#ui').classList.toggle('on');
+});
+if (Q.has('debug')) $('#ui').classList.add('on');
+
+window.OPENER = {
+  W, H, tl, DURATION, seek, ready: false, DATA, BEATS,
+  getPerf() {
+    const imgResNow = performance.getEntriesByType('resource').filter(e => e.initiatorType === 'img').length;
+    const maxIn = (a, b) => perfSamples.filter(s => s.t >= a && s.t <= b).reduce((m, s) => Math.max(m, s.dt), 0);
+    return {
+      preloadedCount: PRELOAD_ASSETS.length,
+      resourcesLoadedAfterStart: imgResNow - resourcesAtStart,
+      sampleCount: perfSamples.length,
+      maxOverallMs: +perfSamples.reduce((m, s) => Math.max(m, s.dt), 0).toFixed(2),
+      maxTransE_7s: +maxIn(6.4, 7.3).toFixed(2),
+      maxTransA_17s: +maxIn(16.7, 17.5).toFixed(2),
+      maxTransD1_39s: +maxIn(38.6, 39.5).toFixed(2),
+      maxTransC1_73s: +maxIn(72.6, 73.5).toFixed(2),
+      maxTransD2_81s: +maxIn(80.6, 81.5).toFixed(2),
+      maxTransC2_101s: +maxIn(100.6, 101.5).toFixed(2),
+      audioPaused: bgm.paused,
+      audioEnded: bgm.ended
+    };
+  }
+};
+
+Promise.all([
+  document.fonts.ready,
+  preloadAndDecodeAll(),
+  decodeMountedDomImages(),
+  waitAudioReady(bgm)
+]).then(() => {
+  buildTimeline();
+  updateActiveScenes(0);
+  if (Q.has('t')) {
+    seek(Number(Q.get('t')) || 0);
+  } else {
+    renderAmbient(0);
+  }
+  loaderGate.style.display = 'none';
+  window.OPENER.ready = true;
+  if (!Q.has('clean') && !Q.has('t')) {
+    startShow();
+  }
+});
+</script>
+</body>
+</html>

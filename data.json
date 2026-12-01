@@ -1,0 +1,153 @@
+{
+  "_peringatan": "SELURUH angka di file ini DUMMY untuk test animasi di Claude/Gemini. BUKAN data asli. Ganti dengan kolom FINAL dari Template_Data_ACI_Wrapped_2026.xlsx sebelum produksi.",
+  "project": {
+    "judul": "ACI Wrapped 2026",
+    "scope": "ACI saja (satu entitas) — DIPUTUSKAN user 1 Des 2026",
+    "format": "16:9 1920x1080",
+    "durasi_detik_target": 120,
+    "voice_over": false,
+    "musik": "1 track instrumental upbeat BPM 110-130 (isi judul setelah dipilih)",
+    "engine": "bang-motion (skill) via Claude Code / Gemini CLI / Antigravity",
+    "mcp_diperlukan": false
+  },
+  "beats": [
+    {
+      "beat": 1,
+      "segmen": "Opening",
+      "durasi_detik": 8,
+      "headline": "WRAPPED 2026",
+      "visual": "kinetic typography, color-block",
+      "aset": [
+        "logo"
+      ]
+    },
+    {
+      "beat": 2,
+      "segmen": "Total Karyawan",
+      "durasi_detik": 10,
+      "headline": "KITA SEKARANG 248 ORANG",
+      "nilai": 248,
+      "satuan": "orang",
+      "visual": "count-up angka raksasa + bar per divisi",
+      "field_id": "TK-01"
+    },
+    {
+      "beat": 3,
+      "segmen": "Karyawan Baru",
+      "durasi_detik": 10,
+      "headline": "37 WAJAH BARU BERGABUNG",
+      "nilai": 37,
+      "satuan": "orang",
+      "visual": "count-up + grafik batang per bulan",
+      "field_id": "KB-01"
+    },
+    {
+      "beat": 4,
+      "segmen": "Generasi",
+      "durasi_detik": 12,
+      "headline": "SATU KANTOR, 4 GENERASI",
+      "breakdown_persen": {
+        "Gen Z": 46,
+        "Milenial": 38,
+        "Gen X": 13,
+        "Boomer": 3
+      },
+      "visual": "donut chart animasi",
+      "field_id": "GN-01..GN-04"
+    },
+    {
+      "beat": 5,
+      "segmen": "Masa Kerja Terlama",
+      "durasi_detik": 10,
+      "headline": "17 TAHUN — SATU ORANG, SATU LOYALITAS",
+      "nilai": 17,
+      "satuan": "tahun",
+      "nama": "[NAMA — WAJIB IZIN]",
+      "visual": "angka raksasa lalu foto fade-in pelan",
+      "field_id": "MK-01..MK-03"
+    },
+    {
+      "beat": 6,
+      "segmen": "Training & Kegiatan",
+      "durasi_detik": 12,
+      "headline": "24 TRAINING • 68 JAM • 410 PESERTA",
+      "nilai": {
+        "sesi": 24,
+        "jam": 68,
+        "peserta": 410
+      },
+      "visual": "tiga count-up berurutan",
+      "field_id": "TR-01..TR-03"
+    },
+    {
+      "beat": 7,
+      "segmen": "Sistem Baru",
+      "durasi_detik": 12,
+      "headline": "5 SISTEM BARU HIDUP TAHUN INI",
+      "nilai": 5,
+      "satuan": "sistem",
+      "daftar_kandidat_contoh": [
+        "GLPI",
+        "Paperless-ngx / DMS",
+        "PenMark",
+        "Kaspersky",
+        "Jaringan area baru"
+      ],
+      "visual": "kartu sistem muncul satu-satu + angka dampak",
+      "field_id": "SB-01..SB-06",
+      "_catatan": "Daftar ini contoh kandidat dari pekerjaan IT 2026 — konfirmasi go-live & angka dampaknya dulu"
+    },
+    {
+      "beat": 8,
+      "segmen": "Menu Favorit",
+      "durasi_detik": 8,
+      "headline": "JUARA MAKAN SIANG: [MENU #1]",
+      "top3_persen": {
+        "menu_1": 38,
+        "menu_2": 27,
+        "menu_3": 19
+      },
+      "responden": 86,
+      "visual": "podium Top 3",
+      "field_id": "MN-01..MN-04"
+    },
+    {
+      "beat": 9,
+      "segmen": "Jumat Bugar",
+      "durasi_detik": 10,
+      "headline": "HARI PALING DITUNGGU: JUMAT — 34 KALI KITA BUGAR BARENG",
+      "nilai": 34,
+      "satuan": "sesi",
+      "visual": "kalender Jumat menyala satu-satu + count-up",
+      "field_id": "JB-01"
+    },
+    {
+      "beat": 10,
+      "segmen": "Event Terbesar",
+      "durasi_detik": 10,
+      "headline": "MOMEN TERBESAR: [NAMA EVENT]",
+      "nilai": 0,
+      "satuan": "peserta",
+      "visual": "full-bleed foto event + angka di atas foto",
+      "field_id": "EV-01..EV-02"
+    },
+    {
+      "beat": 11,
+      "segmen": "Rekap Superlatif",
+      "durasi_detik": 8,
+      "headline": "KOPI 64% — TEH 36%",
+      "visual": "fun fact kilat bergantian",
+      "field_id": "FN-01..FN-03"
+    },
+    {
+      "beat": 12,
+      "segmen": "Closing",
+      "durasi_detik": 10,
+      "headline": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027",
+      "visual": "teks penutup + logo lockup",
+      "aset": [
+        "logo"
+      ]
+    }
+  ]
+}
