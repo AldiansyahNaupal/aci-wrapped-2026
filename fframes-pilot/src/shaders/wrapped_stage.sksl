@@ -1,0 +1,107 @@
+uniform float3 iResolution;
+uniform float uTime;
+uniform float uBeat;
+uniform float uImpact;
+uniform float2 uFocusPos;
+uniform float3 uBaseColor;
+uniform float3 uToneColor;
+uniform float3 uAccentColor;
+uniform float uMode;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.23);
+    return fract(p.x * p.y);
+}
+
+float noise2(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+float hexDist(float2 p) {
+    p = abs(p);
+    float c = dot(p, float2(0.5, 0.8660254));
+    return max(c, p.x);
+}
+
+half4 main(float2 coord) {
+    float2 res = max(iResolution.xy, float2(1.0, 1.0));
+    float2 uv = coord / res;
+    float aspect = res.x / res.y;
+    float2 p = float2((uv.x - 0.5) * aspect, uv.y - 0.5);
+    float2 focusP = float2((uFocusPos.x - 0.5) * aspect, uFocusPos.y - 0.5);
+
+    float dFocus = length(p - focusP);
+    float ringRadius = uImpact * 1.9;
+    float ringBand = exp(-pow((dFocus - ringRadius) * 7.0, 2.0)) * step(0.005, uImpact) * (1.0 - smoothstep(0.65, 1.0, uImpact));
+
+    float3 col = uBaseColor;
+
+    if (uMode < 0.5) {
+        // Mode 0: Analytic Hexagon Honeycomb (Opening & Closing ONLY)
+        float scale = 11.0;
+        float2 huv = p * scale + float2(uTime * 0.16, -uTime * 0.09);
+        float2 r = float2(1.0, 1.7320508);
+        float2 h = r * 0.5;
+        float2 a = mod(huv, r) - h;
+        float2 b = mod(huv - h, r) - h;
+        float2 gv = dot(a, a) < dot(b, b) ? a : b;
+        float2 id = huv - gv;
+        float edgeDist = 0.5 - hexDist(gv);
+        float cellRand = hash21(id);
+        float wave = sin(id.x * 0.45 + id.y * 0.35 - uTime * 1.9 + cellRand * 2.2) * 0.5 + 0.5;
+        float borderLine = 1.0 - smoothstep(0.015, 0.048, edgeDist);
+        col = mix(uBaseColor, uToneColor, wave * 0.24 + cellRand * 0.08);
+        col = mix(col, uAccentColor, ringBand * (0.42 + 0.22 * uBeat));
+        col = mix(col, uAccentColor, borderLine * (0.10 + 0.12 * uBeat + 0.36 * ringBand));
+    } else if (uMode < 1.5) {
+        // Mode 1: Kinetic Diagonal Stripes flowing & pulsing on beat
+        float diag = (p.x * 0.8 + p.y * 0.6) * 10.5 - uTime * 0.75;
+        float stripe = smoothstep(0.35, 0.65, sin(diag * 3.14159) * 0.5 + 0.5);
+        float fine = smoothstep(0.86, 0.96, sin(diag * 6.28318) * 0.5 + 0.5);
+        col = mix(uBaseColor, uToneColor, stripe * (0.26 + 0.10 * uBeat));
+        col = mix(col, uAccentColor, fine * (0.08 + 0.10 * uBeat) + ringBand * 0.38);
+    } else if (uMode < 2.5) {
+        // Mode 2: Organic Topographic Contour Waves (Spotify Wrapped style)
+        float n = noise2(p * 2.8 + float2(uTime * 0.18, -uTime * 0.12));
+        float n2 = noise2(p * 4.5 + float2(-uTime * 0.14, uTime * 0.16));
+        float field = (n * 0.65 + n2 * 0.35) * 7.5 + sin(p.x * 2.5 - uTime * 0.6) * 0.5;
+        float contour = abs(fract(field) - 0.5) * 2.0;
+        float line = 1.0 - smoothstep(0.06, 0.14, contour);
+        col = mix(uBaseColor, uToneColor, smoothstep(0.25, 0.75, n) * 0.32);
+        col = mix(col, uAccentColor, line * (0.14 + 0.14 * uBeat) + ringBand * 0.36);
+    } else if (uMode < 3.5) {
+        // Mode 3: Rotating Sunburst Rays + Breathing Halftone Dots
+        float2 rp = p - focusP;
+        float ang = atan(rp.y, rp.x) + uTime * 0.12;
+        float rays = smoothstep(0.35, 0.75, sin(ang * 14.0) * 0.5 + 0.5);
+        float radialFade = exp(-length(rp) * 0.9);
+        float2 dotUv = fract(p * 18.0) - 0.5;
+        float dotMask = 1.0 - smoothstep(0.14, 0.24, length(dotUv));
+        col = mix(uBaseColor, uToneColor, rays * radialFade * (0.30 + 0.12 * uBeat));
+        col = mix(col, uAccentColor, dotMask * 0.06 + ringBand * 0.36);
+    } else {
+        // Mode 4: Dynamic Wrapped Wave-Checker Ribbon Warp
+        float wx = p.x + sin(p.y * 4.0 + uTime * 1.4) * 0.12;
+        float wy = p.y + cos(p.x * 3.5 - uTime * 1.1) * 0.12;
+        float cx = floor(wx * 6.5);
+        float cy = floor(wy * 6.5);
+        float chk = mod(cx + cy, 2.0);
+        col = mix(uBaseColor, uToneColor, chk * (0.16 + 0.08 * uBeat));
+        col = mix(col, uAccentColor, ringBand * 0.40);
+    }
+
+    // Subtle risograph paper grain
+    float grain = hash21(coord + float2(uTime * 97.3, uTime * 193.1)) - 0.5;
+    col += grain * 0.024;
+
+    col = clamp(col, 0.0, 1.0);
+    return half4(col, 1.0);
+}

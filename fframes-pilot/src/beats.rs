@@ -1,21 +1,41 @@
-pub const TOTAL_DURATION: f32 = 127.060;
+pub const TOTAL_DURATION: f32 = 134.0;
 
-/// Exact scene start/end boundaries from beats.json snap_downbeat.
-pub const S1_START: f32 = 0.000;
-pub const S2_START: f32 = 7.059;
-pub const S3_START: f32 = 17.067;
-pub const S4_START: f32 = 27.051;
-pub const S5_START: f32 = 39.056;
-pub const S6_START: f32 = 49.064;
-pub const S7_START: f32 = 61.068;
-pub const S8_START: f32 = 73.073;
-pub const S9_START: f32 = 81.061;
-pub const S10_START: f32 = 91.069;
-pub const S11_START: f32 = 101.053;
-pub const S12_START: f32 = 117.075;
+/// 15 scene start timestamps (134.0s = 2m 14s).
+pub const S1_OPENING: f32 = 0.0;
+pub const S2_KARYAWAN: f32 = 7.0;
+pub const S3_BARU: f32 = 16.0;
+pub const S4_GENERASI: f32 = 25.0;
+pub const S5_LOYALITAS: f32 = 35.0;
+pub const S6_PENSIUN: f32 = 44.0;
+pub const S7_TRAINING: f32 = 53.0;
+pub const S8_SISTEM: f32 = 63.0;
+pub const S9_MENU: f32 = 73.0;
+pub const S10_JUMAT: f32 = 81.0;
+pub const S11A_CNY: f32 = 90.0;
+pub const S11B_HBH: f32 = 96.0;
+pub const S11C_FEST: f32 = 102.0;
+pub const S12_TYDK: f32 = 108.0;
+pub const S13_CLOSING: f32 = 126.0;
 
-/// Full downbeats_detik from beats.json (every 4 beats, 117.5 BPM).
-pub const DOWNBEATS: [f32; 64] = [
+pub const SCENE_BOUNDARIES: [f32; 14] = [
+    S2_KARYAWAN,
+    S3_BARU,
+    S4_GENERASI,
+    S5_LOYALITAS,
+    S6_PENSIUN,
+    S7_TRAINING,
+    S8_SISTEM,
+    S9_MENU,
+    S10_JUMAT,
+    S11A_CNY,
+    S11B_HBH,
+    S11C_FEST,
+    S12_TYDK,
+    S13_CLOSING,
+];
+
+/// Downbeats from beats.json (117.5 BPM) covering 0..134s.
+pub const DOWNBEATS: [f32; 66] = [
     1.068, 3.065, 5.062, 7.059, 9.056, 11.076, 13.073, 15.070,
     17.067, 19.064, 21.060, 23.057, 25.054, 27.051, 29.048, 31.068,
     33.065, 35.062, 37.059, 39.056, 41.053, 43.073, 45.070, 47.067,
@@ -24,9 +44,9 @@ pub const DOWNBEATS: [f32; 64] = [
     81.061, 83.058, 85.055, 87.052, 89.072, 91.069, 93.066, 95.062,
     97.059, 99.056, 101.053, 103.073, 105.070, 107.067, 109.064, 111.061,
     113.081, 115.078, 117.075, 119.072, 121.069, 123.066, 125.063, 127.060,
+    129.060, 131.060,
 ];
 
-/// Beat pulse in 0.0..1.0 decaying sharply after each downbeat/half-beat.
 pub fn beat_pulse(t: f32) -> f32 {
     let mut best = 0.0_f32;
     for &b in &DOWNBEATS {
@@ -37,7 +57,6 @@ pub fn beat_pulse(t: f32) -> f32 {
                 best = p;
             }
         }
-        // Subtle half-downbeat (~1.0s) pulse
         let dt2 = t - (b + 1.0);
         if dt2 >= 0.0 && dt2 < 0.35 {
             let p = (-dt2 * 12.0).exp() * 0.55;
@@ -49,7 +68,6 @@ pub fn beat_pulse(t: f32) -> f32 {
     best
 }
 
-/// Returns 0.0..1.0 shockwave progress over 1.45s after `hit_at` for interactive hex shader ripple.
 pub fn impact_wave(local_t: f32, hit_at: f32) -> f32 {
     let dt = local_t - hit_at;
     if dt <= 0.0 || dt >= 1.45 {
