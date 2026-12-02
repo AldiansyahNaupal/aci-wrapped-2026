@@ -190,6 +190,8 @@ html, body {
 #s1-hero { font-size: 220px; font-weight: 900; line-height: 0.92; letter-spacing: -0.03em; color: var(--ink); display: inline-block; visibility: hidden; }
 #s1-year { font-size: 220px; font-weight: 900; line-height: 0.92; color: var(--yellow); display: inline-block; visibility: hidden; margin-left: 28px; font-variant-numeric: tabular-nums; }
 #s1-pill { position: absolute; left: 96px; top: 690px; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 18px 44px; font-size: var(--t-label); font-weight: 700; visibility: hidden; }
+#s1-year-bar { position: absolute; left: 96px; top: 790px; width: 680px; height: 22px; background: color-mix(in srgb, var(--ink) 20%, transparent); border: 5px solid var(--ink); overflow: hidden; }
+#s1-year-fill { width: 100%; height: 100%; background: var(--yellow); transform-origin: 0% 50%; transform: scaleX(0); }
 
 /* Lipatan stiker untuk Transisi E: Sticker Peel */
 #peel-flap {
@@ -204,38 +206,46 @@ html, body {
   pointer-events: none;
 }
 
-/* === SCENE 2: TOTAL KARYAWAN === */
+/* === SCENE 2: TOTAL KARYAWAN (ISOTYPE + DIVISI BARS) === */
 #s2-setup-wrap { position: absolute; left: 96px; top: 80px; }
 #s2-setup { font-size: var(--t-setup); font-weight: 700; line-height: 1.1; color: var(--ink); letter-spacing: -0.02em; }
 #dd-exclaim { left: 1042px; top: 58px; width: 64px; height: 92px; }
-#s2-hero-wrap { position: absolute; left: 96px; top: 285px; padding: 0 54px 30px 0; }
+#s2-hero-wrap { position: absolute; left: 96px; top: 245px; padding: 0 54px 30px 0; }
 #s2-hero-num {
-  font-size: var(--t-hero-number); font-weight: 900; line-height: 0.88;
-  color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: 0.06em;
+  font-size: 360px; font-weight: 900; line-height: 0.88;
+  color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
   transform-origin: 0% 80%; display: inline-block;
 }
+#s2-isotype {
+  position: absolute; left: 730px; top: 280px; width: 570px; height: 310px;
+  display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; align-items: center;
+}
+.s2-iso-cell { width: 46px; height: 52px; }
+.s2-iso-svg { width: 100%; height: 100%; overflow: visible; }
+.s2-iso-shape { fill: color-mix(in srgb, var(--ink) 22%, transparent); stroke: var(--ink); stroke-width: 3; }
 #s2-pill {
-  position: absolute; left: 96px; top: 724px;
+  position: absolute; left: 96px; top: 615px;
   background: var(--paper); color: var(--ink);
-  border-radius: 999px; padding: 18px 46px;
+  border-radius: 999px; padding: 16px 44px;
   font-size: var(--t-label); font-weight: 700; line-height: 1.15;
   visibility: hidden;
 }
 .pill-target { position: relative; display: inline-block; }
 #dd-circle { position: absolute; left: -18px; top: -14px; width: calc(100% + 36px); height: calc(100% + 28px); overflow: visible; pointer-events: none; }
-#dd-squiggle { left: 108px; top: 822px; width: 340px; height: 32px; }
-#dd-arrow { left: 1118px; top: 455px; width: 195px; height: 130px; }
-#s2-eq {
-  position: absolute; left: 96px; top: 892px;
-  width: 370px; height: 108px;
-  display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; align-items: end;
+#dd-squiggle { left: 108px; top: 706px; width: 340px; height: 32px; }
+#dd-arrow { left: 1180px; top: 610px; width: 170px; height: 110px; }
+#s2-div-bars {
+  position: absolute; left: 96px; top: 755px; width: 1180px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 28px;
 }
-.eq-slot { height: 100%; overflow: hidden; display: flex; align-items: flex-end; }
-.eq-bar { width: 100%; height: 100%; background: var(--ink); transform-origin: 50% 100%; }
-.eq-slot:nth-child(odd) .eq-bar { background: var(--paper); }
+.s2-div-item { display: flex; flex-direction: column; gap: 6px; }
+.s2-div-lbl { font-size: var(--t-min); font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+.s2-div-track { width: 100%; height: 28px; background: color-mix(in srgb, var(--ink) 18%, transparent); border: 4px solid var(--ink); overflow: hidden; }
+.s2-div-fill { width: 100%; height: 100%; background: var(--paper); transform-origin: 0% 50%; transform: scaleX(0); }
+.s2-div-item:nth-child(even) .s2-div-fill { background: var(--yellow); }
 #st-team { left: 1410px; top: 58px; width: 410px; height: 280px; }
-#st-star { left: 1150px; top: 115px; width: 210px; height: 210px; }
-#s2-photo-frame { left: 1370px; top: 390px; width: 440px; height: 295px; }
+#st-star { left: 1150px; top: 68px; width: 200px; height: 200px; }
+#s2-photo-frame { left: 1370px; top: 385px; width: 440px; height: 295px; }
 #s2-photo-frame img { object-position: center 25%; }
 
 /* Pin Badge 3D Koin 2-Sisi (parent perspective: 900px; tidak pakai filter di preserve-3d parent) */
@@ -269,13 +279,22 @@ html, body {
 #s2-confetti { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
 .conf-piece { position: absolute; left: 560px; top: 520px; visibility: hidden; }
 
-/* === SCENE 3: KARYAWAN BARU === */
+/* === SCENE 3: KARYAWAN BARU (KALENDER MINI 12 BULAN + STIKER NAMA + KARTU FOTO) === */
 #s3-setup-wrap { position: absolute; left: 96px; top: 80px; }
 #s3-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
-#s3-hero-wrap { position: absolute; left: 96px; top: 210px; padding: 0 54px 30px 0; }
-#s3-hero-num { font-size: var(--t-hero-number); font-weight: 900; line-height: 0.88; color: var(--ink); font-variant-numeric: tabular-nums; display: inline-block; }
-#s3-pill { position: absolute; left: 96px; top: 645px; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 18px 44px; font-size: var(--t-label); font-weight: 700; visibility: hidden; }
-#s3-names { position: absolute; left: 96px; top: 765px; display: flex; align-items: center; gap: 28px; }
+#s3-hero-wrap { position: absolute; left: 96px; top: 205px; padding: 0 54px 30px 0; }
+#s3-hero-num { font-size: 380px; font-weight: 900; line-height: 0.88; color: var(--ink); font-variant-numeric: tabular-nums; display: inline-block; }
+#s3-cal {
+  position: absolute; left: 455px; top: 225px; width: 580px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+}
+.s3-month {
+  height: 92px; background: var(--paper); border: 6px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink); display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 900; color: var(--ink);
+}
+#s3-pill { position: absolute; left: 96px; top: 615px; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 18px 44px; font-size: var(--t-label); font-weight: 700; visibility: hidden; }
+#s3-names { position: absolute; left: 96px; top: 745px; display: flex; align-items: center; gap: 28px; }
 .s3-name-sticker {
   background: var(--paper); color: var(--ink);
   border: 7px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
@@ -287,34 +306,63 @@ html, body {
 #s3-photo-1 { left: 1120px; top: 130px; width: 680px; height: 420px; }
 #s3-photo-2 { left: 1220px; top: 590px; width: 580px; height: 370px; }
 
-/* === SCENE 4: GENERASI === */
+/* === SCENE 4: GENERASI (BAR RACE HORIZONTAL 4 BAR) === */
 #s4-setup-wrap { position: absolute; left: 96px; top: 80px; }
 #s4-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
-#s4-hero { position: absolute; left: 96px; top: 170px; font-size: var(--t-hero-word); font-weight: 900; line-height: 0.94; color: var(--ink); visibility: hidden; }
-#s4-donut { position: absolute; left: 130px; top: 430px; width: 520px; height: 520px; overflow: visible; }
-#s4-legend { position: absolute; left: 760px; top: 450px; width: 1040px; display: flex; flex-direction: column; gap: 26px; }
-.s4-leg-row { display: flex; align-items: center; gap: 24px; padding: 18px 28px; background: var(--paper); border: 6px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); visibility: hidden; }
-.s4-leg-dot { width: 34px; height: 34px; border: 4px solid var(--ink); flex-shrink: 0; }
-.s4-leg-name { font-size: 46px; font-weight: 900; color: var(--ink); }
-.s4-leg-pct { margin-left: auto; font-size: 54px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--ink); }
+#s4-hero { position: absolute; left: 96px; top: 165px; font-size: 160px; font-weight: 900; line-height: 0.94; color: var(--ink); visibility: hidden; }
+#s4-race { position: absolute; left: 96px; top: 385px; width: 1728px; display: flex; flex-direction: column; gap: 30px; }
+.s4-race-row { display: flex; align-items: center; gap: 28px; }
+.s4-race-lbl { width: 290px; font-size: 48px; font-weight: 900; color: var(--ink); flex-shrink: 0; }
+.s4-race-track { flex: 1; display: flex; align-items: center; gap: 24px; }
+.s4-race-bar {
+  height: 92px; border: 7px solid var(--ink); box-shadow: 12px 12px 0 var(--ink);
+  transform-origin: 0% 50%; transform: scaleX(0);
+}
+.s4-race-pct { font-size: 64px; font-weight: 900; color: var(--paper); font-variant-numeric: tabular-nums; flex-shrink: 0; min-width: 150px; }
 
-/* === SCENE 5: MASA KERJA TERLAMA === */
-#s5-setup-wrap { position: absolute; left: 96px; top: 80px; }
+/* === SCENE 5: MASA KERJA TERLAMA (ODOMETER TAHUN + TIMELINE + 17 TAHUN) === */
+#s5-setup-wrap { position: absolute; left: 96px; top: 72px; }
 #s5-setup { font-size: var(--t-setup); font-weight: 700; color: var(--paper); }
-#s5-hero-wrap { position: absolute; left: 96px; top: 210px; padding: 0 54px 30px 0; }
-#s5-hero-num { font-size: var(--t-hero-number); font-weight: 900; line-height: 0.88; color: var(--yellow); font-variant-numeric: tabular-nums; display: inline-block; }
-#s5-pill { position: absolute; left: 96px; top: 700px; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 18px 44px; font-size: var(--t-label); font-weight: 700; visibility: hidden; }
-#s5-nama { position: absolute; left: 96px; top: 810px; font-size: 48px; font-weight: 700; color: var(--paper); visibility: hidden; }
+#s5-odometer {
+  position: absolute; left: 96px; top: 175px;
+  display: flex; align-items: center; gap: 16px;
+}
+.s5-odo-drum {
+  width: 112px; height: 136px; overflow: hidden;
+  background: var(--paper); border: 7px solid var(--yellow); box-shadow: 10px 10px 0 var(--coral);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 98px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums;
+}
+#s5-timeline-svg { position: absolute; left: 96px; top: 345px; width: 920px; height: 90px; overflow: visible; }
+#s5-hero-wrap { position: absolute; left: 96px; top: 440px; padding: 0 54px 20px 0; }
+#s5-hero-num { font-size: 230px; font-weight: 900; line-height: 0.9; color: var(--yellow); font-variant-numeric: tabular-nums; display: inline-block; visibility: hidden; }
+#s5-pill { position: absolute; left: 96px; top: 710px; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 18px 44px; font-size: var(--t-label); font-weight: 700; visibility: hidden; }
+#s5-nama { position: absolute; left: 96px; top: 820px; font-size: 48px; font-weight: 700; color: var(--paper); visibility: hidden; }
 #s5-photo { left: 1140px; top: 150px; width: 670px; height: 780px; }
 #s5-photo img { object-position: center 20%; }
 
-/* === SCENE 6: TRAINING & KEGIATAN === */
+/* === SCENE 6: TRAINING & KEGIATAN (TIGA METER VERTIKAL + KURSI PESERTA) === */
 #s6-setup-wrap { position: absolute; left: 96px; top: 80px; }
 #s6-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
-#s6-stats { position: absolute; left: 96px; top: 220px; width: 880px; display: flex; flex-direction: column; gap: 36px; }
-.s6-stat-box { background: var(--paper); border: 8px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); padding: 24px 36px; display: flex; align-items: baseline; justify-content: space-between; visibility: hidden; }
-.s6-stat-num { font-size: 112px; font-weight: 900; line-height: 0.95; color: var(--ink); font-variant-numeric: tabular-nums; }
-.s6-stat-lbl { font-size: 44px; font-weight: 700; color: var(--ink); }
+#s6-meters {
+  position: absolute; left: 96px; top: 210px; width: 880px; height: 470px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: end;
+}
+.s6-meter-col { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
+.s6-meter-num { font-size: 96px; font-weight: 900; line-height: 0.9; color: var(--ink); font-variant-numeric: tabular-nums; text-align: center; }
+.s6-meter-track {
+  width: 100%; background: color-mix(in srgb, var(--ink) 16%, transparent);
+  border: 7px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
+  overflow: hidden; display: flex; align-items: flex-end;
+}
+.s6-meter-fill { width: 100%; height: 100%; transform-origin: 50% 100%; transform: scaleY(0); }
+.s6-meter-lbl { font-size: var(--t-label); font-weight: 900; color: var(--ink); text-align: center; }
+#s6-chairs {
+  position: absolute; left: 96px; top: 720px; width: 880px;
+  display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px;
+}
+.s6-chair-svg { width: 64px; height: 64px; overflow: visible; }
+.s6-chair-fill { fill: color-mix(in srgb, var(--ink) 20%, transparent); stroke: var(--ink); stroke-width: 4; }
 #s6-photo-1 { left: 1060px; top: 120px; width: 380px; height: 270px; }
 #s6-photo-2 { left: 1470px; top: 120px; width: 350px; height: 270px; }
 #s6-photo-3 { left: 1060px; top: 430px; width: 380px; height: 270px; }
@@ -343,8 +391,10 @@ html, body {
 .s7-num { font-size: 90px; font-weight: 900; line-height: 1; color: var(--paper); font-variant-numeric: tabular-nums; min-width: 138px; flex-shrink: 0; display: inline-block; transform-origin: 0% 60%; }
 .s7-name { font-size: var(--t-list); font-weight: 900; line-height: 1.05; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
 .s7-impact { font-size: var(--t-label); font-weight: 400; line-height: 1.2; color: var(--ink); margin-left: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.s7-thumb { margin-left: auto; align-self: center; width: 160px; height: 96px; border: 5px solid var(--paper); background: var(--ink); overflow: hidden; flex-shrink: 0; visibility: hidden; }
+.s7-thumb { margin-left: 20px; align-self: center; width: 160px; height: 96px; border: 5px solid var(--paper); background: var(--ink); overflow: hidden; flex-shrink: 0; visibility: hidden; }
 .s7-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.s7-meter-track { margin-left: auto; align-self: center; width: 150px; height: 20px; background: color-mix(in srgb, var(--ink) 20%, transparent); border: 4px solid var(--ink); overflow: hidden; flex-shrink: 0; }
+.s7-meter-fill { width: 100%; height: 100%; background: var(--yellow); transform-origin: 0% 50%; transform: scaleX(0); }
 #s7-install-wrap { position: absolute; left: 96px; top: 916px; height: 70px; overflow: hidden; }
 #s7-install { height: 70px; display: flex; align-items: center; gap: 24px; }
 #s7-install-progress { display: flex; align-items: center; gap: 20px; }
@@ -364,74 +414,139 @@ html, body {
 #s7-marquee { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: var(--ink); color: var(--paper); display: flex; align-items: center; overflow: hidden; }
 #s7-marquee-track { white-space: nowrap; font-size: 28px; font-weight: 700; letter-spacing: 0.02em; }
 
-/* === SCENE 8: MENU FAVORIT === */
+/* === SCENE 8: MENU FAVORIT (PODIUM BAR + PIRING UAP) === */
 #s8-setup-wrap { position: absolute; left: 96px; top: 80px; }
 #s8-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
 #s8-hero { position: absolute; left: 96px; top: 170px; font-size: 136px; font-weight: 900; line-height: 0.96; color: var(--ink); visibility: hidden; }
 #s8-podium { position: absolute; left: 96px; bottom: 80px; width: 1020px; height: 560px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: end; }
-.s8-pod { background: var(--paper); border: 8px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transform-origin: 50% 100%; visibility: hidden; }
+.s8-pod-col { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+#s8-plate-wrap { position: relative; width: 136px; height: 96px; margin-bottom: -8px; visibility: hidden; }
+#s8-plate-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(6px 6px 0 var(--ink)); }
+.s8-pod { width: 100%; background: var(--paper); border: 8px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; transform-origin: 50% 100%; visibility: hidden; }
+.s8-pod-col:nth-child(2) .s8-pod { background: var(--green); }
 .s8-pod-rank { font-size: 86px; font-weight: 900; color: var(--coral); line-height: 0.9; }
+.s8-pod-col:nth-child(2) .s8-pod-rank { color: var(--ink); }
 .s8-pod-pct { font-size: 72px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
 .s8-pod-name { font-size: 34px; font-weight: 700; color: var(--ink); }
 #s8-photo { left: 1180px; top: 240px; width: 640px; height: 640px; }
 
-/* === SCENE 9: JUMAT BUGAR === */
+/* === SCENE 9: JUMAT BUGAR (KALENDER JUMAT + PODIUM TOP 3) === */
 #s9-setup-wrap { position: absolute; left: 96px; top: 80px; max-width: 820px; }
 #s9-setup { font-size: 52px; font-weight: 700; color: var(--ink); }
-#s9-hero-wrap { position: absolute; left: 96px; top: 190px; padding: 0 54px 30px 0; }
-#s9-hero-num { font-size: 300px; font-weight: 900; line-height: 0.88; color: var(--paper); font-variant-numeric: tabular-nums; visibility: hidden; display: inline-block; }
-#s9-pill { position: absolute; left: 96px; top: 495px; background: var(--yellow); color: var(--ink); border: 6px solid var(--ink); border-radius: 999px; padding: 16px 38px; font-size: var(--t-label); font-weight: 900; visibility: hidden; }
-#s9-cal { position: absolute; left: 96px; top: 610px; width: 760px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px; }
+#s9-hero-wrap { position: absolute; left: 96px; top: 185px; padding: 0 54px 30px 0; }
+#s9-hero-num { font-size: 290px; font-weight: 900; line-height: 0.88; color: var(--paper); font-variant-numeric: tabular-nums; visibility: hidden; display: inline-block; }
+#s9-pill { position: absolute; left: 96px; top: 485px; background: var(--yellow); color: var(--ink); border: 6px solid var(--ink); border-radius: 999px; padding: 14px 36px; font-size: var(--t-label); font-weight: 900; visibility: hidden; }
+#s9-cal { position: absolute; left: 96px; top: 600px; width: 760px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px; }
 .s9-dot { height: 54px; background: var(--ink); border: 4px solid var(--ink); visibility: hidden; }
-#s9-top3 { position: absolute; left: 96px; top: 610px; width: 780px; display: flex; flex-direction: column; gap: 16px; visibility: hidden; }
-#s9-top3-title { font-size: 32px; font-weight: 900; color: var(--yellow); letter-spacing: 0.02em; }
-.s9-top-row {
-  display: flex; align-items: center; gap: 22px;
+#s9-top3 { position: absolute; left: 96px; top: 585px; width: 800px; display: flex; flex-direction: column; gap: 14px; visibility: hidden; }
+#s9-top3-title { font-size: 30px; font-weight: 900; color: var(--yellow); letter-spacing: 0.02em; }
+#s9-top3-list { width: 100%; height: 290px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; }
+.s9-pod-step {
   background: var(--paper); border: 6px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
-  padding: 14px 28px; visibility: hidden;
+  padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+  transform-origin: 50% 100%; visibility: hidden;
 }
-.s9-top-rank { font-size: 40px; font-weight: 900; color: var(--coral); font-variant-numeric: tabular-nums; }
-.s9-top-name { font-size: 36px; font-weight: 900; color: var(--ink); }
+.s9-pod-step.is-first { background: var(--yellow); }
+.s9-top-rank { font-size: 46px; font-weight: 900; color: var(--coral); font-variant-numeric: tabular-nums; line-height: 0.95; }
+.s9-pod-step.is-first .s9-top-rank { color: var(--ink); }
+.s9-top-name { font-size: 28px; font-weight: 900; color: var(--ink); line-height: 1.15; }
 #s9-photo-1 { left: 960px; top: 120px; width: 420px; height: 420px; }
 #s9-photo-2 { left: 1420px; top: 120px; width: 400px; height: 420px; }
 #s9-photo-3 { left: 960px; top: 580px; width: 860px; height: 400px; }
 
-/* === SCENE 10: ACARA INTERNAL === */
-#s10-setup-wrap { position: absolute; left: 96px; top: 80px; }
-#s10-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
-#s10-hero { position: absolute; left: 96px; top: 165px; font-size: 80px; font-weight: 900; line-height: 1.0; color: var(--ink); max-width: 820px; visibility: hidden; }
-#s10-cards { position: absolute; left: 96px; top: 475px; width: 800px; display: flex; flex-direction: column; gap: 22px; }
-.s10-ev-card {
-  background: var(--paper); color: var(--ink);
-  border: 7px solid var(--ink); box-shadow: 12px 12px 0 var(--ink);
-  padding: 22px 36px; font-size: 44px; font-weight: 900; visibility: hidden;
+/* === SCENE 10: ACARA INTERNAL (FULL-BLEED FOTO + TIKET DISOBEK BERTUMPUK) === */
+#s10-photo { left: 0; top: 0; width: 1920px; height: 1080px; border: none; box-shadow: none; z-index: 1; }
+#s10-header-card {
+  position: absolute; left: 96px; top: 72px; max-width: 880px;
+  background: var(--coral); border: 8px solid var(--ink); box-shadow: 14px 14px 0 var(--ink);
+  padding: 28px 40px; z-index: 5;
 }
-.s10-ev-card:nth-child(2) { background: var(--yellow); }
-.s10-ev-card:nth-child(3) { background: var(--green); }
-#s10-photo { left: 960px; top: 140px; width: 860px; height: 780px; }
-
-/* === SCENE 11: THINGS YOU DIDN'T KNOW === */
-#s11-setup-wrap { position: absolute; left: 96px; top: 72px; }
-#s11-setup { font-size: var(--t-setup); font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
-#s11-facts { position: absolute; left: 96px; top: 200px; right: 96px; bottom: 90px; }
-.s11-fact {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; gap: 64px;
+#s10-setup-wrap { margin-bottom: 10px; }
+#s10-setup { font-size: 44px; font-weight: 700; color: var(--ink); }
+#s10-hero { font-size: 76px; font-weight: 900; line-height: 1.0; color: var(--ink); visibility: hidden; }
+#s10-cards { position: absolute; left: 110px; top: 455px; width: 820px; display: flex; flex-direction: column; gap: 22px; }
+.s10-ticket {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  background: var(--paper); color: var(--ink);
+  border: 7px solid var(--ink); box-shadow: 14px 14px 0 var(--ink);
+  padding: 26px 42px; font-size: 46px; font-weight: 900;
   visibility: hidden;
 }
-.s11-icon-box {
-  width: 300px; height: 300px; flex-shrink: 0;
-  filter: drop-shadow(12px 12px 0 var(--ink));
+.s10-ticket:nth-child(2) { background: var(--yellow); margin-left: 36px; }
+.s10-ticket:nth-child(3) { background: var(--green); margin-left: 16px; }
+.s10-ticket-stub {
+  padding-left: 28px; margin-left: 24px;
+  border-left: 6px dashed var(--ink);
+  font-size: 28px; font-weight: 900; letter-spacing: 0.06em;
 }
-.s11-fact-text { display: flex; flex-direction: column; gap: 18px; }
+
+/* === SCENE 11: THINGS YOU DIDN'T KNOW (PIKTOGRAM ISI + BAR RACE + JAM) === */
+#s11-setup-wrap { position: absolute; left: 96px; top: 64px; }
+#s11-setup { font-size: var(--t-setup); font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+#s11-facts { position: absolute; left: 96px; top: 168px; right: 96px; bottom: 72px; }
+.s11-fact {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; gap: 68px;
+  visibility: hidden;
+}
+#s11-galon-svg { width: 350px; height: 500px; flex-shrink: 0; filter: drop-shadow(14px 14px 0 var(--ink)); overflow: visible; }
+.s11-fact-text { display: flex; flex-direction: column; gap: 20px; flex: 1; }
 .s11-fact-lbl {
   display: inline-block; align-self: flex-start;
   background: var(--yellow); color: var(--ink);
   border: 6px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
-  padding: 12px 30px; font-size: 42px; font-weight: 900;
+  padding: 12px 30px; font-size: 40px; font-weight: 900;
 }
-.s11-fact-main { font-size: 136px; font-weight: 900; line-height: 0.94; color: var(--ink); font-variant-numeric: tabular-nums; }
-.s11-fact-sub { font-size: 72px; font-weight: 900; color: var(--paper); font-variant-numeric: tabular-nums; }
+.s11-fact-main { font-size: 164px; font-weight: 900; line-height: 0.92; color: var(--ink); font-variant-numeric: tabular-nums; }
+.s11-fact-conv {
+  display: inline-block; align-self: flex-start;
+  background: var(--paper); color: var(--ink);
+  border: 6px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+  padding: 14px 32px; font-size: 46px; font-weight: 900;
+  font-variant-numeric: tabular-nums; visibility: hidden;
+}
+/* Sub-beat 2: Grid 23 Cangkir Kopi + Uap */
+#s11-coffee-box { position: relative; width: 640px; flex-shrink: 0; padding-top: 64px; }
+#s11-coffee-steam { position: absolute; left: 80px; top: 0; width: 460px; height: 70px; overflow: visible; }
+#s11-coffee-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; }
+.s11-cup-svg { width: 66px; height: 66px; overflow: visible; }
+.s11-cup-body { fill: color-mix(in srgb, var(--ink) 20%, transparent); stroke: var(--ink); stroke-width: 4; }
+
+/* Sub-beat 3: Bar Race 5 Ruangan + Jam Berputar + Konversi */
+#s11-f3 { flex-direction: column; align-items: stretch; justify-content: center; gap: 26px; }
+#s11-f3-top { display: flex; align-items: center; gap: 48px; width: 100%; }
+#s11-rooms { flex: 1; display: flex; flex-direction: column; gap: 16px; position: relative; }
+.s11-room-row { display: flex; align-items: center; gap: 18px; position: relative; }
+.s11-room-lbl { width: 240px; font-size: 32px; font-weight: 900; color: var(--ink); flex-shrink: 0; }
+.s11-room-track { flex: 1; display: flex; align-items: center; gap: 16px; }
+.s11-room-bar {
+  height: 54px; background: var(--paper); border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+  transform-origin: 0% 50%; transform: scaleX(0);
+}
+.s11-room-row:nth-child(1) .s11-room-bar { background: var(--green); }
+.s11-room-row:nth-child(2) .s11-room-bar { background: var(--yellow); }
+.s11-room-row:nth-child(3) .s11-room-bar { background: var(--coral); }
+.s11-room-row:nth-child(4) .s11-room-bar { background: var(--pink); }
+.s11-room-num { font-size: 36px; font-weight: 900; color: var(--paper); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+#s11-marathon-sticker {
+  position: absolute; left: 410px; top: 210px;
+  background: var(--yellow); color: var(--ink);
+  border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+  padding: 8px 20px; font-size: 24px; font-weight: 900;
+  transform: rotate(-3deg); visibility: hidden; z-index: 6; white-space: nowrap;
+}
+#s11-clock-panel { width: 470px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+#s11-clock-svg { width: 250px; height: 250px; filter: drop-shadow(10px 10px 0 var(--ink)); overflow: visible; }
+#s11-jam-num { font-size: 108px; font-weight: 900; line-height: 0.92; color: var(--ink); font-variant-numeric: tabular-nums; }
+#s11-jam-lbl { font-size: 32px; font-weight: 900; color: var(--paper); }
+#s11-f3-conv {
+  align-self: flex-start;
+  background: var(--yellow); color: var(--ink);
+  border: 6px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
+  padding: 14px 32px; font-size: var(--t-label); font-weight: 900;
+  visibility: hidden;
+}
+
 #s11-kinetic {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center; gap: 48px;
@@ -444,31 +559,49 @@ html, body {
   white-space: nowrap;
 }
 
-/* === SCENE 12: JUARA CORE VALUES (bg --pink, tanpa angka) === */
+/* === SCENE 12: JUARA CORE VALUES (KARTU FLIP 3D, TANPA ANGKA) === */
 #s12-setup-wrap { position: absolute; left: 96px; top: 72px; }
 #s12-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
-#s12-hero { position: absolute; left: 96px; top: 155px; font-size: 96px; font-weight: 900; line-height: 0.98; color: var(--ink); visibility: hidden; }
-#s12-values { position: absolute; left: 0; right: 0; top: 295px; height: 700px; display: flex; flex-direction: column; }
-.s12-val-row {
-  height: 140px; padding: 0 96px;
-  display: flex; align-items: center; gap: 32px;
+#s12-hero { position: absolute; left: 96px; top: 155px; font-size: 100px; font-weight: 900; line-height: 0.98; color: var(--ink); visibility: hidden; }
+#s12-cards {
+  position: absolute; left: 96px; right: 96px; top: 320px; height: 590px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;
 }
-.s12-val-row.is-band { background: color-mix(in srgb, var(--ink) 10%, transparent); }
-.s12-val-mask { overflow: hidden; flex: 1; }
-.s12-val-inner { display: flex; align-items: baseline; gap: 28px; }
-.s12-val-pill {
-  background: var(--yellow); color: var(--ink);
-  border: 6px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
-  padding: 10px 32px; font-size: 46px; font-weight: 900; min-width: 390px; text-align: center;
+.s12-card-wrap { perspective: 1100px; height: 100%; }
+.s12-card-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d; visibility: hidden;
 }
-.s12-val-name { font-size: 76px; font-weight: 900; color: var(--paper); }
+.s12-card-face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  border: 8px solid var(--ink); box-shadow: 12px 12px 0 var(--ink);
+  padding: 32px 24px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  text-align: center;
+}
+.s12-card-front { background: var(--yellow); color: var(--ink); }
+.s12-card-back { background: var(--paper); color: var(--ink); transform: rotateY(180deg); justify-content: center; gap: 36px; }
+.s12-front-emblem { width: 130px; height: 130px; }
+.s12-front-val { font-size: 40px; font-weight: 900; line-height: 1.05; }
+.s12-back-pill {
+  background: var(--green); color: var(--ink);
+  border: 5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 10px 22px; font-size: 30px; font-weight: 900;
+}
+.s12-back-name { font-size: 58px; font-weight: 900; line-height: 1.05; color: var(--ink); }
 
-/* === SCENE 13: CLOSING === */
-#s13-logo { position: absolute; left: 96px; top: 100px; width: 190px; height: 190px; background: var(--paper); border: 8px solid var(--yellow); box-shadow: 14px 14px 0 var(--coral); overflow: hidden; visibility: hidden; }
+/* === SCENE 13: CLOSING (MARQUEE REKAP + PENUTUP) === */
+#s13-logo { position: absolute; left: 96px; top: 76px; width: 170px; height: 170px; background: var(--paper); border: 8px solid var(--yellow); box-shadow: 14px 14px 0 var(--coral); overflow: hidden; visibility: hidden; }
 #s13-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.75); display: block; }
-#s13-hero-wrap { position: absolute; left: 96px; top: 340px; }
+#s13-marquee {
+  position: absolute; left: 0; right: 0; top: 295px; height: 84px;
+  background: var(--yellow); color: var(--ink);
+  border-top: 6px solid var(--paper); border-bottom: 6px solid var(--paper);
+  display: flex; align-items: center; overflow: hidden; visibility: hidden;
+}
+#s13-marquee-track { white-space: nowrap; font-size: 42px; font-weight: 900; letter-spacing: 0.03em; }
+#s13-hero-wrap { position: absolute; left: 96px; top: 440px; }
 #s13-hero { font-size: 168px; font-weight: 900; line-height: 0.95; color: var(--paper); visibility: hidden; }
-#s13-sub { position: absolute; left: 96px; top: 720px; font-size: 64px; font-weight: 700; color: var(--yellow); visibility: hidden; }
+#s13-sub { position: absolute; left: 96px; top: 800px; font-size: 64px; font-weight: 700; color: var(--yellow); visibility: hidden; }
 
 /* Wipe Cincin / Hyperloop (Transisi D) */
 #ring-wipe {
@@ -539,7 +672,7 @@ html, body {
         <div class="mask-box" id="s1-setup-wrap"><div class="mask-inner" id="s1-setup"></div></div>
         <div id="s1-hero-wrap"><span id="s1-hero"></span><span id="s1-year"></span></div>
       </div>
-      <div class="layer-near"><div id="s1-pill"></div></div>
+      <div class="layer-near"><div id="s1-pill"></div><div id="s1-year-bar"><div id="s1-year-fill"></div></div></div>
       <div id="peel-flap"></div>
     </section>
 
@@ -549,7 +682,8 @@ html, body {
       <div class="layer-mid">
         <div class="mask-box" id="s2-setup-wrap"><div class="mask-inner" id="s2-setup"></div></div>
         <div class="mask-box" id="s2-hero-wrap"><div class="mask-inner"><span id="s2-hero-num"></span></div></div>
-        <div id="s2-eq"></div>
+        <div id="s2-isotype"></div>
+        <div id="s2-div-bars"></div>
         <div class="photo-stamp" id="s2-photo-frame"></div>
       </div>
       <div class="layer-near">
@@ -629,6 +763,7 @@ html, body {
       <div class="layer-mid">
         <div class="mask-box" id="s3-setup-wrap"><div class="mask-inner" id="s3-setup"></div></div>
         <div class="mask-box" id="s3-hero-wrap"><div class="mask-inner"><span id="s3-hero-num"></span></div></div>
+        <div id="s3-cal"></div>
         <div class="photo-stamp" id="s3-photo-1"></div>
         <div class="photo-stamp" id="s3-photo-2"></div>
       </div>
@@ -644,8 +779,7 @@ html, body {
       <div class="layer-mid">
         <div class="mask-box" id="s4-setup-wrap"><div class="mask-inner" id="s4-setup"></div></div>
         <div id="s4-hero"></div>
-        <svg id="s4-donut" viewBox="0 0 520 520"></svg>
-        <div id="s4-legend"></div>
+        <div id="s4-race"></div>
       </div>
       <div class="layer-near"></div>
     </section>
@@ -655,6 +789,20 @@ html, body {
       <div class="layer-far"><div class="bg-pattern" id="s5-bg-pattern"></div></div>
       <div class="layer-mid">
         <div class="mask-box" id="s5-setup-wrap"><div class="mask-inner" id="s5-setup"></div></div>
+        <div id="s5-odometer">
+          <div class="s5-odo-drum" id="s5-odo-0">2</div>
+          <div class="s5-odo-drum" id="s5-odo-1">0</div>
+          <div class="s5-odo-drum" id="s5-odo-2">0</div>
+          <div class="s5-odo-drum" id="s5-odo-3">9</div>
+        </div>
+        <svg id="s5-timeline-svg" viewBox="0 0 920 90">
+          <line x1="40" y1="36" x2="880" y2="36" stroke="var(--paper)" stroke-opacity="0.25" stroke-width="10" stroke-linecap="round"/>
+          <line id="s5-tl-line" x1="40" y1="36" x2="880" y2="36" stroke="var(--yellow)" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="40" cy="36" r="14" fill="var(--coral)" stroke="var(--paper)" stroke-width="5"/>
+          <circle id="s5-tl-dot" cx="40" cy="36" r="16" fill="var(--yellow)" stroke="var(--ink)" stroke-width="5"/>
+          <text x="40" y="80" text-anchor="middle" fill="var(--paper)" font-family="var(--font)" font-weight="900" font-size="28">2009</text>
+          <text x="880" y="80" text-anchor="middle" fill="var(--yellow)" font-family="var(--font)" font-weight="900" font-size="28">2026</text>
+        </svg>
         <div class="mask-box" id="s5-hero-wrap"><div class="mask-inner"><span id="s5-hero-num"></span></div></div>
         <div class="photo-stamp" id="s5-photo"></div>
       </div>
@@ -666,7 +814,8 @@ html, body {
       <div class="layer-far"><div class="bg-pattern" id="s6-bg-pattern"></div></div>
       <div class="layer-mid">
         <div class="mask-box" id="s6-setup-wrap"><div class="mask-inner" id="s6-setup"></div></div>
-        <div id="s6-stats"></div>
+        <div id="s6-meters"></div>
+        <div id="s6-chairs"></div>
         <div class="photo-stamp" id="s6-photo-1"></div>
         <div class="photo-stamp" id="s6-photo-2"></div>
         <div class="photo-stamp" id="s6-photo-3"></div>
@@ -744,64 +893,89 @@ html, body {
     <section class="scene" id="sc10">
       <div class="layer-far"><div class="bg-pattern" id="s10-bg-pattern"></div></div>
       <div class="layer-mid">
-        <div class="mask-box" id="s10-setup-wrap"><div class="mask-inner" id="s10-setup"></div></div>
-        <div id="s10-hero"></div>
         <div class="photo-stamp" id="s10-photo"></div>
+        <div id="s10-header-card">
+          <div class="mask-box" id="s10-setup-wrap"><div class="mask-inner" id="s10-setup"></div></div>
+          <div id="s10-hero"></div>
+        </div>
       </div>
       <div class="layer-near"><div id="s10-cards"></div></div>
     </section>
 
-    <!-- BEAT 11: THINGS YOU DIDN'T KNOW -->
+    <!-- BEAT 11: THINGS YOU DIDN'T KNOW (PIKTOGRAM ISI + BAR RACE + JAM) -->
     <section class="scene" id="sc11">
       <div class="layer-far"><div class="bg-pattern" id="s11-bg-pattern"></div></div>
       <div class="layer-mid">
         <div class="mask-box" id="s11-setup-wrap"><div class="mask-inner" id="s11-setup"></div></div>
         <div id="s11-facts">
-          <!-- Fakta 1: Galon Air -->
+          <!-- Fakta 1: Galon Air Besar Terisi + Gelembung -->
           <div class="s11-fact" id="s11-f1">
-            <svg class="s11-icon-box" viewBox="0 0 240 240">
-              <rect x="20" y="20" width="200" height="200" rx="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="10"/>
-              <rect x="96" y="42" width="48" height="22" rx="6" fill="var(--coral)" stroke="var(--ink)" stroke-width="7"/>
-              <path fill="var(--blue)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" d="M84 64 H156 L172 96 V190 A16 16 0 0 1 156 206 H84 A16 16 0 0 1 68 190 V96 Z"/>
-              <path fill="none" stroke="var(--paper)" stroke-width="8" stroke-linecap="round" d="M88 122 Q120 108 152 122 M88 152 Q120 138 152 152"/>
+            <svg id="s11-galon-svg" viewBox="0 0 340 480">
+              <defs>
+                <clipPath id="s11-galon-clip">
+                  <path d="M90 100 H250 L292 175 V430 A28 28 0 0 1 264 458 H76 A28 28 0 0 1 48 430 V175 Z"/>
+                </clipPath>
+              </defs>
+              <rect x="122" y="24" width="96" height="44" rx="10" fill="var(--coral)" stroke="var(--ink)" stroke-width="10"/>
+              <path fill="var(--paper)" stroke="var(--ink)" stroke-width="12" stroke-linejoin="round" d="M90 100 H250 L292 175 V430 A28 28 0 0 1 264 458 H76 A28 28 0 0 1 48 430 V175 Z"/>
+              <g clip-path="url(#s11-galon-clip)">
+                <rect id="s11-water-rect" x="40" y="466" width="260" height="0" fill="var(--green)"/>
+                <g id="s11-bubbles">
+                  <circle cx="115" cy="400" r="14" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+                  <circle cx="170" cy="420" r="18" fill="var(--yellow)" stroke="var(--ink)" stroke-width="4"/>
+                  <circle cx="220" cy="390" r="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+                  <circle cx="145" cy="360" r="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+                  <circle cx="195" cy="340" r="15" fill="var(--yellow)" stroke="var(--ink)" stroke-width="4"/>
+                </g>
+              </g>
+              <path fill="none" stroke="var(--ink)" stroke-width="12" stroke-linejoin="round" d="M90 100 H250 L292 175 V430 A28 28 0 0 1 264 458 H76 A28 28 0 0 1 48 430 V175 Z"/>
             </svg>
             <div class="s11-fact-text">
               <span class="s11-fact-lbl" id="s11-f1-lbl"></span>
               <div class="s11-fact-main" id="s11-f1-main">0</div>
-              <div class="s11-fact-sub" id="s11-f1-sub"></div>
+              <div class="s11-fact-conv" id="s11-f1-conv"></div>
             </div>
           </div>
-          <!-- Fakta 2: Cangkir Kopi -->
+
+          <!-- Fakta 2: Grid 23 Cangkir Kopi + Uap -->
           <div class="s11-fact" id="s11-f2">
-            <svg class="s11-icon-box" viewBox="0 0 240 240">
-              <rect x="20" y="20" width="200" height="200" rx="34" fill="var(--yellow)" stroke="var(--ink)" stroke-width="10"/>
-              <path fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" d="M92 64 Q82 48 94 36 M122 64 Q112 48 124 36 M152 64 Q142 48 154 36"/>
-              <path fill="none" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" d="M168 106 H186 A20 20 0 0 1 186 146 H168"/>
-              <path fill="var(--coral)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" d="M64 90 H168 V154 A38 38 0 0 1 130 192 H102 A38 38 0 0 1 64 154 Z"/>
-              <rect x="52" y="192" width="128" height="14" rx="7" fill="var(--ink)"/>
-            </svg>
+            <div id="s11-coffee-box">
+              <svg id="s11-coffee-steam" viewBox="0 0 460 70">
+                <path class="s11-steam-p" fill="none" stroke="var(--paper)" stroke-width="8" stroke-linecap="round" d="M70 60 Q54 36 74 12"/>
+                <path class="s11-steam-p" fill="none" stroke="var(--yellow)" stroke-width="8" stroke-linecap="round" d="M165 60 Q149 36 169 12"/>
+                <path class="s11-steam-p" fill="none" stroke="var(--paper)" stroke-width="8" stroke-linecap="round" d="M260 60 Q244 36 264 12"/>
+                <path class="s11-steam-p" fill="none" stroke="var(--yellow)" stroke-width="8" stroke-linecap="round" d="M355 60 Q339 36 359 12"/>
+              </svg>
+              <div id="s11-coffee-grid"></div>
+            </div>
             <div class="s11-fact-text">
               <span class="s11-fact-lbl" id="s11-f2-lbl"></span>
               <div class="s11-fact-main" id="s11-f2-main"></div>
-              <div class="s11-fact-sub" id="s11-f2-sub"></div>
+              <div class="s11-fact-conv" id="s11-f2-conv"></div>
             </div>
           </div>
-          <!-- Fakta 3: Kalender Booking -->
+
+          <!-- Fakta 3: Bar Race 5 Ruangan + Jam Berputar + Konversi -->
           <div class="s11-fact" id="s11-f3">
-            <svg class="s11-icon-box" viewBox="0 0 240 240">
-              <rect x="20" y="20" width="200" height="200" rx="34" fill="var(--green)" stroke="var(--ink)" stroke-width="10"/>
-              <rect x="48" y="64" width="144" height="128" rx="16" fill="var(--paper)" stroke="var(--ink)" stroke-width="8"/>
-              <rect x="48" y="64" width="144" height="38" rx="12" fill="var(--coral)" stroke="var(--ink)" stroke-width="8"/>
-              <line x1="84" y1="48" x2="84" y2="76" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
-              <line x1="156" y1="48" x2="156" y2="76" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
-              <path fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M88 144 L110 166 L154 122"/>
-            </svg>
-          <div class="s11-fact-text">
-              <span class="s11-fact-lbl" id="s11-f3-lbl"></span>
-              <div class="s11-fact-main" id="s11-f3-main"></div>
-              <div class="s11-fact-sub" id="s11-f3-sub"></div>
+            <div id="s11-f3-top">
+              <div id="s11-rooms">
+                <div id="s11-marathon-sticker"></div>
+              </div>
+              <div id="s11-clock-panel">
+                <svg id="s11-clock-svg" viewBox="0 0 240 240">
+                  <circle cx="120" cy="120" r="106" fill="var(--paper)" stroke="var(--ink)" stroke-width="12"/>
+                  <circle cx="120" cy="120" r="88" fill="none" stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 14"/>
+                  <line id="s11-hour-hand" x1="120" y1="120" x2="120" y2="66" stroke="var(--ink)" stroke-width="12" stroke-linecap="round"/>
+                  <line id="s11-min-hand" x1="120" y1="120" x2="120" y2="42" stroke="var(--coral)" stroke-width="9" stroke-linecap="round"/>
+                  <circle cx="120" cy="120" r="12" fill="var(--yellow)" stroke="var(--ink)" stroke-width="5"/>
+                </svg>
+                <div id="s11-jam-num">0</div>
+                <div id="s11-jam-lbl" id-data="booking"></div>
+              </div>
             </div>
+            <div id="s11-f3-conv"></div>
           </div>
+
           <!-- Fakta 4: Kata Kinetik Raksasa + Gelembung Chat -->
           <div id="s11-kinetic">
             <svg id="s11-chat-icon" viewBox="0 0 220 220">
@@ -818,22 +992,23 @@ html, body {
       <div class="layer-near"></div>
     </section>
 
-    <!-- BEAT 12: JUARA CORE VALUES (bg --pink, tanpa angka) -->
+    <!-- BEAT 12: JUARA CORE VALUES (bg --pink, KARTU FLIP 3D, TANPA ANGKA) -->
     <section class="scene" id="sc12">
       <div class="layer-far"><div class="bg-pattern" id="s12-bg-pattern"></div></div>
       <div class="layer-mid">
         <div class="mask-box" id="s12-setup-wrap"><div class="mask-inner" id="s12-setup"></div></div>
         <div id="s12-hero"></div>
-        <div id="s12-values"></div>
+        <div id="s12-cards"></div>
       </div>
       <div class="layer-near"></div>
     </section>
 
-    <!-- BEAT 13: CLOSING -->
+    <!-- BEAT 13: CLOSING (MARQUEE REKAP + PENUTUP) -->
     <section class="scene" id="sc13">
       <div class="layer-far"><div class="bg-pattern" id="s13-bg-pattern"></div></div>
       <div class="layer-mid">
         <div id="s13-logo"></div>
+        <div id="s13-marquee"><div id="s13-marquee-track"></div></div>
         <div id="s13-hero-wrap"><div id="s13-hero"></div></div>
       </div>
       <div class="layer-near"><div id="s13-sub"></div></div>
@@ -944,9 +1119,21 @@ const DATA = {
       "beat": 11, "segmen": "Things You Didn't Know", "durasi_detik": 8,
       "headline": "THINGS YOU DIDN'T KNOW",
       "items": [
-        { "label": "GALON HABIS", "angka": 593, "sub": "= 11.267 LITER" },
-        { "label": "KOPI HABIS", "utama": "24 KG", "sub": "± 2.300 CANGKIR" },
-        { "label": "MEETING ROOM", "utama": "1.240 BOOKING", "sub": "2.860 JAM" },
+        { "label": "Galon habis", "nilai": "593 galon = 11.267 liter" },
+        { "label": "Kopi habis", "nilai": "24 kg = ± 2.300 cangkir" },
+        {
+          "label": "Booking meeting room",
+          "nilai": "906 booking • 2.003 jam 25 menit",
+          "per_ruang": [
+            { "ruang": "Collaboration", "booking": 333, "jam": "602 jam 45 menit", "rata_rata": "1 jam 49 menit" },
+            { "ruang": "Genuine", "booking": 239, "jam": "344 jam 0 menit", "rata_rata": "1 jam 26 menit" },
+            { "ruang": "Vision", "booking": 193, "jam": "497 jam 5 menit", "rata_rata": "2 jam 35 menit" },
+            { "ruang": "Resilient", "booking": 76, "jam": "447 jam 0 menit", "rata_rata": "5 jam 53 menit" },
+            { "ruang": "Agile", "booking": 65, "jam": "112 jam 35 menit", "rata_rata": "1 jam 44 menit" }
+          ],
+          "konversi": "2.003 jam = 83 hari rapat tanpa henti = 250 hari kerja",
+          "superlatif": "Collaboration paling laris (333 booking); Resilient paling maraton (rata-rata 5 jam 53 menit per booking)"
+        },
         { "label": "Frasa paling sering terucap", "nilai": "noted, pak." }
       ]
     },
@@ -1193,20 +1380,28 @@ $('#s1-hero').textContent = 'Wrapped';
 $('#s1-year').textContent = '2026';
 $('#s1-pill').textContent = '1 Jan – 31 Des 2026';
 
-// Scene 2
+// Scene 2 (Isotype 50 ikon orang + Bar Divisi dari DATA.divisi)
 $('#s2-setup').textContent = DATA.copy.scene2.setup;
 const s2Extrude = mountExtrudeNum($('#s2-hero-num'), '0', '--coral');
 const pillParts = DATA.copy.scene2.label.split('satu tim.');
 $('#s2-pill-pre').textContent = pillParts[0] || '';
 $('#s2-pill-target').textContent = 'satu tim.';
 mountAssetImg($('#s2-photo-frame'), DATA.copy.scene2.foto, 'Foto Grup ACI');
+const s2IsoShapes = Array.from({ length: 50 }, () => {
+  const cell = document.createElement('div'); cell.className = 's2-iso-cell';
+  cell.innerHTML = `<svg class="s2-iso-svg" viewBox="0 0 40 48"><circle class="s2-iso-shape" cx="20" cy="11" r="8"/><path class="s2-iso-shape" d="M6 44 C6 28 12 22 20 22 C28 22 34 28 34 44 Z"/></svg>`;
+  $('#s2-isotype').appendChild(cell);
+  return { cell, shapes: Array.from(cell.querySelectorAll('.s2-iso-shape')) };
+});
 const eqVals = DATA.divisi.slice(0, 6);
 const maxEq = Math.max(...eqVals, 1);
-const eqFinalScales = eqVals.map(v => Math.max(0.24, +(v / maxEq).toFixed(2)));
-const eqBars = eqVals.map(() => {
-  const slot = document.createElement('div'); slot.className = 'eq-slot';
-  const bar = document.createElement('div'); bar.className = 'eq-bar';
-  slot.appendChild(bar); $('#s2-eq').appendChild(slot); return bar;
+const s2DivFills = eqVals.map((v, idx) => {
+  const item = document.createElement('div'); item.className = 's2-div-item';
+  const lbl = document.createElement('div'); lbl.className = 's2-div-lbl'; lbl.textContent = `Divisi ${idx + 1} • ${v}`;
+  const trk = document.createElement('div'); trk.className = 's2-div-track';
+  const fill = document.createElement('div'); fill.className = 's2-div-fill';
+  trk.appendChild(fill); item.append(lbl, trk); $('#s2-div-bars').appendChild(item);
+  return { fill, scale: Math.max(0.18, +(v / maxEq).toFixed(2)) };
 });
 const confEls = CONFETTI_SPEC.map(([dx, dy, size, rot, colorVar, shape]) => {
   const el = document.createElement('div'); el.className = 'conf-piece';
@@ -1215,12 +1410,16 @@ const confEls = CONFETTI_SPEC.map(([dx, dy, size, rot, colorVar, shape]) => {
   $('#s2-confetti').appendChild(el); return { el, dx, dy, rot };
 });
 
-// Scene 3 (count-up 3 + 3 nama ASLI sebagai stiker nama)
+// Scene 3 (Kalender Mini 12 Bulan + count-up 3 + 3 nama ASLI)
 $('#s3-setup').textContent = DATA.copy.scene3.setup;
 const s3Extrude = mountExtrudeNum($('#s3-hero-num'), '0', '--yellow');
 $('#s3-pill').textContent = DATA.copy.scene3.label;
 mountAssetImg($('#s3-photo-1'), DATA.assets.foto[1], 'Onboarding 1');
 mountAssetImg($('#s3-photo-2'), DATA.assets.foto[2], 'Onboarding 2');
+const s3MonthEls = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'].map(m => {
+  const el = document.createElement('div'); el.className = 's3-month'; el.textContent = m;
+  $('#s3-cal').appendChild(el); return el;
+});
 const s3NameEls = (DATA.beats[2].nama_asli || []).map(nama => {
   const el = document.createElement('div');
   el.className = 's3-name-sticker';
@@ -1229,50 +1428,62 @@ const s3NameEls = (DATA.beats[2].nama_asli || []).map(nama => {
   return el;
 });
 
-// Scene 4
+// Scene 4 (Bar Race Horizontal 4 Bar dari terbesar)
 $('#s4-setup').textContent = 'Satu kantor,';
 $('#s4-hero').textContent = '4 generasi';
 const genData = DATA.beats[3].breakdown_persen;
 const genColors = ['--yellow', '--pink', '--paper', '--coral'];
-const svgNS = 'http://www.w3.org/2000/svg';
-const rDonut = 180, circDonut = 2 * Math.PI * rDonut;
-let accPct = 0;
-const s4LegRows = Object.keys(genData).map((k, idx) => {
-  const pct = genData[k], segLen = (pct / 100) * circDonut;
-  const c = document.createElementNS(svgNS, 'circle');
-  c.setAttribute('cx', '260'); c.setAttribute('cy', '260'); c.setAttribute('r', String(rDonut));
-  c.setAttribute('fill', 'none'); c.setAttribute('stroke', `var(${genColors[idx]})`);
-  c.setAttribute('stroke-width', '110'); c.setAttribute('stroke-dasharray', `${segLen} ${circDonut}`);
-  c.setAttribute('stroke-dashoffset', String(-accPct * circDonut / 100));
-  c.setAttribute('transform', 'rotate(-90 260 260)');
-  $('#s4-donut').appendChild(c); accPct += pct;
-  const row = document.createElement('div'); row.className = 's4-leg-row';
-  row.innerHTML = `<span class="s4-leg-dot" style="background:var(${genColors[idx]})"></span><span class="s4-leg-name">${k}</span><span class="s4-leg-pct">${pct}%</span>`;
-  $('#s4-legend').appendChild(row); return row;
+const genEntries = Object.entries(genData).sort((a, b) => b[1] - a[1]);
+const genMax = Math.max(...genEntries.map(e => e[1]), 1);
+const s4RaceItems = genEntries.map(([k, pct], idx) => {
+  const row = document.createElement('div'); row.className = 's4-race-row';
+  const lbl = document.createElement('div'); lbl.className = 's4-race-lbl'; lbl.textContent = k;
+  const trk = document.createElement('div'); trk.className = 's4-race-track';
+  const bar = document.createElement('div'); bar.className = 's4-race-bar';
+  bar.style.width = `${Math.max(6, Math.round((pct / genMax) * 76))}%`;
+  bar.style.background = `var(${genColors[idx % genColors.length]})`;
+  const num = document.createElement('div'); num.className = 's4-race-pct'; num.textContent = '0%';
+  trk.append(bar, num); row.append(lbl, trk); $('#s4-race').appendChild(row);
+  return { row, bar, num, pct };
 });
 
-// Scene 5
+// Scene 5 (Odometer Tahun 2009->2026 + Timeline + 17 Tahun)
 $('#s5-setup').textContent = 'Masa kerja terlama';
-const s5Extrude = mountExtrudeNum($('#s5-hero-num'), '0', '--violet');
+const s5Extrude = mountExtrudeNum($('#s5-hero-num'), `${DATA.beats[4].nilai}`, '--violet');
 $('#s5-pill').textContent = 'tahun — satu orang, satu loyalitas';
 $('#s5-nama').textContent = DATA.beats[4].nama;
 mountAssetImg($('#s5-photo'), DATA.assets.foto[3], 'Masa Kerja Terlama');
+const s5OdoDigits = [$('#s5-odo-0'), $('#s5-odo-1'), $('#s5-odo-2'), $('#s5-odo-3')];
 
-// Scene 6
+// Scene 6 (Tiga Meter Vertikal + Grid 20 Kursi Peserta)
 $('#s6-setup').textContent = 'Terus belajar bersama';
 const s6Vals = DATA.beats[5].nilai;
-const s6Cards = [{ val: s6Vals.sesi, lbl: 'training' }, { val: s6Vals.jam, lbl: 'jam belajar' }, { val: s6Vals.peserta, lbl: 'peserta' }].map(item => {
-  const box = document.createElement('div'); box.className = 's6-stat-box';
-  const num = document.createElement('span'); num.className = 's6-stat-num'; num.textContent = '0';
-  const lbl = document.createElement('span'); lbl.className = 's6-stat-lbl'; lbl.textContent = item.lbl;
-  box.append(num, lbl); $('#s6-stats').appendChild(box); return { box, num, target: item.val };
+const s6Meters = [
+  { val: s6Vals.sesi, lbl: 'training', h: 210, color: '--yellow' },
+  { val: s6Vals.jam, lbl: 'jam belajar', h: 280, color: '--blue' },
+  { val: s6Vals.peserta, lbl: 'peserta', h: 340, color: '--green' }
+].map(item => {
+  const col = document.createElement('div'); col.className = 's6-meter-col';
+  const num = document.createElement('div'); num.className = 's6-meter-num'; num.textContent = '0';
+  const trk = document.createElement('div'); trk.className = 's6-meter-track'; trk.style.height = `${item.h}px`;
+  const fill = document.createElement('div'); fill.className = 's6-meter-fill'; fill.style.background = `var(${item.color})`;
+  const lbl = document.createElement('div'); lbl.className = 's6-meter-lbl'; lbl.textContent = item.lbl;
+  trk.appendChild(fill); col.append(num, trk, lbl); $('#s6-meters').appendChild(col);
+  return { col, num, fill, target: item.val };
+});
+const s6ChairFills = Array.from({ length: 20 }, () => {
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<svg class="s6-chair-svg" viewBox="0 0 64 64"><rect class="s6-chair-fill" x="16" y="10" width="32" height="22" rx="6"/><rect class="s6-chair-fill" x="12" y="34" width="40" height="14" rx="5"/><line x1="18" y1="48" x2="18" y2="58" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><line x1="46" y1="48" x2="46" y2="58" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/></svg>`;
+  const svg = wrap.firstElementChild;
+  $('#s6-chairs').appendChild(svg);
+  return Array.from(svg.querySelectorAll('.s6-chair-fill'));
 });
 mountAssetImg($('#s6-photo-1'), DATA.assets.foto[4], 'Training 1');
 mountAssetImg($('#s6-photo-2'), DATA.assets.foto[5], 'Training 2');
 mountAssetImg($('#s6-photo-3'), DATA.assets.foto[6], 'Training 3');
 mountAssetImg($('#s6-photo-4'), DATA.assets.foto[7], 'Top Learner');
 
-// Scene 7 (DATA-DRIVEN dari DATA.sistem: uji 3, 5, 8 item)
+// Scene 7 (DATA-DRIVEN dari DATA.sistem + meter dampak per baris)
 const s7ListData = DATA.sistem || [];
 const s7HeroText = `${s7ListData.length} ${DATA.copy.scene7.heroSatuan}`;
 $('#s7-setup').textContent = DATA.copy.scene7.setup;
@@ -1297,27 +1508,44 @@ const s7Rows = s7ListData.map((sys, idx) => {
   const name = document.createElement('span'); name.className = 's7-name'; name.textContent = sys.nama;
   name.style.fontSize = `${s7NameSize}px`;
   const impact = document.createElement('span'); impact.className = 's7-impact'; impact.textContent = `— ${sys.dampak || ''}`;
+  const mTrack = document.createElement('div'); mTrack.className = 's7-meter-track';
+  const mFill = document.createElement('div'); mFill.className = 's7-meter-fill';
+  mTrack.appendChild(mFill);
   const thumb = document.createElement('div'); thumb.className = 's7-thumb';
   if (s7ListData.length > 5) { thumb.style.height = `${s7RowH - 16}px`; thumb.style.width = `${Math.round((s7RowH - 16) * 1.65)}px`; }
   mountAssetImg(thumb, sys.gambar || DATA.assets.sistem[idx % DATA.assets.sistem.length], sys.nama);
-  inner.append(num, name, impact, thumb); mask.appendChild(inner); row.append(chip, mask);
+  inner.append(num, name, impact, mTrack, thumb); mask.appendChild(inner); row.append(chip, mask);
   $('#s7-list').appendChild(row);
-  return { row, chip, chipRot: chipRotations[idx % chipRotations.length], inner, num, thumb };
+  return { row, chip, chipRot: chipRotations[idx % chipRotations.length], inner, num, thumb, meter: mFill };
 });
 
-// Scene 8
+// Scene 8 (Podium Bar tinggi sesuai % + piring & uap di #1)
 $('#s8-setup').textContent = 'Juara makan siang';
 $('#s8-hero').textContent = DATA.menuTop3[0].nama;
-const s8PodEls = [1, 0, 2].map((idx, colIdx) => {
+const maxMenuPct = Math.max(...DATA.menuTop3.map(m => m.persen), 1);
+const s8PodCols = [1, 0, 2].map((idx) => {
   const m = DATA.menuTop3[idx];
+  const col = document.createElement('div'); col.className = 's8-pod-col';
+  if (idx === 0) {
+    const pw = document.createElement('div'); pw.id = 's8-plate-wrap';
+    pw.innerHTML = `<svg id="s8-plate-svg" viewBox="0 0 136 96">
+      <path class="s8-steam" fill="none" stroke="var(--coral)" stroke-width="6" stroke-linecap="round" d="M40 44 Q32 28 42 12"/>
+      <path class="s8-steam" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" d="M68 42 Q60 24 70 8"/>
+      <path class="s8-steam" fill="none" stroke="var(--coral)" stroke-width="6" stroke-linecap="round" d="M96 44 Q88 28 98 12"/>
+      <ellipse cx="68" cy="70" rx="58" ry="18" fill="var(--paper)" stroke="var(--ink)" stroke-width="7"/>
+      <ellipse cx="68" cy="67" rx="34" ry="9" fill="var(--yellow)" stroke="var(--ink)" stroke-width="4"/>
+    </svg>`;
+    col.appendChild(pw);
+  }
   const el = document.createElement('div'); el.className = 's8-pod';
-  el.style.height = ['370px', '520px', '310px'][colIdx];
+  el.style.height = `${Math.max(200, Math.round((m.persen / maxMenuPct) * 430))}px`;
   el.innerHTML = `<span class="s8-pod-rank">#${idx + 1}</span><span class="s8-pod-pct">${m.persen}%</span><span class="s8-pod-name">${m.nama}</span>`;
-  $('#s8-podium').appendChild(el); return el;
+  col.appendChild(el); $('#s8-podium').appendChild(col);
+  return { col, pod: el, pctEl: el.querySelector('.s8-pod-pct'), targetPct: m.persen };
 });
 mountAssetImg($('#s8-photo'), DATA.assets.foto[8], 'Menu Favorit');
 
-// Scene 9 (Jumat + Top 3 Peserta Terajin)
+// Scene 9 (Kalender Jumat 34x + Podium 3 Undakan Top 3 Peserta Terajin)
 $('#s9-setup').textContent = `Hari paling ditunggu: ${DATA.beats[8].hari_paling_ditunggu}`;
 const s9Extrude = mountExtrudeNum($('#s9-hero-num'), '0', '--violet');
 $('#s9-pill').textContent = 'kali kita bugar bareng';
@@ -1326,58 +1554,105 @@ for (let i = 0; i < DATA.beats[8].nilai; i++) {
   const d = document.createElement('div'); d.className = 's9-dot';
   $('#s9-cal').appendChild(d); s9Dots.push(d);
 }
-const s9Top3Rows = (DATA.beats[8].top3_peserta_tersering || []).map((nama, idx) => {
-  const r = document.createElement('div');
-  r.className = 's9-top-row';
-  r.innerHTML = `<span class="s9-top-rank">#${idx + 1}</span><span class="s9-top-name">${nama}</span>`;
-  $('#s9-top3-list').appendChild(r);
-  return r;
+const s9TopNames = DATA.beats[8].top3_peserta_tersering || [];
+const s9PodSteps = [1, 0, 2].map((rankIdx, colIdx) => {
+  const step = document.createElement('div');
+  step.className = 's9-pod-step' + (rankIdx === 0 ? ' is-first' : '');
+  step.style.height = ['190px', '265px', '145px'][colIdx];
+  step.innerHTML = `<span class="s9-top-rank">#${rankIdx + 1}</span><span class="s9-top-name">${s9TopNames[rankIdx] || ''}</span>`;
+  $('#s9-top3-list').appendChild(step);
+  return step;
 });
 mountAssetImg($('#s9-photo-1'), DATA.assets.foto[9], 'Jumat Bugar 1');
 mountAssetImg($('#s9-photo-2'), DATA.assets.foto[10], 'Jumat Bugar 2');
 mountAssetImg($('#s9-photo-3'), DATA.assets.foto[11], 'Jumat Bugar 3');
 
-// Scene 10 (Acara Internal: 3 acara asli, tanpa Nataru)
+// Scene 10 (Tiket Disobek & Bertumpuk di atas Foto Full-Bleed)
 $('#s10-setup').textContent = 'Acara internal';
 $('#s10-hero').textContent = DATA.beats[9].headline;
-const s10CardEls = (DATA.beats[9].acara_asli || []).map(acara => {
+const s10CardEls = (DATA.beats[9].acara_asli || []).map((acara, idx) => {
   const c = document.createElement('div');
-  c.className = 's10-ev-card';
-  c.textContent = acara;
+  c.className = 's10-ticket';
+  c.innerHTML = `<span>${acara}</span><span class="s10-ticket-stub">2026 #0${idx + 1}</span>`;
   $('#s10-cards').appendChild(c);
   return c;
 });
 mountAssetImg($('#s10-photo'), DATA.assets.foto[12], 'Event Terbesar');
 
-// Scene 11 (Things You Didn't Know — 4 fakta kilat)
+// Scene 11 (Things You Didn't Know — Piktogram Isi + Grid Kopi + Bar Race + Jam)
 const s11Items = DATA.beats[10].items;
 $('#s11-setup').textContent = DATA.beats[10].headline;
-$('#s11-f1-lbl').textContent = s11Items[0].label;
-$('#s11-f1-sub').textContent = s11Items[0].sub;
-$('#s11-f2-lbl').textContent = s11Items[1].label;
-$('#s11-f2-main').textContent = s11Items[1].utama;
-$('#s11-f2-sub').textContent = s11Items[1].sub;
-$('#s11-f3-lbl').textContent = s11Items[2].label;
-$('#s11-f3-main').textContent = s11Items[2].utama;
-$('#s11-f3-sub').textContent = s11Items[2].sub;
+
+// Fakta 1: Galon ("593 galon = 11.267 liter" dari DATA)
+const s11GalonParts = s11Items[0].nilai.split('=');
+const s11GalonNum = parseInt(s11GalonParts[0], 10) || 0;
+$('#s11-f1-lbl').textContent = s11Items[0].label.toUpperCase();
+$('#s11-f1-conv').textContent = `= ${(s11GalonParts[1] || '').trim().toUpperCase()}`;
+
+// Fakta 2: Kopi ("24 kg = ± 2.300 cangkir" dari DATA + 23 cangkir)
+const s11KopiParts = s11Items[1].nilai.split('=');
+$('#s11-f2-lbl').textContent = s11Items[1].label.toUpperCase();
+$('#s11-f2-main').textContent = (s11KopiParts[0] || '').trim().toUpperCase();
+$('#s11-f2-conv').textContent = (s11KopiParts[1] || '').trim().toUpperCase();
+const s11CupBodies = Array.from({ length: 23 }, () => {
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<svg class="s11-cup-svg" viewBox="0 0 64 64"><path fill="none" stroke="var(--ink)" stroke-width="5" d="M46 26 H54 A6 6 0 0 1 54 38 H46"/><path class="s11-cup-body" d="M12 20 H46 V42 A14 14 0 0 1 32 56 H26 A14 14 0 0 1 12 42 Z"/></svg>`;
+  const svg = wrap.firstElementChild;
+  $('#s11-coffee-grid').appendChild(svg);
+  return svg.querySelector('.s11-cup-body');
+});
+
+// Fakta 3: Bar Race 5 Ruangan + Jam Berputar + Konversi Persis dari DATA
+const s11Meet = s11Items[2];
+const s11RoomsData = s11Meet.per_ruang || [];
+const s11MaxBook = Math.max(...s11RoomsData.map(r => r.booking), 1);
+const s11RoomEls = s11RoomsData.map(r => {
+  const row = document.createElement('div'); row.className = 's11-room-row';
+  const lbl = document.createElement('div'); lbl.className = 's11-room-lbl'; lbl.textContent = r.ruang;
+  const trk = document.createElement('div'); trk.className = 's11-room-track';
+  const bar = document.createElement('div'); bar.className = 's11-room-bar';
+  bar.style.width = `${Math.max(10, Math.round((r.booking / s11MaxBook) * 80))}%`;
+  const num = document.createElement('div'); num.className = 's11-room-num'; num.textContent = '0';
+  trk.append(bar, num); row.append(lbl, trk); $('#s11-rooms').appendChild(row);
+  return { row, bar, num, booking: r.booking };
+});
+const s11MeetBookCount = s11RoomsData.reduce((acc, r) => acc + r.booking, 0);
+const s11JamMatch = s11Meet.nilai.match(/([\d.]+)\s*jam/i);
+const s11JamTarget = s11JamMatch ? parseInt(s11JamMatch[1].replace(/\./g, ''), 10) : 2003;
+$('#s11-jam-lbl').textContent = `${s11MeetBookCount} BOOKING`;
+$('#s11-f3-conv').textContent = s11Meet.konversi.toUpperCase();
+const resilientRoom = s11RoomsData.find(r => r.ruang === 'Resilient') || s11RoomsData[3];
+if (resilientRoom) {
+  const shortAvg = resilientRoom.rata_rata.replace(/\s*jam\s*/i, 'J ').replace(/\s*menit/i, 'M').trim();
+  $('#s11-marathon-sticker').textContent = `MARATON: ${resilientRoom.ruang.toUpperCase()} ${shortAvg.toUpperCase()} / RAPAT`;
+}
 $('#s11-noted').textContent = s11Items[3].nilai;
 
-// Scene 12 (Juara Core Values — tanpa angka sama sekali)
+// Scene 12 (Juara Core Values — 5 Kartu Flip 3D, TANPA ANGKA SAMA SEKALI)
 $('#s12-setup').textContent = 'Juara Core Values';
 $('#s12-hero').textContent = DATA.beats[11].headline;
-const s12ValRows = (DATA.beats[11].juara || []).map((item, idx) => {
-  const row = document.createElement('div');
-  row.className = 's12-val-row' + (idx % 2 === 1 ? ' is-band' : '');
-  const mask = document.createElement('div'); mask.className = 's12-val-mask';
-  const inner = document.createElement('div'); inner.className = 's12-val-inner';
-  inner.innerHTML = `<span class="s12-val-pill">${item.nilai}</span><span class="s12-val-name">${item.nama}</span>`;
-  mask.appendChild(inner); row.appendChild(mask);
-  $('#s12-values').appendChild(row);
+const s12Emblems = [
+  `<svg class="s12-front-emblem" viewBox="0 0 120 120"><circle cx="44" cy="60" r="28" fill="var(--coral)" stroke="var(--ink)" stroke-width="7"/><circle cx="76" cy="60" r="28" fill="var(--blue)" stroke="var(--ink)" stroke-width="7"/></svg>`,
+  `<svg class="s12-front-emblem" viewBox="0 0 120 120"><path fill="var(--pink)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" d="M60 98 L20 58 A22 22 0 0 1 60 36 A22 22 0 0 1 100 58 Z"/></svg>`,
+  `<svg class="s12-front-emblem" viewBox="0 0 120 120"><path fill="var(--green)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" d="M60 16 L96 32 V62 C96 84 60 104 60 104 C60 104 24 84 24 62 V32 Z"/></svg>`,
+  `<svg class="s12-front-emblem" viewBox="0 0 120 120"><polygon fill="var(--coral)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" points="68,14 26,66 56,66 48,106 94,52 64,52"/></svg>`,
+  `<svg class="s12-front-emblem" viewBox="0 0 120 120"><path fill="var(--blue)" stroke="var(--ink)" stroke-width="7" d="M16 60 Q60 20 104 60 Q60 100 16 60 Z"/><circle cx="60" cy="60" r="16" fill="var(--paper)" stroke="var(--ink)" stroke-width="6"/></svg>`
+];
+const s12CardEls = (DATA.beats[11].juara || []).map((item, idx) => {
+  const wrap = document.createElement('div'); wrap.className = 's12-card-wrap';
+  const inner = document.createElement('div'); inner.className = 's12-card-inner';
+  inner.innerHTML = `
+    <div class="s12-card-face s12-card-front">${s12Emblems[idx % s12Emblems.length]}<div class="s12-front-val">${item.nilai}</div></div>
+    <div class="s12-card-face s12-card-back"><div class="s12-back-pill">${item.nilai}</div><div class="s12-back-name">${item.nama}</div></div>
+  `;
+  wrap.appendChild(inner); $('#s12-cards').appendChild(wrap);
   return inner;
 });
 
-// Scene 13 (Closing)
+// Scene 13 (Closing + Marquee Rekap dari DATA)
 mountAssetImg($('#s13-logo'), DATA.assets.logo, 'Logo ACI');
+const recapStr = `${DATA.totalKaryawan} ORANG • ${DATA.beats[2].nilai} WAJAH BARU • ${s11MeetBookCount} BOOKING • ${(s11GalonParts[1] || '').trim().toUpperCase()} • ${DATA.beats[8].nilai} JUMAT • `;
+$('#s13-marquee-track').textContent = Array(6).fill(recapStr).join('');
 $('#s13-hero').textContent = 'Terima kasih, 2026.';
 $('#s13-sub').textContent = 'Satu tim, babak baru — 2027';
 
@@ -1543,14 +1818,17 @@ function buildTimeline() {
   tl.set('#sc1', { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', zIndex: 2 }, 0);
   tl.set('#peel-flap', { visibility: 'hidden', x: 0, rotation: 0 }, 0);
   tl.set('#s1-setup', { yPercent: 110 }, 0);
+  tl.set('#s1-year-fill', { scaleX: 0 }, 0);
   tl.to('#s1-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, 0.05);
   tl.set('#s1-logo-box', { visibility: 'visible' }, BEATS.downbeats_detik[0]);
   tl.fromTo('#s1-logo-box', { transformPerspective: 900, rotationY: -38, scale: 1.5, rotation: -8 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: -3, duration: 0.38, ease: 'back.out(2)', immediateRender: false }, BEATS.downbeats_detik[0]);
+  tl.to('#s1-logo-box', { scale: 1.05, duration: 1.4, repeat: 2, yoyo: true, ease: 'sine.inOut' }, BEATS.downbeats_detik[0] + 0.5);
   tl.set(['#s1-hero', '#s1-year'], { visibility: 'visible' }, BEATS.downbeats_detik[0]);
   tl.fromTo('#s1-hero', { scale: 2.2 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, BEATS.downbeats_detik[0]);
   tl.fromTo('#s1-year', { scale: 2.2 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, BEATS.downbeats_detik[0] + 0.12);
   tl.set('#s1-pill', { visibility: 'visible' }, BEATS.downbeats_detik[1]);
   tl.fromTo('#s1-pill', { scale: 1.4, rotation: 4 }, { scale: 1, rotation: -1, duration: 0.24, ease: 'power4.out', immediateRender: false }, BEATS.downbeats_detik[1]);
+  tl.to('#s1-year-fill', { scaleX: 1, duration: 1.6, ease: 'power3.out' }, BEATS.downbeats_detik[1]);
 
   // Transisi E: Sticker Peel (6.50s -> 7.059s) menyingkap Scene 2 di bawahnya
   const peelAt = s(1) - 0.55;
@@ -1562,26 +1840,39 @@ function buildTimeline() {
   tl.set('#sc1', { clipPath: 'none', zIndex: 1 }, s(1) + 0.02);
   tl.set('#peel-flap', { visibility: 'hidden' }, s(1) + 0.02);
 
-  /* --- BEAT 2: TOTAL KARYAWAN (7.059 -> 17.067) --- */
+  /* --- BEAT 2: TOTAL KARYAWAN (7.059 -> 17.067) — ISOTYPE + BAR DIVISI --- */
   const s2 = s(1), s2DB1 = s2 + 1.997; // 9.056
+  tl.set('#sc2 .layer-mid', { scale: 1 }, s2);
   tl.set('#s2-setup', { yPercent: 110 }, s2);
   tl.set('#s2-hero-num', { yPercent: 110, scale: 1, z: 0 }, s2);
   tl.set(['#s2-pill', '#s2-photo-frame', '#st-team', '#st-star', '#pin-coin', '#pin-echo'], { visibility: 'hidden' }, s2);
-  eqBars.forEach(b => tl.set(b, { scaleY: 0 }, s2));
+  s2IsoShapes.forEach(item => {
+    tl.set(item.cell, { scale: 0.85 }, s2);
+    tl.set(item.shapes, { fill: 'color-mix(in srgb, var(--ink) 22%, transparent)' }, s2);
+  });
+  s2DivFills.forEach(d => tl.set(d.fill, { scaleX: 0 }, s2));
 
   tl.to('#s2-setup', { yPercent: 0, duration: 0.42, ease: 'power4.out' }, s2);
-  const c2Start = +(s2DB1 - 1.6).toFixed(3);
+  const c2Start = +(s2DB1 - 1.6).toFixed(3); // 7.456
   const c2Obj = { v: 0 };
   withWC(tl, '#s2-hero-num', c2Start, 1.85);
   tl.to('#s2-hero-num', { yPercent: 0, duration: 0.45, ease: 'power4.out' }, c2Start);
-  tl.to(c2Obj, { v: DATA.totalKaryawan, duration: 1.6, ease: 'power3.out', onUpdate() { setExtrudeText(s2Extrude, String(Math.round(c2Obj.v))); } }, c2Start);
+  tl.to(c2Obj, { v: DATA.totalKaryawan, duration: 1.6, ease: 'none', onUpdate() { setExtrudeText(s2Extrude, String(Math.round(c2Obj.v))); } }, c2Start);
+  tl.to('#sc2 .layer-mid', { scale: 1.04, duration: 2.1, ease: 'power1.out' }, c2Start);
 
-  const eqFrames = [[0.85,0.42,0.94,0.35,0.72,0.58],[0.45,0.95,0.52,0.88,0.38,0.92],[0.92,0.54,0.78,0.44,0.96,0.50],[0.50,0.86,0.40,0.92,0.58,0.84],[0.88,0.48,0.96,0.52,0.80,0.44],[0.62,0.90,0.56,0.76,0.48,0.90]];
-  [0.511, 0.766, 1.022, 1.265, 1.509, 1.753].forEach((off, idx) => eqBars.forEach((b, bi) => tl.to(b, { scaleY: eqFrames[idx][bi], duration: 0.16, ease: 'power2.out' }, s2 + off)));
+  // Isotype 50 ikon orang terisi berkelompok cepat mengikuti count-up (7.456 -> 9.056)
+  s2IsoShapes.forEach((item, idx) => {
+    const at = +(c2Start + (idx / 50) * 1.54).toFixed(3);
+    const fillCol = idx % 5 === 0 ? 'var(--yellow)' : 'var(--paper)';
+    tl.set(item.shapes, { fill: fillCol }, at);
+    tl.fromTo(item.cell, { scale: 1.28 }, { scale: 1, duration: 0.16, ease: 'back.out(2)', immediateRender: false }, at);
+  });
 
-  // Mendarat di Downbeat 9.056: translateZ pop + scale 1.06 -> 1
+  // Mendarat di Downbeat 9.056: translateZ pop + scale 1.06 -> 1 + Bar Divisi memanjang
   tl.fromTo('#s2-hero-num', { transformPerspective: 1100, z: 90, scale: 1.06 }, { transformPerspective: 1100, z: 0, scale: 1, duration: 0.24, ease: 'power2.out', immediateRender: false }, s2DB1);
-  eqBars.forEach((b, bi) => tl.to(b, { scaleY: eqFinalScales[bi], duration: 0.14, ease: 'power3.out' }, s2DB1));
+  s2DivFills.forEach((d, i) => {
+    tl.to(d.fill, { scaleX: d.scale, duration: 0.55, ease: 'power3.out' }, s2DB1 + 0.12 + i * 0.08);
+  });
 
   confEls.forEach(c => {
     tl.set(c.el, { visibility: 'visible', x: 0, y: 0, scale: 1, rotation: 0 }, s2DB1);
@@ -1590,7 +1881,6 @@ function buildTimeline() {
     tl.set(c.el, { visibility: 'hidden' }, s2DB1 + 0.76);
   });
 
-  // Stiker Tilt (#st-team): rotationY -38 -> 0 + back.out(2.2) + tilt hold +-3deg
   tl.set('#st-team', { visibility: 'visible' }, s2DB1);
   withWC(tl, '#st-team', s2DB1, 0.4);
   tl.fromTo('#st-team', { transformPerspective: 900, rotationY: -38, scale: 1.6, rotation: -10 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: 6, duration: 0.38, ease: 'back.out(2.2)', immediateRender: false }, s2DB1);
@@ -1606,7 +1896,6 @@ function buildTimeline() {
   drawDoodle(tl, '#dd-circle', s2 + 3.018, 0.55);
   drawDoodle(tl, '#dd-squiggle', s2 + 3.098, 0.6);
 
-  // Pin Badge 3D: jatuh bounce.out 0.5s di 11.076 -> putaran koin menerus (1 putaran 6 detik, ease none)
   const s2PinAt = s2 + 4.017; // 11.076
   tl.set('#pin-coin', { visibility: 'visible', rotationY: 0 }, s2PinAt);
   withWC(tl, '#badge-pin-wrap', s2PinAt, 0.52);
@@ -1614,10 +1903,8 @@ function buildTimeline() {
   tl.set('#pin-echo', { visibility: 'visible' }, s2PinAt + 0.08);
   tl.fromTo('#pin-echo', { scale: 0.9 }, { scale: 2.2, duration: 0.6, ease: 'power2.out', immediateRender: false }, s2PinAt + 0.08);
   tl.set('#pin-echo', { visibility: 'hidden' }, s2PinAt + 0.70);
-  // Putar koin pelan setelah mendarat (6s = 360deg -> 5s = 300deg)
   tl.to('#pin-coin', { rotationY: 300, duration: 5.0, ease: 'none' }, s2PinAt + 0.55);
 
-  // Foto 3D Card (grup-besar.jpg di 14.071) + hold tilt
   const s2PhotoAt = s2 + 7.012; // 14.071
   animPhoto3D(tl, '#s2-photo-frame', s2PhotoAt, s(2) - 0.3, -2);
   tl.to('#st-team', { rotationY: 3, duration: 2.4, ease: 'sine.inOut' }, s2PhotoAt);
@@ -1626,18 +1913,31 @@ function buildTimeline() {
   // TRANSISI A: Parallax Push #1 (Beat 2 -> Beat 3 di 17.067)
   parallaxPush(tl, 2, 3, s(2));
 
-  /* --- BEAT 3: KARYAWAN BARU (17.067 -> 27.051) --- */
+  /* --- BEAT 3: KARYAWAN BARU (17.067 -> 27.051) — KALENDER MINI 12 BULAN --- */
   const s3 = s(2), s3B = beatsIn(s3, s(3));
+  tl.set('#sc3 .layer-mid', { scale: 1 }, s3);
   tl.set('#s3-setup', { yPercent: 110 }, s3);
   tl.set('#s3-hero-num', { yPercent: 110 }, s3);
   tl.set(['#s3-pill', '#s3-photo-1', '#s3-photo-2'], { visibility: 'hidden' }, s3);
+  s3MonthEls.forEach(m => tl.set(m, { backgroundColor: 'var(--paper)', scale: 1 }, s3));
   s3NameEls.forEach(n => tl.set(n, { visibility: 'hidden' }, s3));
 
   tl.to('#s3-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s3 + 0.25);
   const c3Obj = { v: 0 };
   tl.to('#s3-hero-num', { yPercent: 0, duration: 0.45, ease: 'power4.out' }, s3 + 0.35);
   tl.to(c3Obj, { v: DATA.beats[2].nilai, duration: 1.6, ease: 'power3.out', onUpdate() { setExtrudeText(s3Extrude, String(Math.round(c3Obj.v))); } }, s3 + 0.397);
+  tl.to('#sc3 .layer-mid', { scale: 1.04, duration: 2.4, ease: 'power1.out' }, s3 + 0.397);
   tl.fromTo('#s3-hero-num', { transformPerspective: 1100, z: 80, scale: 1.06 }, { transformPerspective: 1100, z: 0, scale: 1, duration: 0.22, ease: 'power2.out', immediateRender: false }, s3 + 1.997);
+
+  // 3 kotak bulan menyala berurutan + ambient pulse lembut
+  const s3LitIdx = [2, 6, 9];
+  const s3LitColors = ['var(--coral)', 'var(--green)', 'var(--blue)'];
+  s3LitIdx.forEach((mIdx, i) => {
+    const bt = s3 + 0.7 + i * 0.45;
+    tl.set(s3MonthEls[mIdx], { backgroundColor: s3LitColors[i] }, bt);
+    tl.fromTo(s3MonthEls[mIdx], { scale: 1.25 }, { scale: 1, duration: 0.28, ease: 'back.out(2)', immediateRender: false }, bt);
+    tl.to(s3MonthEls[mIdx], { scale: 1.06, duration: 1.2, repeat: 3, yoyo: true, ease: 'sine.inOut' }, bt + 0.4);
+  });
 
   tl.set('#s3-pill', { visibility: 'visible' }, s3 + 2.507);
   tl.fromTo('#s3-pill', { scale: 1.4, rotation: -3 }, { scale: 1, rotation: -1, duration: 0.2, ease: 'power4.out', immediateRender: false }, s3 + 2.507);
@@ -1648,63 +1948,97 @@ function buildTimeline() {
     tl.fromTo(n, { transformPerspective: 900, rotationY: -38, scale: 1.5, rotation: s3NameRots[i % 3] - 10 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: s3NameRots[i % 3], duration: 0.36, ease: 'back.out(2.2)', immediateRender: false }, bt);
   });
 
-  // Foto 3D Card onboarding-1 & onboarding-2 + parallax tilt saat hold
-  animPhoto3D(tl, '#s3-photo-1', s3B[10] || (s3 + 5.0), s(3) - 0.2, -2);
-  animPhoto3D(tl, '#s3-photo-2', s3B[12] || (s3 + 6.0), s(3) - 0.2, 2);
+  // Foto masuk bergeser seperti kartu disebar (dealt cards)
+  ['#s3-photo-1', '#s3-photo-2'].forEach((sel, idx) => {
+    const bt = idx === 0 ? (s3B[10] || s3 + 5.0) : (s3B[12] || s3 + 6.0);
+    const finalRot = idx === 0 ? -3 : 3;
+    tl.set(sel, { visibility: 'visible' }, bt);
+    tl.fromTo(sel,
+      { transformPerspective: 1000, x: 520, y: -60, rotationY: -18, rotation: finalRot + 18, scale: 0.92 },
+      { transformPerspective: 1000, x: 0, y: 0, rotationY: 0, rotation: finalRot, scale: 1, duration: 0.44, ease: 'power4.out', immediateRender: false },
+      bt
+    );
+    tl.to(sel, { rotationY: idx === 0 ? 3 : -3, duration: Math.max(0.5, s(3) - bt - 0.6), ease: 'sine.inOut' }, bt + 0.46);
+  });
 
-  /* --- BEAT 4: GENERASI (27.051 -> 39.056) — Hard Cut masuk, Ring Wipe keluar --- */
+  /* --- BEAT 4: GENERASI (27.051 -> 39.056) — BAR RACE HORIZONTAL 4 BAR --- */
   const s4 = s(3), s4B = beatsIn(s4, s(4));
+  tl.set('#sc4 .layer-mid', { scale: 1 }, s4);
   tl.set('#s4-setup', { yPercent: 110 }, s4);
   tl.set('#s4-hero', { visibility: 'hidden' }, s4);
-  s4LegRows.forEach(r => tl.set(r, { visibility: 'hidden' }, s4));
+  s4RaceItems.forEach(it => { tl.set(it.bar, { scaleX: 0 }, s4); it.num.textContent = '0%'; });
   tl.to('#s4-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s4);
   tl.set('#s4-hero', { visibility: 'visible' }, s4);
   tl.fromTo('#s4-hero', { scale: 2.2 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, s4);
-  s4LegRows.forEach((r, idx) => {
-    const bt = s4B[4 + idx * 2] || (s4 + 2 + idx * 0.9);
-    tl.set(r, { visibility: 'visible' }, bt);
-    tl.fromTo(r, { x: 80, scale: 1.08 }, { x: 0, scale: 1, duration: 0.3, ease: 'power4.out', immediateRender: false }, bt);
+  tl.to('#sc4 .layer-mid', { scale: 1.04, duration: 4.0, ease: 'power1.out' }, s4 + 0.8);
+  s4RaceItems.forEach((it, idx) => {
+    const bt = s4B[3 + idx * 2] || (s4 + 1.4 + idx * 0.85);
+    const co = { v: 0 };
+    tl.to(it.bar, { scaleX: 1, duration: 0.85, ease: 'power3.out' }, bt);
+    tl.to(co, { v: it.pct, duration: 0.85, ease: 'power3.out', onUpdate() { it.num.textContent = `${Math.round(co.v)}%`; } }, bt);
+    tl.to(it.bar, { scaleX: 1.018, duration: 0.9, repeat: 4, yoyo: true, ease: 'sine.inOut' }, bt + 1.0);
   });
   // TRANSISI D: Wipe Cincin / Hyperloop #1 (Beat 4 -> Beat 5 di 39.056)
   ringWipe(tl, s(4), '--yellow');
 
-  /* --- BEAT 5: MASA KERJA TERLAMA (39.056 -> 49.064) --- */
+  /* --- BEAT 5: MASA KERJA TERLAMA (39.056 -> 49.064) — ODOMETER TAHUN 2009->2026 --- */
   const s5 = s(4);
+  tl.set('#sc5 .layer-mid', { scale: 1 }, s5);
   tl.set('#s5-setup', { yPercent: 110 }, s5);
-  tl.set('#s5-hero-num', { yPercent: 110 }, s5);
-  tl.set(['#s5-pill', '#s5-nama', '#s5-photo'], { visibility: 'hidden' }, s5);
-  tl.to('#s5-setup', { yPercent: 0, duration: 0.5, ease: 'power4.out' }, s5 + 0.15);
-  const c5Obj = { v: 0 };
-  tl.to('#s5-hero-num', { yPercent: 0, duration: 0.55, ease: 'power4.out' }, s5 + 0.3);
-  tl.to(c5Obj, { v: DATA.beats[4].nilai, duration: 1.4, ease: 'power3.out', onUpdate() { setExtrudeText(s5Extrude, String(Math.round(c5Obj.v))); } }, s5 + 0.3);
-  tl.set('#s5-pill', { visibility: 'visible' }, s5 + 2.0);
-  tl.fromTo('#s5-pill', { scale: 1.3 }, { scale: 1, duration: 0.25, ease: 'power4.out', immediateRender: false }, s5 + 2.0);
-  tl.set('#s5-nama', { visibility: 'visible' }, s5 + 2.6);
-  animPhoto3D(tl, '#s5-photo', s5 + 2.8, s(5) - 0.3, -1);
+  tl.set(['#s5-hero-num', '#s5-pill', '#s5-nama', '#s5-photo'], { visibility: 'hidden' }, s5);
+  tl.set('#s5-tl-line', { strokeDasharray: 840, strokeDashoffset: 840 }, s5);
+  tl.set('#s5-tl-dot', { attr: { cx: 40 }, scale: 1 }, s5);
+  const setOdoYear = yr => {
+    const str = String(Math.round(yr)).padStart(4, '0');
+    for (let i = 0; i < 4; i++) s5OdoDigits[i].textContent = str[i];
+  };
+  setOdoYear(2009);
+  tl.to('#s5-setup', { yPercent: 0, duration: 0.5, ease: 'power4.out' }, s5 + 0.12);
+  const odoObj = { yr: 2009 };
+  tl.to(odoObj, { yr: 2026, duration: 1.7, ease: 'none', onUpdate() { setOdoYear(odoObj.yr); } }, s5 + 0.20);
+  tl.to('#s5-tl-line', { strokeDashoffset: 0, duration: 1.7, ease: 'none' }, s5 + 0.20);
+  tl.to('#s5-tl-dot', { attr: { cx: 880 }, duration: 1.7, ease: 'none' }, s5 + 0.20);
+  tl.to('#sc5 .layer-mid', { scale: 1.04, duration: 2.2, ease: 'power1.out' }, s5 + 0.20);
+  tl.to('#s5-tl-dot', { scale: 1.18, duration: 1.0, repeat: 4, yoyo: true, ease: 'sine.inOut' }, s5 + 2.0);
+  tl.set('#s5-hero-num', { visibility: 'visible' }, s5 + 2.05);
+  tl.fromTo('#s5-hero-num', { scale: 1.9 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, s5 + 2.05);
+  tl.set('#s5-pill', { visibility: 'visible' }, s5 + 2.55);
+  tl.fromTo('#s5-pill', { scale: 1.3 }, { scale: 1, duration: 0.25, ease: 'power4.out', immediateRender: false }, s5 + 2.55);
+  tl.set('#s5-nama', { visibility: 'visible' }, s5 + 3.0);
+  animPhoto3D(tl, '#s5-photo', s5 + 3.1, s(5) - 0.3, -1);
 
   // TRANSISI A: Parallax Push #2 (Beat 5 -> Beat 6 di 49.064)
   parallaxPush(tl, 5, 6, s(5));
 
-  /* --- BEAT 6: TRAINING & KEGIATAN (49.064 -> 61.068) — Hard Cut keluar --- */
+  /* --- BEAT 6: TRAINING & KEGIATAN (49.064 -> 61.068) — 3 METER VERTIKAL + KURSI --- */
   const s6 = s(5), s6B = beatsIn(s6, s(6));
+  tl.set('#sc6 .layer-mid', { scale: 1 }, s6);
   tl.set('#s6-setup', { yPercent: 110 }, s6);
-  s6Cards.forEach(c => tl.set(c.box, { visibility: 'hidden' }, s6));
+  s6Meters.forEach(m => { tl.set(m.fill, { scaleY: 0 }, s6); m.num.textContent = '0'; });
+  s6ChairFills.forEach(shapes => tl.set(shapes, { fill: 'color-mix(in srgb, var(--ink) 20%, transparent)' }, s6));
   tl.set(['#s6-photo-1', '#s6-photo-2', '#s6-photo-3', '#s6-photo-4'], { visibility: 'hidden' }, s6);
   tl.to('#s6-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s6 + 0.2);
-  s6Cards.forEach((c, i) => {
-    const bt = s6B[1 + i * 2] || (s6 + 0.5 + i);
+  tl.to('#sc6 .layer-mid', { scale: 1.04, duration: 3.4, ease: 'power1.out' }, s6 + 0.5);
+  s6Meters.forEach((m, i) => {
+    const bt = s6B[1 + i * 2] || (s6 + 0.5 + i * 0.9);
     const co = { v: 0 };
-    tl.set(c.box, { visibility: 'visible' }, bt);
-    tl.fromTo(c.box, { scale: 1.18, x: -40 }, { scale: 1, x: 0, duration: 0.28, ease: 'power4.out', immediateRender: false }, bt);
-    tl.to(co, { v: c.target, duration: 0.85, ease: 'power3.out', onUpdate() { c.num.textContent = String(Math.round(co.v)); } }, bt);
+    tl.to(m.fill, { scaleY: 1, duration: 0.9, ease: 'power3.out' }, bt);
+    tl.to(co, { v: m.target, duration: 0.9, ease: 'power3.out', onUpdate() { m.num.textContent = String(Math.round(co.v)); } }, bt);
+    tl.to(m.fill, { scaleY: 0.96, duration: 0.9, repeat: 4, yoyo: true, ease: 'sine.inOut' }, bt + 1.1);
+  });
+  const s6ChairStart = s6B[5] || (s6 + 2.3);
+  s6ChairFills.forEach((shapes, idx) => {
+    const at = +(s6ChairStart + idx * 0.045).toFixed(3);
+    tl.set(shapes, { fill: idx < 10 ? 'var(--yellow)' : 'var(--green)' }, at);
   });
   ['#s6-photo-1', '#s6-photo-2', '#s6-photo-3', '#s6-photo-4'].forEach((sel, i) => {
-    const bt = s6B[7 + i * 2] || (s6 + 3.5 + i);
+    const bt = s6B[7 + i * 2] || (s6 + 3.8 + i * 0.9);
     animPhoto3D(tl, sel, bt, s(6) - 0.2, i % 2 === 0 ? 1.5 : -1.5);
   });
 
   /* --- BEAT 7: SISTEM BARU (61.068 -> 73.073) --- */
   const s7 = s(6), s7B = beatsIn(s7, s(7));
+  tl.set('#sc7 .layer-mid', { scale: 1 }, s7);
   tl.set('#s7-setup', { yPercent: 110 }, s7);
   tl.set('#s7-hero-word', { visibility: 'hidden', scale: 1 }, s7);
   tl.set('#badge-baru', { visibility: 'hidden', rotation: -8, scale: 1, x: 0, y: 0 }, s7);
@@ -1716,7 +2050,7 @@ function buildTimeline() {
   tl.set('#install-fill', { scaleX: 0 }, s7);
   tl.set(['#dd-sparkle-1', '#dd-sparkle-2', '#dd-sparkle-3'], { visibility: 'hidden', scale: 0 }, s7);
   tl.set('#s7-marquee-track', { x: 0 }, s7);
-  s7Rows.forEach(r => { tl.set(r.inner, { yPercent: 115 }, s7); tl.set([r.chip, r.thumb], { visibility: 'hidden' }, s7); });
+  s7Rows.forEach(r => { tl.set(r.inner, { yPercent: 115 }, s7); tl.set([r.chip, r.thumb], { visibility: 'hidden' }, s7); tl.set(r.meter, { scaleX: 0 }, s7); });
 
   tl.to('#s7-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s7);
   tl.set('#s7-hero-word', { visibility: 'visible' }, s7);
@@ -1731,6 +2065,7 @@ function buildTimeline() {
   tl.to('#badge-baru', { rotation: -8, duration: 0.10, ease: 'power2.inOut' }, wigAt + 0.22);
 
   const listStart = s7 + 1.997; // 63.065
+  tl.to('#sc7 .layer-mid', { scale: 1.04, duration: 2.9, ease: 'power1.out' }, listStart);
   tl.to('#s7-head-group', { y: -52, duration: 0.36, ease: 'power3.inOut' }, listStart);
   tl.to('#s7-hero-word', { scale: 0.42, duration: 0.36, ease: 'power3.inOut' }, listStart);
   tl.to('#badge-baru', { x: -710, y: 24, scale: 0.72, duration: 0.36, ease: 'power3.inOut' }, listStart);
@@ -1743,6 +2078,7 @@ function buildTimeline() {
     tl.set(r.chip, { visibility: 'visible' }, chipAt);
     tl.fromTo(r.chip, { transformPerspective: 900, rotationY: -38, scale: 1.6, rotation: r.chipRot - 12 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: r.chipRot, duration: 0.38, ease: 'back.out(2.2)', immediateRender: false }, chipAt);
     tl.to(r.inner, { yPercent: 0, duration: 0.36, ease: 'power4.out' }, bt);
+    tl.to(r.meter, { scaleX: 1, duration: 0.45, ease: 'power3.out' }, bt + 0.12);
     tl.set(r.thumb, { visibility: 'visible' }, bt + 0.08);
     withWC(tl, r.thumb, bt + 0.08, 0.22);
     tl.fromTo(r.thumb, { scale: 1.35, rotation: idx % 2 === 0 ? 4 : -4 }, { scale: 1, rotation: 0, duration: 0.2, ease: 'power4.out', immediateRender: false }, bt + 0.08);
@@ -1764,45 +2100,62 @@ function buildTimeline() {
   // TRANSISI C #1: 3D Flip Cut (Beat 7 -> Beat 8 reveal #1 menu di 73.073)
   flipCut3D(tl, s(7));
 
-  /* --- BEAT 8: MENU FAVORIT (73.073 -> 81.061) --- */
+  /* --- BEAT 8: MENU FAVORIT (73.073 -> 81.061) — PODIUM BAR + PIRING UAP --- */
   const s8 = s(7), s8B = beatsIn(s8, s(8));
+  tl.set('#sc8 .layer-mid', { scale: 1 }, s8);
   tl.set('#s8-setup', { yPercent: 110 }, s8);
-  tl.set(['#s8-hero', '#s8-photo', ...s8PodEls], { visibility: 'hidden' }, s8);
+  tl.set(['#s8-hero', '#s8-photo', '#s8-plate-wrap'], { visibility: 'hidden' }, s8);
+  s8PodCols.forEach(c => { tl.set(c.pod, { visibility: 'hidden', scaleY: 0 }, s8); c.pctEl.textContent = '0%'; });
   tl.to('#s8-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s8 + 0.15);
   tl.set('#s8-hero', { visibility: 'visible' }, s8 + 0.15);
   tl.fromTo('#s8-hero', { scale: 2.0 }, { scale: 1, duration: 0.4, ease: 'back.out(1.6)', immediateRender: false }, s8 + 0.15);
-  s8PodEls.forEach((p, i) => {
+  tl.to('#sc8 .layer-mid', { scale: 1.04, duration: 2.8, ease: 'power1.out' }, s8 + 0.7);
+  s8PodCols.forEach((c, i) => {
     const bt = s8B[2 + i * 2] || (s8 + 1 + i * 0.8);
-    tl.set(p, { visibility: 'visible' }, bt);
-    tl.fromTo(p, { scaleY: 0 }, { scaleY: 1, duration: 0.38, ease: 'power4.out', immediateRender: false }, bt);
+    const co = { v: 0 };
+    tl.set(c.pod, { visibility: 'visible' }, bt);
+    tl.to(c.pod, { scaleY: 1, duration: 0.55, ease: 'power4.out' }, bt);
+    tl.to(co, { v: c.targetPct, duration: 0.55, ease: 'power3.out', onUpdate() { c.pctEl.textContent = `${Math.round(co.v)}%`; } }, bt);
+  });
+  const s8PlateAt = s8B[4] || (s8 + 2.0);
+  tl.set('#s8-plate-wrap', { visibility: 'visible' }, s8PlateAt);
+  tl.fromTo('#s8-plate-wrap', { y: 30, scale: 0.7 }, { y: 0, scale: 1, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, s8PlateAt);
+  document.querySelectorAll('.s8-steam').forEach((st, idx) => {
+    tl.fromTo(st, { y: 8, opacity: 0.9 }, { y: -14, opacity: 0.35, duration: 1.1, repeat: 4, yoyo: true, ease: 'sine.inOut' }, s8PlateAt + 0.2 + idx * 0.18);
   });
   animPhoto3D(tl, '#s8-photo', s8B[6] || (s8 + 3), s(8) - 0.3, -2);
 
   // TRANSISI D #2: Wipe Cincin / Hyperloop (Beat 8 -> Beat 9 di 81.061)
   ringWipe(tl, s(8), '--violet');
 
-  /* --- BEAT 9: JUMAT BUGAR + TOP 3 PESERTA TERAJIN (81.061 -> 91.069) --- */
+  /* --- BEAT 9: JUMAT BUGAR (81.061 -> 91.069) — KALENDER JUMAT + PODIUM TOP 3 --- */
   const s9 = s(8), s9B = beatsIn(s9, s(9));
+  tl.set('#sc9 .layer-mid', { scale: 1 }, s9);
   tl.set('#s9-setup', { yPercent: 110 }, s9);
   tl.set('#s9-hero-num', { z: 0, scale: 1 }, s9);
   tl.set(['#s9-hero-num', '#s9-pill', '#s9-top3', '#s9-photo-1', '#s9-photo-2', '#s9-photo-3'], { visibility: 'hidden' }, s9);
   tl.set('#s9-cal', { display: 'grid', visibility: 'visible' }, s9);
-  s9Dots.forEach(d => tl.set(d, { visibility: 'hidden' }, s9));
-  s9Top3Rows.forEach(r => tl.set(r, { visibility: 'hidden' }, s9));
+  s9Dots.forEach(d => tl.set(d, { visibility: 'hidden', scale: 1 }, s9));
+  s9PodSteps.forEach(p => tl.set(p, { visibility: 'hidden', scaleY: 0 }, s9));
   tl.to('#s9-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s9 + 0.15);
   const c9Obj = { v: 0 };
   tl.set('#s9-hero-num', { visibility: 'visible' }, s9 + 0.2);
   tl.to(c9Obj, { v: DATA.beats[8].nilai, duration: 1.5, ease: 'power3.out', onUpdate() { setExtrudeText(s9Extrude, String(Math.round(c9Obj.v))); } }, s9 + 0.2);
+  tl.to('#sc9 .layer-mid', { scale: 1.04, duration: 3.4, ease: 'power1.out' }, s9 + 0.2);
   tl.set('#s9-pill', { visibility: 'visible' }, s9 + 1.8);
-  s9Dots.forEach((d, i) => tl.set(d, { visibility: 'visible', backgroundColor: 'var(--green)' }, s9 + 2.0 + i * 0.06));
-  // Paruh kedua: sembunyikan kalender, tampilkan TOP 3 PESERTA TERAJIN
+  s9Dots.forEach((d, i) => {
+    const bt = s9 + 2.0 + i * 0.06;
+    tl.set(d, { visibility: 'visible', backgroundColor: 'var(--green)' }, bt);
+    tl.fromTo(d, { scale: 1.25 }, { scale: 1, duration: 0.16, ease: 'power2.out', immediateRender: false }, bt);
+  });
+  // Paruh kedua: sembunyikan kalender, tampilkan Podium 3 Undakan TOP 3 PESERTA TERAJIN
   const s9TopAt = s9 + 4.8;
   tl.set('#s9-cal', { display: 'none' }, s9TopAt);
   tl.set('#s9-top3', { visibility: 'visible' }, s9TopAt);
-  s9Top3Rows.forEach((r, idx) => {
-    const bt = s9TopAt + 0.15 + idx * 0.35;
-    tl.set(r, { visibility: 'visible' }, bt);
-    tl.fromTo(r, { x: -48, scale: 1.05 }, { x: 0, scale: 1, duration: 0.28, ease: 'power4.out', immediateRender: false }, bt);
+  s9PodSteps.forEach((p, idx) => {
+    const bt = s9TopAt + 0.15 + idx * 0.28;
+    tl.set(p, { visibility: 'visible' }, bt);
+    tl.to(p, { scaleY: 1, duration: 0.48, ease: 'power4.out' }, bt);
   });
   ['#s9-photo-1', '#s9-photo-2', '#s9-photo-3'].forEach((sel, i) => {
     const bt = s9B[6 + i * 2] || (s9 + 3 + i * 1.2);
@@ -1813,55 +2166,103 @@ function buildTimeline() {
   withWC(tl, '#s9-hero-num', s(9) - 0.51, 0.51);
   tl.to('#s9-hero-num', { transformPerspective: 900, z: 950, scale: 9, duration: 0.51, ease: 'power2.in' }, s(9) - 0.51);
 
-  /* --- BEAT 10: ACARA INTERNAL (91.069 -> 101.053) --- */
+  /* --- BEAT 10: ACARA INTERNAL (91.069 -> 101.053) — TIKET DISOBEK BERTUMPUK --- */
   const s10 = s(9);
+  tl.set('#sc10 .layer-mid', { scale: 1 }, s10);
   tl.set('#s10-setup', { yPercent: 110 }, s10);
   tl.set(['#s10-hero', '#s10-photo'], { visibility: 'hidden' }, s10);
   s10CardEls.forEach(c => tl.set(c, { visibility: 'hidden' }, s10));
-  tl.to('#s10-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s10);
-  tl.set('#s10-hero', { visibility: 'visible' }, s10 + 0.15);
-  tl.fromTo('#s10-hero', { scale: 1.8 }, { scale: 1, duration: 0.4, ease: 'back.out(1.6)', immediateRender: false }, s10 + 0.15);
-  const s10Rots = [-2, 1.5, -1.5];
+  tl.set('#s10-photo', { visibility: 'visible', scale: 1.08, rotation: 0 }, s10);
+  tl.to('#s10-photo', { scale: 1, duration: 9.4, ease: 'none' }, s10);
+  tl.to('#s10-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s10 + 0.1);
+  tl.set('#s10-hero', { visibility: 'visible' }, s10 + 0.2);
+  tl.fromTo('#s10-hero', { scale: 1.6 }, { scale: 1, duration: 0.4, ease: 'back.out(1.6)', immediateRender: false }, s10 + 0.2);
+  tl.to('#sc10 .layer-mid', { scale: 1.04, duration: 3.0, ease: 'power1.out' }, s10 + 0.9);
+  const s10Rots = [-4.5, 2, -2];
   s10CardEls.forEach((c, i) => {
-    const bt = s10 + 1.0 + i * 0.45;
+    const bt = s10 + 1.0 + i * 0.55;
     tl.set(c, { visibility: 'visible' }, bt);
-    tl.fromTo(c, { transformPerspective: 900, rotationY: -28, scale: 1.25, rotation: s10Rots[i % 3] - 8 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: s10Rots[i % 3], duration: 0.34, ease: 'back.out(2)', immediateRender: false }, bt);
+    tl.fromTo(c,
+      { transformPerspective: 900, x: -320, y: 120, rotationY: -22, scale: 1.15, rotation: s10Rots[i % 3] - 12 },
+      { transformPerspective: 900, x: 0, y: 0, rotationY: 0, scale: 1, rotation: s10Rots[i % 3], duration: 0.42, ease: 'back.out(1.8)', immediateRender: false },
+      bt
+    );
+    tl.to(c, { rotation: s10Rots[i % 3] + (i % 2 === 0 ? 1.5 : -1.5), duration: 2.2, repeat: 2, yoyo: true, ease: 'sine.inOut' }, bt + 0.6);
   });
-  animPhoto3D(tl, '#s10-photo', s10 + 2.4, s(10) - 0.3, -1.5);
 
   // TRANSISI C #2: 3D Flip Cut (Beat 10 -> Beat 11 di 101.053)
   flipCut3D(tl, s(10));
 
-  /* --- BEAT 11: THINGS YOU DIDN'T KNOW — 4 FAKTA KILAT (101.053 -> 109.064) --- */
+  /* --- BEAT 11: THINGS YOU DIDN'T KNOW (101.053 -> 109.064) — PIKTOGRAM ISI + BAR RACE + JAM --- */
   const s11 = s(10);
+  tl.set('#sc11 .layer-mid', { scale: 1 }, s11);
   tl.set('#s11-setup', { yPercent: 110 }, s11);
-  tl.set(['#s11-f1', '#s11-f2', '#s11-f3', '#s11-kinetic', '#s11-noted', '#s11-chat-icon'], { visibility: 'hidden' }, s11);
+  tl.set(['#s11-f1', '#s11-f1-conv', '#s11-f2', '#s11-f2-conv', '#s11-f3', '#s11-f3-conv', '#s11-marathon-sticker', '#s11-kinetic', '#s11-noted', '#s11-chat-icon'], { visibility: 'hidden' }, s11);
+  tl.set('#s11-water-rect', { attr: { y: 466, height: 0 } }, s11);
   tl.set('#s11-noted', { z: 0, scale: 1 }, s11);
-  tl.to('#s11-setup', { yPercent: 0, duration: 0.35, ease: 'power4.out' }, s11 + 0.05);
+  s11CupBodies.forEach(b => tl.set(b, { fill: 'color-mix(in srgb, var(--ink) 20%, transparent)' }, s11));
+  s11RoomEls.forEach(r => { tl.set(r.bar, { scaleX: 0 }, s11); r.num.textContent = '0'; });
+  tl.set(['#s11-min-hand', '#s11-hour-hand'], { rotation: 0, svgOrigin: '120 120' }, s11);
+  tl.to('#s11-setup', { yPercent: 0, duration: 0.3, ease: 'power4.out' }, s11 + 0.02);
 
-  // Fakta 1: Galon 593 (count-up -> = 11.267 LITER)
-  const f1At = s11 + 0.1;
+  // Sub-beat 1: Galon Air terisi naik sampai 593 + gelembung + konversi 0.4s setelah penuh (s11 -> s11+1.95)
+  const f1At = s11 + 0.05;
   const f1Obj = { v: 0 };
   $('#s11-f1-main').textContent = '0';
   tl.set('#s11-f1', { visibility: 'visible' }, f1At);
-  tl.fromTo('#s11-f1', { scale: 1.25, y: 40 }, { scale: 1, y: 0, duration: 0.3, ease: 'back.out(1.6)', immediateRender: false }, f1At);
-  tl.to(f1Obj, { v: s11Items[0].angka, duration: 1.0, ease: 'power3.out', onUpdate() { $('#s11-f1-main').textContent = String(Math.round(f1Obj.v)); } }, f1At + 0.08);
-  tl.set('#s11-f1', { visibility: 'hidden' }, s11 + 2.0);
+  tl.to('#s11-water-rect', { attr: { y: 96, height: 370 }, duration: 1.0, ease: 'none' }, f1At + 0.05);
+  tl.to(f1Obj, { v: s11GalonNum, duration: 1.0, ease: 'none', onUpdate() { $('#s11-f1-main').textContent = String(Math.round(f1Obj.v)); } }, f1At + 0.05);
+  tl.to('#sc11 .layer-mid', { scale: 1.04, duration: 1.0, ease: 'power1.out' }, f1At + 0.05);
+  document.querySelectorAll('#s11-bubbles circle').forEach((b, idx) => {
+    tl.fromTo(b, { y: 40 }, { y: -220, duration: 1.6, ease: 'none' }, f1At + idx * 0.08);
+  });
+  // 0.4s setelah angka 593 mendarat (1.05 + 0.4 = 1.45)
+  tl.set('#s11-f1-conv', { visibility: 'visible' }, f1At + 1.45);
+  tl.fromTo('#s11-f1-conv', { scale: 1.2, y: 18 }, { scale: 1, y: 0, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, f1At + 1.45);
+  tl.set(['#s11-f1', '#s11-f1-conv'], { visibility: 'hidden' }, s11 + 1.95);
 
-  // Fakta 2: Kopi 24 KG
-  const f2At = s11 + 2.0;
+  // Sub-beat 2: Kopi — grid 23 cangkir + uap + konversi (s11+1.95 -> s11+3.65)
+  const f2At = s11 + 1.95;
+  tl.set('#sc11 .layer-mid', { scale: 1 }, f2At);
   tl.set('#s11-f2', { visibility: 'visible' }, f2At);
-  tl.fromTo('#s11-f2', { scale: 1.3, rotation: -3 }, { scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(1.8)', immediateRender: false }, f2At);
-  tl.set('#s11-f2', { visibility: 'hidden' }, s11 + 4.0);
+  tl.to('#sc11 .layer-mid', { scale: 1.04, duration: 0.9, ease: 'power1.out' }, f2At);
+  s11CupBodies.forEach((b, idx) => {
+    tl.set(b, { fill: idx % 3 === 0 ? 'var(--yellow)' : 'var(--coral)' }, f2At + 0.05 + idx * 0.035);
+  });
+  document.querySelectorAll('.s11-steam-p').forEach((sp, idx) => {
+    tl.fromTo(sp, { y: 12, opacity: 0.9 }, { y: -14, opacity: 0.4, duration: 0.7, repeat: 1, yoyo: true, ease: 'sine.inOut' }, f2At + idx * 0.1);
+  });
+  tl.set('#s11-f2-conv', { visibility: 'visible' }, f2At + 1.0);
+  tl.fromTo('#s11-f2-conv', { scale: 1.2 }, { scale: 1, duration: 0.24, ease: 'back.out(2)', immediateRender: false }, f2At + 1.0);
+  tl.set(['#s11-f2', '#s11-f2-conv'], { visibility: 'hidden' }, s11 + 3.65);
 
-  // Fakta 3: Meeting Room
-  const f3At = s11 + 4.0;
+  // Sub-beat 3: Meeting Room Bar Race + Jam Berputar + Konversi DATA (s11+3.65 -> s11+6.55)
+  const f3At = s11 + 3.65;
+  $('#s11-jam-num').textContent = '0';
+  tl.set('#sc11 .layer-mid', { scale: 1 }, f3At);
   tl.set('#s11-f3', { visibility: 'visible' }, f3At);
-  tl.fromTo('#s11-f3', { scale: 1.3, rotation: 3 }, { scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(1.8)', immediateRender: false }, f3At);
-  tl.set('#s11-f3', { visibility: 'hidden' }, s11 + 6.0);
+  tl.to('#sc11 .layer-mid', { scale: 1.04, duration: 1.4, ease: 'power1.out' }, f3At + 0.05);
+  s11RoomEls.forEach((r, idx) => {
+    const bt = f3At + 0.05 + idx * 0.10;
+    const ro = { v: 0 };
+    tl.to(r.bar, { scaleX: 1, duration: 0.65, ease: 'power3.out' }, bt);
+    tl.to(ro, { v: r.booking, duration: 0.65, ease: 'power3.out', onUpdate() { r.num.textContent = String(Math.round(ro.v)); } }, bt);
+  });
+  const jamObj = { v: 0 };
+  tl.to(jamObj, { v: s11JamTarget, duration: 1.2, ease: 'power3.out', onUpdate() { $('#s11-jam-num').textContent = Math.round(jamObj.v).toLocaleString('id-ID'); } }, f3At + 0.20);
+  tl.to('#s11-min-hand', { rotation: 1440, duration: 1.2, ease: 'power2.out' }, f3At + 0.20);
+  tl.to('#s11-hour-hand', { rotation: 180, duration: 1.2, ease: 'power2.out' }, f3At + 0.20);
+  tl.to('#s11-min-hand', { rotation: 1560, duration: 1.3, ease: 'none' }, f3At + 1.40);
+  tl.set('#s11-marathon-sticker', { visibility: 'visible' }, f3At + 1.15);
+  tl.fromTo('#s11-marathon-sticker', { scale: 1.5, rotation: -10 }, { scale: 1, rotation: -3, duration: 0.28, ease: 'back.out(2.2)', immediateRender: false }, f3At + 1.15);
+  // 0.4s setelah angka 2.003 mendarat (1.40 + 0.40 = 1.80)
+  tl.set('#s11-f3-conv', { visibility: 'visible' }, f3At + 1.80);
+  tl.fromTo('#s11-f3-conv', { scale: 1.15, y: 16 }, { scale: 1, y: 0, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, f3At + 1.80);
+  tl.set(['#s11-f3', '#s11-f3-conv', '#s11-marathon-sticker'], { visibility: 'hidden' }, s11 + 6.55);
 
-  // Fakta 4: "noted, pak." kinetic typography penutup scene 11
-  const f4At = s11 + 6.0;
+  // Sub-beat 4: "noted, pak." kinetic typography penutup scene 11 (s11+6.55 -> 109.064)
+  const f4At = s11 + 6.55;
+  tl.set('#sc11 .layer-mid', { scale: 1 }, f4At);
   tl.set(['#s11-kinetic', '#s11-noted'], { visibility: 'visible' }, f4At);
   tl.fromTo('#s11-noted', { scale: 2.3, rotation: -6 }, { scale: 1, rotation: -2, duration: 0.38, ease: 'back.out(1.7)', immediateRender: false }, f4At);
   tl.set('#s11-chat-icon', { visibility: 'visible' }, f4At + 0.15);
@@ -1871,27 +2272,36 @@ function buildTimeline() {
   withWC(tl, '#s11-noted', s(11) - 0.51, 0.51);
   tl.to('#s11-noted', { transformPerspective: 900, z: 900, scale: 8, duration: 0.51, ease: 'power2.in' }, s(11) - 0.51);
 
-  /* --- BEAT 12: JUARA CORE VALUES (109.064 -> 119.072) --- */
+  /* --- BEAT 12: JUARA CORE VALUES (109.064 -> 119.072) — KARTU FLIP 3D, TANPA ANGKA --- */
   const s12 = s(11);
+  tl.set('#sc12 .layer-mid', { scale: 1 }, s12);
   tl.set('#s12-setup', { yPercent: 110 }, s12);
   tl.set('#s12-hero', { visibility: 'hidden' }, s12);
-  s12ValRows.forEach(inner => tl.set(inner, { yPercent: 115 }, s12));
+  s12CardEls.forEach(c => tl.set(c, { visibility: 'hidden', rotationY: 0, scale: 0.85 }, s12));
   tl.to('#s12-setup', { yPercent: 0, duration: 0.35, ease: 'power4.out' }, s12 + 0.08);
   tl.set('#s12-hero', { visibility: 'visible' }, s12 + 0.12);
   tl.fromTo('#s12-hero', { scale: 1.7 }, { scale: 1, duration: 0.38, ease: 'back.out(1.6)', immediateRender: false }, s12 + 0.12);
-  s12ValRows.forEach((inner, idx) => {
-    const bt = s12 + 1.0 + idx * 0.65;
-    tl.to(inner, { yPercent: 0, duration: 0.36, ease: 'power4.out' }, bt);
+  tl.to('#sc12 .layer-mid', { scale: 1.04, duration: 5.5, ease: 'power1.out' }, s12 + 0.5);
+  s12CardEls.forEach((c, idx) => {
+    const enterAt = s12 + 0.5 + idx * 0.14;
+    const flipAt = s12 + 1.8 + idx * 0.85;
+    tl.set(c, { visibility: 'visible' }, enterAt);
+    tl.to(c, { scale: 1, duration: 0.32, ease: 'back.out(2)' }, enterAt);
+    tl.to(c, { rotationY: 180, duration: 0.65, ease: 'power3.inOut' }, flipAt);
+    tl.to(c, { rotationY: 184, duration: 1.2, repeat: 2, yoyo: true, ease: 'sine.inOut' }, flipAt + 0.8);
   });
 
   // TRANSISI C #3: 3D Flip Cut (Beat 12 -> Beat 13 Closing di 119.072)
   flipCut3D(tl, s(12));
 
-  /* --- BEAT 13: CLOSING (119.072 -> 127.06) --- */
+  /* --- BEAT 13: CLOSING (119.072 -> 127.06) — MARQUEE REKAP + PENUTUP --- */
   const s13 = s(12);
-  tl.set(['#s13-logo', '#s13-hero', '#s13-sub'], { visibility: 'hidden' }, s13);
+  tl.set(['#s13-logo', '#s13-marquee', '#s13-hero', '#s13-sub'], { visibility: 'hidden' }, s13);
+  tl.set('#s13-marquee-track', { x: 0 }, s13);
   tl.set('#s13-logo', { visibility: 'visible' }, s13);
   tl.fromTo('#s13-logo', { transformPerspective: 900, rotationY: -38, scale: 1.5, rotation: -8 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: -2, duration: 0.38, ease: 'back.out(2)', immediateRender: false }, s13);
+  tl.set('#s13-marquee', { visibility: 'visible' }, s13 + 0.25);
+  tl.to('#s13-marquee-track', { x: -1800, duration: DURATION - s13 - 0.25, ease: 'none' }, s13 + 0.25);
   tl.set('#s13-hero', { visibility: 'visible' }, s13 + 0.5);
   tl.fromTo('#s13-hero', { scale: 1.8 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, s13 + 0.5);
   tl.set('#s13-sub', { visibility: 'visible' }, s13 + 1.6);
