@@ -89,7 +89,8 @@ html, body {
 #sc9  { background: var(--violet); }
 #sc10 { background: var(--coral); }
 #sc11 { background: var(--blue); }
-#sc12 { background: var(--ink); }
+#sc12 { background: var(--pink); }
+#sc13 { background: var(--ink); }
 
 .bg-pattern {
   position: absolute; inset: -120px;
@@ -107,7 +108,7 @@ html, body {
   opacity: 0.13;
 }
 #sc2 .bg-pat-row { font-size: 360px; opacity: 0.14; }
-#sc5 .bg-pat-row, #sc12 .bg-pat-row { color: var(--paper); opacity: 0.08; }
+#sc5 .bg-pat-row, #sc13 .bg-pat-row { color: var(--paper); opacity: 0.08; }
 
 .mask-box { overflow: hidden; }
 .mask-inner { display: inline-block; }
@@ -274,12 +275,15 @@ html, body {
 #s3-hero-wrap { position: absolute; left: 96px; top: 210px; padding: 0 54px 30px 0; }
 #s3-hero-num { font-size: var(--t-hero-number); font-weight: 900; line-height: 0.88; color: var(--ink); font-variant-numeric: tabular-nums; display: inline-block; }
 #s3-pill { position: absolute; left: 96px; top: 645px; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 18px 44px; font-size: var(--t-label); font-weight: 700; visibility: hidden; }
-#s3-bars { position: absolute; left: 96px; top: 775px; width: 900px; height: 215px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; align-items: end; }
-.s3-m-slot { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 10px; }
-.s3-m-wrap { width: 100%; height: 165px; overflow: hidden; display: flex; align-items: flex-end; }
-.s3-m-fill { width: 100%; background: var(--ink); transform-origin: 50% 100%; }
-.s3-m-slot.is-peak .s3-m-fill { background: var(--coral); }
-.s3-m-lbl { font-size: var(--t-min); font-weight: 700; color: var(--ink); }
+#s3-names { position: absolute; left: 96px; top: 765px; display: flex; align-items: center; gap: 28px; }
+.s3-name-sticker {
+  background: var(--paper); color: var(--ink);
+  border: 7px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
+  padding: 20px 38px; font-size: 56px; font-weight: 900;
+  letter-spacing: 0.02em; visibility: hidden;
+}
+.s3-name-sticker:nth-child(2) { background: var(--coral); }
+.s3-name-sticker:nth-child(3) { background: var(--green); }
 #s3-photo-1 { left: 1120px; top: 130px; width: 680px; height: 420px; }
 #s3-photo-2 { left: 1220px; top: 590px; width: 580px; height: 370px; }
 
@@ -372,41 +376,99 @@ html, body {
 #s8-photo { left: 1180px; top: 240px; width: 640px; height: 640px; }
 
 /* === SCENE 9: JUMAT BUGAR === */
-#s9-setup-wrap { position: absolute; left: 96px; top: 80px; }
-#s9-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
+#s9-setup-wrap { position: absolute; left: 96px; top: 80px; max-width: 820px; }
+#s9-setup { font-size: 52px; font-weight: 700; color: var(--ink); }
 #s9-hero-wrap { position: absolute; left: 96px; top: 190px; padding: 0 54px 30px 0; }
 #s9-hero-num { font-size: 300px; font-weight: 900; line-height: 0.88; color: var(--paper); font-variant-numeric: tabular-nums; visibility: hidden; display: inline-block; }
 #s9-pill { position: absolute; left: 96px; top: 495px; background: var(--yellow); color: var(--ink); border: 6px solid var(--ink); border-radius: 999px; padding: 16px 38px; font-size: var(--t-label); font-weight: 900; visibility: hidden; }
 #s9-cal { position: absolute; left: 96px; top: 610px; width: 760px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px; }
 .s9-dot { height: 54px; background: var(--ink); border: 4px solid var(--ink); visibility: hidden; }
+#s9-top3 { position: absolute; left: 96px; top: 610px; width: 780px; display: flex; flex-direction: column; gap: 16px; visibility: hidden; }
+#s9-top3-title { font-size: 32px; font-weight: 900; color: var(--yellow); letter-spacing: 0.02em; }
+.s9-top-row {
+  display: flex; align-items: center; gap: 22px;
+  background: var(--paper); border: 6px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
+  padding: 14px 28px; visibility: hidden;
+}
+.s9-top-rank { font-size: 40px; font-weight: 900; color: var(--coral); font-variant-numeric: tabular-nums; }
+.s9-top-name { font-size: 36px; font-weight: 900; color: var(--ink); }
 #s9-photo-1 { left: 960px; top: 120px; width: 420px; height: 420px; }
 #s9-photo-2 { left: 1420px; top: 120px; width: 400px; height: 420px; }
 #s9-photo-3 { left: 960px; top: 580px; width: 860px; height: 400px; }
 
-/* === SCENE 10: EVENT TERBESAR === */
+/* === SCENE 10: ACARA INTERNAL === */
 #s10-setup-wrap { position: absolute; left: 96px; top: 80px; }
 #s10-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
-#s10-hero { position: absolute; left: 96px; top: 190px; font-size: 164px; font-weight: 900; line-height: 0.94; color: var(--ink); max-width: 820px; visibility: hidden; }
-#s10-pill { position: absolute; left: 96px; top: 570px; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 20px 44px; font-size: 42px; font-weight: 900; visibility: hidden; }
+#s10-hero { position: absolute; left: 96px; top: 165px; font-size: 80px; font-weight: 900; line-height: 1.0; color: var(--ink); max-width: 820px; visibility: hidden; }
+#s10-cards { position: absolute; left: 96px; top: 475px; width: 800px; display: flex; flex-direction: column; gap: 22px; }
+.s10-ev-card {
+  background: var(--paper); color: var(--ink);
+  border: 7px solid var(--ink); box-shadow: 12px 12px 0 var(--ink);
+  padding: 22px 36px; font-size: 44px; font-weight: 900; visibility: hidden;
+}
+.s10-ev-card:nth-child(2) { background: var(--yellow); }
+.s10-ev-card:nth-child(3) { background: var(--green); }
 #s10-photo { left: 960px; top: 140px; width: 860px; height: 780px; }
 
-/* === SCENE 11: REKAP SUPERLATIF === */
-#s11-setup-wrap { position: absolute; left: 96px; top: 80px; }
-#s11-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
-#s11-split { position: absolute; left: 96px; top: 240px; width: 1728px; height: 340px; display: flex; border: 10px solid var(--ink); box-shadow: 16px 16px 0 var(--ink); overflow: hidden; }
-.s11-side { display: flex; flex-direction: column; justify-content: center; padding: 0 56px; overflow: hidden; }
-#s11-kopi { background: var(--yellow); color: var(--ink); }
-#s11-teh { background: var(--paper); color: var(--ink); border-left: 10px solid var(--ink); }
-.s11-pct { font-size: 148px; font-weight: 900; line-height: 0.9; font-variant-numeric: tabular-nums; }
-.s11-lbl { font-size: 46px; font-weight: 900; }
-#s11-jargon { position: absolute; left: 96px; top: 680px; background: var(--ink); color: var(--paper); padding: 28px 52px; font-size: 64px; font-weight: 900; visibility: hidden; }
+/* === SCENE 11: THINGS YOU DIDN'T KNOW === */
+#s11-setup-wrap { position: absolute; left: 96px; top: 72px; }
+#s11-setup { font-size: var(--t-setup); font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+#s11-facts { position: absolute; left: 96px; top: 200px; right: 96px; bottom: 90px; }
+.s11-fact {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; gap: 64px;
+  visibility: hidden;
+}
+.s11-icon-box {
+  width: 300px; height: 300px; flex-shrink: 0;
+  filter: drop-shadow(12px 12px 0 var(--ink));
+}
+.s11-fact-text { display: flex; flex-direction: column; gap: 18px; }
+.s11-fact-lbl {
+  display: inline-block; align-self: flex-start;
+  background: var(--yellow); color: var(--ink);
+  border: 6px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+  padding: 12px 30px; font-size: 42px; font-weight: 900;
+}
+.s11-fact-main { font-size: 136px; font-weight: 900; line-height: 0.94; color: var(--ink); font-variant-numeric: tabular-nums; }
+.s11-fact-sub { font-size: 72px; font-weight: 900; color: var(--paper); font-variant-numeric: tabular-nums; }
+#s11-kinetic {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center; gap: 48px;
+  visibility: hidden;
+}
+#s11-chat-icon { width: 220px; height: 220px; flex-shrink: 0; filter: drop-shadow(12px 12px 0 var(--ink)); }
+#s11-noted {
+  font-size: 230px; font-weight: 900; line-height: 0.9;
+  color: var(--ink); letter-spacing: -0.04em;
+  white-space: nowrap;
+}
 
-/* === SCENE 12: CLOSING === */
-#s12-logo { position: absolute; left: 96px; top: 100px; width: 190px; height: 190px; background: var(--paper); border: 8px solid var(--yellow); box-shadow: 14px 14px 0 var(--coral); overflow: hidden; visibility: hidden; }
-#s12-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.75); display: block; }
-#s12-hero-wrap { position: absolute; left: 96px; top: 340px; }
-#s12-hero { font-size: 168px; font-weight: 900; line-height: 0.95; color: var(--paper); visibility: hidden; }
-#s12-sub { position: absolute; left: 96px; top: 720px; font-size: 64px; font-weight: 700; color: var(--yellow); visibility: hidden; }
+/* === SCENE 12: JUARA CORE VALUES (bg --pink, tanpa angka) === */
+#s12-setup-wrap { position: absolute; left: 96px; top: 72px; }
+#s12-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
+#s12-hero { position: absolute; left: 96px; top: 155px; font-size: 96px; font-weight: 900; line-height: 0.98; color: var(--ink); visibility: hidden; }
+#s12-values { position: absolute; left: 0; right: 0; top: 295px; height: 700px; display: flex; flex-direction: column; }
+.s12-val-row {
+  height: 140px; padding: 0 96px;
+  display: flex; align-items: center; gap: 32px;
+}
+.s12-val-row.is-band { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.s12-val-mask { overflow: hidden; flex: 1; }
+.s12-val-inner { display: flex; align-items: baseline; gap: 28px; }
+.s12-val-pill {
+  background: var(--yellow); color: var(--ink);
+  border: 6px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+  padding: 10px 32px; font-size: 46px; font-weight: 900; min-width: 390px; text-align: center;
+}
+.s12-val-name { font-size: 76px; font-weight: 900; color: var(--paper); }
+
+/* === SCENE 13: CLOSING === */
+#s13-logo { position: absolute; left: 96px; top: 100px; width: 190px; height: 190px; background: var(--paper); border: 8px solid var(--yellow); box-shadow: 14px 14px 0 var(--coral); overflow: hidden; visibility: hidden; }
+#s13-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.75); display: block; }
+#s13-hero-wrap { position: absolute; left: 96px; top: 340px; }
+#s13-hero { font-size: 168px; font-weight: 900; line-height: 0.95; color: var(--paper); visibility: hidden; }
+#s13-sub { position: absolute; left: 96px; top: 720px; font-size: 64px; font-weight: 700; color: var(--yellow); visibility: hidden; }
 
 /* Wipe Cincin / Hyperloop (Transisi D) */
 #ring-wipe {
@@ -567,11 +629,13 @@ html, body {
       <div class="layer-mid">
         <div class="mask-box" id="s3-setup-wrap"><div class="mask-inner" id="s3-setup"></div></div>
         <div class="mask-box" id="s3-hero-wrap"><div class="mask-inner"><span id="s3-hero-num"></span></div></div>
-        <div id="s3-bars"></div>
         <div class="photo-stamp" id="s3-photo-1"></div>
         <div class="photo-stamp" id="s3-photo-2"></div>
       </div>
-      <div class="layer-near"><div id="s3-pill"></div></div>
+      <div class="layer-near">
+        <div id="s3-pill"></div>
+        <div id="s3-names"></div>
+      </div>
     </section>
 
     <!-- BEAT 4: GENERASI -->
@@ -668,6 +732,7 @@ html, body {
         <div class="mask-box" id="s9-setup-wrap"><div class="mask-inner" id="s9-setup"></div></div>
         <div id="s9-hero-wrap"><span id="s9-hero-num"></span></div>
         <div id="s9-cal"></div>
+        <div id="s9-top3"><div id="s9-top3-title">TOP 3 PESERTA TERAJIN</div><div id="s9-top3-list"></div></div>
         <div class="photo-stamp" id="s9-photo-1"></div>
         <div class="photo-stamp" id="s9-photo-2"></div>
         <div class="photo-stamp" id="s9-photo-3"></div>
@@ -675,7 +740,7 @@ html, body {
       <div class="layer-near"><div id="s9-pill"></div></div>
     </section>
 
-    <!-- BEAT 10: EVENT TERBESAR -->
+    <!-- BEAT 10: ACARA INTERNAL -->
     <section class="scene" id="sc10">
       <div class="layer-far"><div class="bg-pattern" id="s10-bg-pattern"></div></div>
       <div class="layer-mid">
@@ -683,30 +748,95 @@ html, body {
         <div id="s10-hero"></div>
         <div class="photo-stamp" id="s10-photo"></div>
       </div>
-      <div class="layer-near"><div id="s10-pill"></div></div>
+      <div class="layer-near"><div id="s10-cards"></div></div>
     </section>
 
-    <!-- BEAT 11: REKAP SUPERLATIF -->
+    <!-- BEAT 11: THINGS YOU DIDN'T KNOW -->
     <section class="scene" id="sc11">
       <div class="layer-far"><div class="bg-pattern" id="s11-bg-pattern"></div></div>
       <div class="layer-mid">
         <div class="mask-box" id="s11-setup-wrap"><div class="mask-inner" id="s11-setup"></div></div>
-        <div id="s11-split">
-          <div class="s11-side" id="s11-kopi"></div>
-          <div class="s11-side" id="s11-teh"></div>
+        <div id="s11-facts">
+          <!-- Fakta 1: Galon Air -->
+          <div class="s11-fact" id="s11-f1">
+            <svg class="s11-icon-box" viewBox="0 0 240 240">
+              <rect x="20" y="20" width="200" height="200" rx="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="10"/>
+              <rect x="96" y="42" width="48" height="22" rx="6" fill="var(--coral)" stroke="var(--ink)" stroke-width="7"/>
+              <path fill="var(--blue)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" d="M84 64 H156 L172 96 V190 A16 16 0 0 1 156 206 H84 A16 16 0 0 1 68 190 V96 Z"/>
+              <path fill="none" stroke="var(--paper)" stroke-width="8" stroke-linecap="round" d="M88 122 Q120 108 152 122 M88 152 Q120 138 152 152"/>
+            </svg>
+            <div class="s11-fact-text">
+              <span class="s11-fact-lbl" id="s11-f1-lbl"></span>
+              <div class="s11-fact-main" id="s11-f1-main">0</div>
+              <div class="s11-fact-sub" id="s11-f1-sub"></div>
+            </div>
+          </div>
+          <!-- Fakta 2: Cangkir Kopi -->
+          <div class="s11-fact" id="s11-f2">
+            <svg class="s11-icon-box" viewBox="0 0 240 240">
+              <rect x="20" y="20" width="200" height="200" rx="34" fill="var(--yellow)" stroke="var(--ink)" stroke-width="10"/>
+              <path fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" d="M92 64 Q82 48 94 36 M122 64 Q112 48 124 36 M152 64 Q142 48 154 36"/>
+              <path fill="none" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" d="M168 106 H186 A20 20 0 0 1 186 146 H168"/>
+              <path fill="var(--coral)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" d="M64 90 H168 V154 A38 38 0 0 1 130 192 H102 A38 38 0 0 1 64 154 Z"/>
+              <rect x="52" y="192" width="128" height="14" rx="7" fill="var(--ink)"/>
+            </svg>
+            <div class="s11-fact-text">
+              <span class="s11-fact-lbl" id="s11-f2-lbl"></span>
+              <div class="s11-fact-main" id="s11-f2-main"></div>
+              <div class="s11-fact-sub" id="s11-f2-sub"></div>
+            </div>
+          </div>
+          <!-- Fakta 3: Kalender Booking -->
+          <div class="s11-fact" id="s11-f3">
+            <svg class="s11-icon-box" viewBox="0 0 240 240">
+              <rect x="20" y="20" width="200" height="200" rx="34" fill="var(--green)" stroke="var(--ink)" stroke-width="10"/>
+              <rect x="48" y="64" width="144" height="128" rx="16" fill="var(--paper)" stroke="var(--ink)" stroke-width="8"/>
+              <rect x="48" y="64" width="144" height="38" rx="12" fill="var(--coral)" stroke="var(--ink)" stroke-width="8"/>
+              <line x1="84" y1="48" x2="84" y2="76" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+              <line x1="156" y1="48" x2="156" y2="76" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+              <path fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M88 144 L110 166 L154 122"/>
+            </svg>
+          <div class="s11-fact-text">
+              <span class="s11-fact-lbl" id="s11-f3-lbl"></span>
+              <div class="s11-fact-main" id="s11-f3-main"></div>
+              <div class="s11-fact-sub" id="s11-f3-sub"></div>
+            </div>
+          </div>
+          <!-- Fakta 4: Kata Kinetik Raksasa + Gelembung Chat -->
+          <div id="s11-kinetic">
+            <svg id="s11-chat-icon" viewBox="0 0 220 220">
+              <path fill="var(--yellow)" stroke="var(--paper)" stroke-width="14" stroke-linejoin="round" d="M26 42 H194 A16 16 0 0 1 210 58 V148 A16 16 0 0 1 194 164 H88 L44 198 V164 H26 A16 16 0 0 1 10 148 V58 A16 16 0 0 1 26 42 Z"/>
+              <path fill="none" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" d="M26 42 H194 A16 16 0 0 1 210 58 V148 A16 16 0 0 1 194 164 H88 L44 198 V164 H26 A16 16 0 0 1 10 148 V58 A16 16 0 0 1 26 42 Z"/>
+              <circle cx="72" cy="103" r="11" fill="var(--ink)"/>
+              <circle cx="110" cy="103" r="11" fill="var(--ink)"/>
+              <circle cx="148" cy="103" r="11" fill="var(--ink)"/>
+            </svg>
+            <div id="s11-noted"></div>
+          </div>
         </div>
       </div>
-      <div class="layer-near"><div id="s11-jargon"></div></div>
+      <div class="layer-near"></div>
     </section>
 
-    <!-- BEAT 12: CLOSING -->
+    <!-- BEAT 12: JUARA CORE VALUES (bg --pink, tanpa angka) -->
     <section class="scene" id="sc12">
       <div class="layer-far"><div class="bg-pattern" id="s12-bg-pattern"></div></div>
       <div class="layer-mid">
-        <div id="s12-logo"></div>
-        <div id="s12-hero-wrap"><div id="s12-hero"></div></div>
+        <div class="mask-box" id="s12-setup-wrap"><div class="mask-inner" id="s12-setup"></div></div>
+        <div id="s12-hero"></div>
+        <div id="s12-values"></div>
       </div>
-      <div class="layer-near"><div id="s12-sub"></div></div>
+      <div class="layer-near"></div>
+    </section>
+
+    <!-- BEAT 13: CLOSING -->
+    <section class="scene" id="sc13">
+      <div class="layer-far"><div class="bg-pattern" id="s13-bg-pattern"></div></div>
+      <div class="layer-mid">
+        <div id="s13-logo"></div>
+        <div id="s13-hero-wrap"><div id="s13-hero"></div></div>
+      </div>
+      <div class="layer-near"><div id="s13-sub"></div></div>
     </section>
   </div>
 
@@ -728,12 +858,12 @@ html, body {
    1. SATU OBJEK DATA (Salin dari data.json — ganti dengan data FINAL di sini)
    ============================================================================ */
 const DATA = {
-  "_peringatan": "SELURUH angka di file ini DUMMY untuk test animasi di Claude/Gemini. BUKAN data asli. Ganti dengan kolom FINAL dari Template_Data_ACI_Wrapped_2026.xlsx sebelum produksi.",
+  "_peringatan": "CAMPURAN: field berstatus ASLI sudah data beneran dari user (2 Des 2026); field DUMMY masih contoh untuk test; field SEMENTARA contoh belum final. SEBELUM TAYANG: semua status harus ASLI.",
   "project": {
     "judul": "ACI Wrapped 2026",
     "scope": "ACI saja (satu entitas) — DIPUTUSKAN user 1 Des 2026",
     "format": "16:9 1920x1080",
-    "durasi_detik_target": 120,
+    "durasi_detik_target": 127,
     "voice_over": false,
     "musik": "1 track instrumental upbeat BPM 110-130 (isi judul setelah dipilih)",
     "engine": "bang-motion (skill) via Claude Code / Gemini CLI / Antigravity",
@@ -741,8 +871,7 @@ const DATA = {
   },
   "totalKaryawan": 248,
   "divisi": [96, 58, 42, 31, 21, 72],
-  "karyawanBaruBulanan": [2, 3, 2, 4, 3, 5, 4, 3, 6, 2, 2, 1],
-  "sistemBaru": [
+  "sistem": [
     { "nama": "GLPI", "dampak": "tiket & aset rapi dalam 1 tempat", "gambar": "assets/sistem/sistem-1.jpg" },
     { "nama": "Paperless-ngx", "dampak": "arsip legal digital", "gambar": "assets/sistem/sistem-2.jpg" },
     { "nama": "PenMark", "dampak": "tanda tangan digital", "gambar": "assets/sistem/sistem-3.jpg" },
@@ -754,7 +883,6 @@ const DATA = {
     { "nama": "Ayam Bakar", "persen": 27 },
     { "nama": "Soto Betawi", "persen": 19 }
   ],
-  "kopiTeh": { "kopi": 64, "teh": 36, "jargon": "Gas teruuus!" },
   "copy": {
     "scene2": { "setup": "Tahun ini, keluarga ACI jadi", "label": "orang. satu tim.", "foto": "assets/foto/grup-besar.jpg" },
     "scene3": { "setup": "Tahun ini ada", "label": "wajah baru bergabung" },
@@ -788,16 +916,52 @@ const DATA = {
   "beats": [
     { "beat": 1, "segmen": "Opening", "durasi_detik": 8, "headline": "WRAPPED 2026", "visual": "kinetic typography, color-block", "aset": ["logo"] },
     { "beat": 2, "segmen": "Total Karyawan", "durasi_detik": 10, "headline": "KITA SEKARANG 248 ORANG", "nilai": 248, "satuan": "orang", "visual": "count-up angka raksasa + bar per divisi", "field_id": "TK-01" },
-    { "beat": 3, "segmen": "Karyawan Baru", "durasi_detik": 10, "headline": "37 WAJAH BARU BERGABUNG", "nilai": 37, "satuan": "orang", "visual": "count-up + grafik batang per bulan", "field_id": "KB-01" },
+    {
+      "beat": 3, "segmen": "Karyawan Baru", "durasi_detik": 10,
+      "headline": "3 WAJAH BARU BERGABUNG", "nilai": 3, "satuan": "orang",
+      "nama_asli": ["Chindy", "Della", "Taufiq"],
+      "_status": "ASLI — user 2 Des 2026 (jumlah & ejaan terkonfirmasi)"
+    },
     { "beat": 4, "segmen": "Generasi", "durasi_detik": 12, "headline": "SATU KANTOR, 4 GENERASI", "breakdown_persen": { "Gen Z": 46, "Milenial": 38, "Gen X": 13, "Boomer": 3 }, "visual": "donut chart animasi", "field_id": "GN-01..GN-04" },
     { "beat": 5, "segmen": "Masa Kerja Terlama", "durasi_detik": 10, "headline": "17 TAHUN — SATU ORANG, SATU LOYALITAS", "nilai": 17, "satuan": "tahun", "nama": "[NAMA — WAJIB IZIN]", "visual": "angka raksasa lalu foto fade-in pelan", "field_id": "MK-01..MK-03" },
     { "beat": 6, "segmen": "Training & Kegiatan", "durasi_detik": 12, "headline": "24 TRAINING • 68 JAM • 410 PESERTA", "nilai": { "sesi": 24, "jam": 68, "peserta": 410 }, "visual": "tiga count-up berurutan", "field_id": "TR-01..TR-03" },
-    { "beat": 7, "segmen": "Sistem Baru", "durasi_detik": 12, "headline": "5 SISTEM BARU HIDUP TAHUN INI", "nilai": 5, "satuan": "sistem", "daftar_kandidat_contoh": ["GLPI", "Paperless-ngx / DMS", "PenMark", "Kaspersky", "Jaringan area baru"], "visual": "kartu sistem muncul satu-satu + angka dampak", "field_id": "SB-01..SB-06" },
+    { "beat": 7, "segmen": "Sistem Baru", "durasi_detik": 12, "headline": "5 SISTEM BARU HIDUP TAHUN INI", "nilai": 5, "satuan": "sistem", "daftar_contoh_sementara": ["ERP", "DMS", "PenMark"], "field_id": "SB-01..SB-06" },
     { "beat": 8, "segmen": "Menu Favorit", "durasi_detik": 8, "headline": "JUARA MAKAN SIANG: [MENU #1]", "top3_persen": { "menu_1": 38, "menu_2": 27, "menu_3": 19 }, "responden": 86, "visual": "podium Top 3", "field_id": "MN-01..MN-04" },
-    { "beat": 9, "segmen": "Jumat Bugar", "durasi_detik": 10, "headline": "HARI PALING DITUNGGU: JUMAT — 34 KALI KITA BUGAR BARENG", "nilai": 34, "satuan": "sesi", "visual": "kalender Jumat menyala satu-satu + count-up", "field_id": "JB-01" },
-    { "beat": 10, "segmen": "Event Terbesar", "durasi_detik": 10, "headline": "MOMEN TERBESAR: [NAMA EVENT]", "nilai": 215, "satuan": "peserta", "visual": "full-bleed foto event + angka di atas foto", "field_id": "EV-01..EV-02" },
-    { "beat": 11, "segmen": "Rekap Superlatif", "durasi_detik": 8, "headline": "KOPI 64% — TEH 36%", "visual": "fun fact kilat bergantian", "field_id": "FN-01..FN-03" },
-    { "beat": 12, "segmen": "Closing", "durasi_detik": 10, "headline": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027", "visual": "teks penutup + logo lockup", "aset": ["logo"] }
+    {
+      "beat": 9, "segmen": "Jumat Bugar", "durasi_detik": 10,
+      "headline": "HARI PALING DITUNGGU: JUMAT — 34 KALI KITA BUGAR BARENG",
+      "nilai": 34, "satuan": "sesi", "hari_paling_ditunggu": "Jumat",
+      "top3_peserta_tersering": ["[DUMMY — Peserta 1]", "[DUMMY — Peserta 2]", "[DUMMY — Peserta 3]"],
+      "field_id": "JB-01"
+    },
+    {
+      "beat": 10, "segmen": "Acara Internal", "durasi_detik": 10,
+      "headline": "3 ACARA, SATU KELUARGA BESAR",
+      "acara_asli": ["CNY (Chinese New Year)", "Halal bi Halal", "ACI Family Festival"],
+      "field_id": "EV-01..EV-02"
+    },
+    {
+      "beat": 11, "segmen": "Things You Didn't Know", "durasi_detik": 8,
+      "headline": "THINGS YOU DIDN'T KNOW",
+      "items": [
+        { "label": "GALON HABIS", "angka": 593, "sub": "= 11.267 LITER" },
+        { "label": "KOPI HABIS", "utama": "24 KG", "sub": "± 2.300 CANGKIR" },
+        { "label": "MEETING ROOM", "utama": "1.240 BOOKING", "sub": "2.860 JAM" },
+        { "label": "Frasa paling sering terucap", "nilai": "noted, pak." }
+      ]
+    },
+    {
+      "beat": 12, "segmen": "Juara Core Values", "durasi_detik": 10,
+      "headline": "WAJAH-WAJAH NILAI KITA",
+      "juara": [
+        { "nilai": "Collaboration", "nama": "Matthew" },
+        { "nilai": "Genuine", "nama": "Sean" },
+        { "nilai": "Resilient", "nama": "Fadhil" },
+        { "nilai": "Agile", "nama": "Naupal" },
+        { "nilai": "Vision", "nama": "Marco" }
+      ]
+    },
+    { "beat": 13, "segmen": "Closing", "durasi_detik": 8, "headline": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027", "visual": "teks penutup + logo lockup", "aset": ["logo"] }
   ]
 };
 
@@ -839,16 +1003,17 @@ const BEATS = {
   "snap_scene": [
     { "beat": 1,  "judul": "WRAPPED 2026", "snap_downbeat": [0.0, 7.059] },
     { "beat": 2,  "judul": "KITA SEKARANG 248 ORANG", "snap_downbeat": [7.059, 17.067] },
-    { "beat": 3,  "judul": "37 WAJAH BARU BERGABUNG", "snap_downbeat": [17.067, 27.051] },
+    { "beat": 3,  "judul": "3 WAJAH BARU BERGABUNG", "snap_downbeat": [17.067, 27.051] },
     { "beat": 4,  "judul": "SATU KANTOR, 4 GENERASI", "snap_downbeat": [27.051, 39.056] },
     { "beat": 5,  "judul": "17 TAHUN — SATU ORANG, SATU LOYALITAS", "snap_downbeat": [39.056, 49.064] },
     { "beat": 6,  "judul": "24 TRAINING • 68 JAM • 410 PESERTA", "snap_downbeat": [49.064, 61.068] },
     { "beat": 7,  "judul": "5 SISTEM BARU HIDUP TAHUN INI", "snap_downbeat": [61.068, 73.073] },
     { "beat": 8,  "judul": "JUARA MAKAN SIANG: [MENU #1]", "snap_downbeat": [73.073, 81.061] },
     { "beat": 9,  "judul": "HARI PALING DITUNGGU: JUMAT — 34 KALI KITA BUGAR BARENG", "snap_downbeat": [81.061, 91.069] },
-    { "beat": 10, "judul": "MOMEN TERBESAR: [NAMA EVENT]", "snap_downbeat": [91.069, 101.053] },
-    { "beat": 11, "judul": "KOPI 64% — TEH 36%", "snap_downbeat": [101.053, 109.064] },
-    { "beat": 12, "judul": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027", "snap_downbeat": [109.064, 119.072] }
+    { "beat": 10, "judul": "3 ACARA, SATU KELUARGA BESAR", "snap_downbeat": [91.069, 101.053] },
+    { "beat": 11, "judul": "THINGS YOU DIDN'T KNOW", "snap_downbeat": [101.053, 109.064] },
+    { "beat": 12, "judul": "WAJAH-WAJAH NILAI KITA", "snap_downbeat": [109.064, 119.072] },
+    { "beat": 13, "judul": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027", "snap_downbeat": [119.072, 127.06] }
   ]
 };
 
@@ -1012,12 +1177,13 @@ const patByScene = [
   fillPattern('#s4-bg-pattern', '4 GENERASI'),
   fillPattern('#s5-bg-pattern', `${DATA.beats[4].nilai} TAHUN`),
   fillPattern('#s6-bg-pattern', `${DATA.beats[5].nilai.sesi} TRAINING`),
-  fillPattern('#s7-bg-pattern', `${DATA.sistemBaru.length} ${DATA.copy.scene7.heroSatuan}`),
+  fillPattern('#s7-bg-pattern', `${DATA.sistem.length} ${DATA.copy.scene7.heroSatuan}`),
   fillPattern('#s8-bg-pattern', DATA.menuTop3[0].nama),
   fillPattern('#s9-bg-pattern', 'JUMAT BUGAR'),
   fillPattern('#s10-bg-pattern', 'ACI 2026'),
-  fillPattern('#s11-bg-pattern', 'KOPI 64%'),
-  fillPattern('#s12-bg-pattern', '2027')
+  fillPattern('#s11-bg-pattern', 'DID YOU KNOW'),
+  fillPattern('#s12-bg-pattern', 'CORE VALUES'),
+  fillPattern('#s13-bg-pattern', '2027')
 ];
 
 // Scene 1
@@ -1049,21 +1215,18 @@ const confEls = CONFETTI_SPEC.map(([dx, dy, size, rot, colorVar, shape]) => {
   $('#s2-confetti').appendChild(el); return { el, dx, dy, rot };
 });
 
-// Scene 3
+// Scene 3 (count-up 3 + 3 nama ASLI sebagai stiker nama)
 $('#s3-setup').textContent = DATA.copy.scene3.setup;
 const s3Extrude = mountExtrudeNum($('#s3-hero-num'), '0', '--yellow');
 $('#s3-pill').textContent = DATA.copy.scene3.label;
 mountAssetImg($('#s3-photo-1'), DATA.assets.foto[1], 'Onboarding 1');
 mountAssetImg($('#s3-photo-2'), DATA.assets.foto[2], 'Onboarding 2');
-const mNames = ['J','F','M','A','M','J','J','A','S','O','N','D'];
-const maxM = Math.max(...DATA.karyawanBaruBulanan, 1);
-const s3BarEls = DATA.karyawanBaruBulanan.map((val, i) => {
-  const slot = document.createElement('div'); slot.className = 's3-m-slot' + (val === maxM ? ' is-peak' : '');
-  const wrap = document.createElement('div'); wrap.className = 's3-m-wrap';
-  const fill = document.createElement('div'); fill.className = 's3-m-fill';
-  fill.style.height = `${Math.max(16, Math.round((val / maxM) * 100))}%`;
-  const lbl = document.createElement('span'); lbl.className = 's3-m-lbl'; lbl.textContent = mNames[i];
-  wrap.appendChild(fill); slot.append(wrap, lbl); $('#s3-bars').appendChild(slot); return fill;
+const s3NameEls = (DATA.beats[2].nama_asli || []).map(nama => {
+  const el = document.createElement('div');
+  el.className = 's3-name-sticker';
+  el.textContent = nama.toUpperCase();
+  $('#s3-names').appendChild(el);
+  return el;
 });
 
 // Scene 4
@@ -1109,26 +1272,37 @@ mountAssetImg($('#s6-photo-2'), DATA.assets.foto[5], 'Training 2');
 mountAssetImg($('#s6-photo-3'), DATA.assets.foto[6], 'Training 3');
 mountAssetImg($('#s6-photo-4'), DATA.assets.foto[7], 'Top Learner');
 
-// Scene 7
-const s7HeroText = `${DATA.sistemBaru.length} ${DATA.copy.scene7.heroSatuan}`;
+// Scene 7 (DATA-DRIVEN dari DATA.sistem: uji 3, 5, 8 item)
+const s7ListData = DATA.sistem || [];
+const s7HeroText = `${s7ListData.length} ${DATA.copy.scene7.heroSatuan}`;
 $('#s7-setup').textContent = DATA.copy.scene7.setup;
 $('#s7-hero-word').textContent = s7HeroText;
 $('#s7-marquee-track').textContent = Array(14).fill(`${DATA.copy.scene7.heroSatuan} • `).join('');
-const chipRotations = [-6, 5, -4, 7, -5];
-const s7Rows = DATA.sistemBaru.map((sys, idx) => {
-  const row = document.createElement('div'); row.className = 's7-row' + (idx % 2 === 1 ? ' is-band' : '');
+const chipRotations = [-6, 5, -4, 7, -5, 6, -7, 4];
+const s7RowH = Math.min(133, Math.floor(665 / Math.max(1, s7ListData.length)));
+const s7ChipSize = s7ListData.length > 5 ? Math.max(64, s7RowH - 16) : 96;
+const s7NameSize = s7ListData.length > 5 ? 48 : 68;
+const s7NumSize = s7ListData.length > 5 ? 60 : 90;
+const s7Rows = s7ListData.map((sys, idx) => {
+  const row = document.createElement('div');
+  row.className = 's7-row' + (idx % 2 === 1 ? ' is-band' : '');
+  row.style.height = `${s7RowH}px`;
   const chipWrap = document.createElement('div'); chipWrap.innerHTML = CHIP_SVGS[idx % CHIP_SVGS.length];
   const chip = chipWrap.firstElementChild;
+  chip.style.width = `${s7ChipSize}px`; chip.style.height = `${s7ChipSize}px`;
   const mask = document.createElement('div'); mask.className = 's7-text-mask';
   const inner = document.createElement('div'); inner.className = 's7-row-inner';
   const num = document.createElement('span'); num.className = 's7-num'; num.textContent = String(idx + 1).padStart(2, '0');
+  num.style.fontSize = `${s7NumSize}px`;
   const name = document.createElement('span'); name.className = 's7-name'; name.textContent = sys.nama;
-  const impact = document.createElement('span'); impact.className = 's7-impact'; impact.textContent = `— ${sys.dampak}`;
+  name.style.fontSize = `${s7NameSize}px`;
+  const impact = document.createElement('span'); impact.className = 's7-impact'; impact.textContent = `— ${sys.dampak || ''}`;
   const thumb = document.createElement('div'); thumb.className = 's7-thumb';
-  mountAssetImg(thumb, sys.gambar, sys.nama);
+  if (s7ListData.length > 5) { thumb.style.height = `${s7RowH - 16}px`; thumb.style.width = `${Math.round((s7RowH - 16) * 1.65)}px`; }
+  mountAssetImg(thumb, sys.gambar || DATA.assets.sistem[idx % DATA.assets.sistem.length], sys.nama);
   inner.append(num, name, impact, thumb); mask.appendChild(inner); row.append(chip, mask);
   $('#s7-list').appendChild(row);
-  return { row, chip, chipRot: chipRotations[idx], inner, num, thumb };
+  return { row, chip, chipRot: chipRotations[idx % chipRotations.length], inner, num, thumb };
 });
 
 // Scene 8
@@ -1143,8 +1317,8 @@ const s8PodEls = [1, 0, 2].map((idx, colIdx) => {
 });
 mountAssetImg($('#s8-photo'), DATA.assets.foto[8], 'Menu Favorit');
 
-// Scene 9
-$('#s9-setup').textContent = 'Hari paling ditunggu: Jumat';
+// Scene 9 (Jumat + Top 3 Peserta Terajin)
+$('#s9-setup').textContent = `Hari paling ditunggu: ${DATA.beats[8].hari_paling_ditunggu}`;
 const s9Extrude = mountExtrudeNum($('#s9-hero-num'), '0', '--violet');
 $('#s9-pill').textContent = 'kali kita bugar bareng';
 const s9Dots = [];
@@ -1152,28 +1326,60 @@ for (let i = 0; i < DATA.beats[8].nilai; i++) {
   const d = document.createElement('div'); d.className = 's9-dot';
   $('#s9-cal').appendChild(d); s9Dots.push(d);
 }
+const s9Top3Rows = (DATA.beats[8].top3_peserta_tersering || []).map((nama, idx) => {
+  const r = document.createElement('div');
+  r.className = 's9-top-row';
+  r.innerHTML = `<span class="s9-top-rank">#${idx + 1}</span><span class="s9-top-name">${nama}</span>`;
+  $('#s9-top3-list').appendChild(r);
+  return r;
+});
 mountAssetImg($('#s9-photo-1'), DATA.assets.foto[9], 'Jumat Bugar 1');
 mountAssetImg($('#s9-photo-2'), DATA.assets.foto[10], 'Jumat Bugar 2');
 mountAssetImg($('#s9-photo-3'), DATA.assets.foto[11], 'Jumat Bugar 3');
 
-// Scene 10
-$('#s10-setup').textContent = 'Momen terbesar';
-$('#s10-hero').textContent = 'ACI Gathering 2026';
-$('#s10-pill').textContent = `${DATA.beats[9].nilai} orang hadir`;
+// Scene 10 (Acara Internal: 3 acara asli, tanpa Nataru)
+$('#s10-setup').textContent = 'Acara internal';
+$('#s10-hero').textContent = DATA.beats[9].headline;
+const s10CardEls = (DATA.beats[9].acara_asli || []).map(acara => {
+  const c = document.createElement('div');
+  c.className = 's10-ev-card';
+  c.textContent = acara;
+  $('#s10-cards').appendChild(c);
+  return c;
+});
 mountAssetImg($('#s10-photo'), DATA.assets.foto[12], 'Event Terbesar');
 
-// Scene 11
-$('#s11-setup').textContent = 'Rekap suara kalian';
-$('#s11-kopi').style.width = `${DATA.kopiTeh.kopi}%`;
-$('#s11-kopi').innerHTML = `<span class="s11-pct">${DATA.kopiTeh.kopi}%</span><span class="s11-lbl">Kopi</span>`;
-$('#s11-teh').style.width = `${DATA.kopiTeh.teh}%`;
-$('#s11-teh').innerHTML = `<span class="s11-pct">${DATA.kopiTeh.teh}%</span><span class="s11-lbl">Teh</span>`;
-$('#s11-jargon').textContent = `Jargon kita: "${DATA.kopiTeh.jargon}"`;
+// Scene 11 (Things You Didn't Know — 4 fakta kilat)
+const s11Items = DATA.beats[10].items;
+$('#s11-setup').textContent = DATA.beats[10].headline;
+$('#s11-f1-lbl').textContent = s11Items[0].label;
+$('#s11-f1-sub').textContent = s11Items[0].sub;
+$('#s11-f2-lbl').textContent = s11Items[1].label;
+$('#s11-f2-main').textContent = s11Items[1].utama;
+$('#s11-f2-sub').textContent = s11Items[1].sub;
+$('#s11-f3-lbl').textContent = s11Items[2].label;
+$('#s11-f3-main').textContent = s11Items[2].utama;
+$('#s11-f3-sub').textContent = s11Items[2].sub;
+$('#s11-noted').textContent = s11Items[3].nilai;
 
-// Scene 12
-mountAssetImg($('#s12-logo'), DATA.assets.logo, 'Logo ACI');
-$('#s12-hero').textContent = 'Terima kasih, 2026.';
-$('#s12-sub').textContent = 'Satu tim, babak baru — 2027';
+// Scene 12 (Juara Core Values — tanpa angka sama sekali)
+$('#s12-setup').textContent = 'Juara Core Values';
+$('#s12-hero').textContent = DATA.beats[11].headline;
+const s12ValRows = (DATA.beats[11].juara || []).map((item, idx) => {
+  const row = document.createElement('div');
+  row.className = 's12-val-row' + (idx % 2 === 1 ? ' is-band' : '');
+  const mask = document.createElement('div'); mask.className = 's12-val-mask';
+  const inner = document.createElement('div'); inner.className = 's12-val-inner';
+  inner.innerHTML = `<span class="s12-val-pill">${item.nilai}</span><span class="s12-val-name">${item.nama}</span>`;
+  mask.appendChild(inner); row.appendChild(mask);
+  $('#s12-values').appendChild(row);
+  return inner;
+});
+
+// Scene 13 (Closing)
+mountAssetImg($('#s13-logo'), DATA.assets.logo, 'Logo ACI');
+$('#s13-hero').textContent = 'Terima kasih, 2026.';
+$('#s13-sub').textContent = 'Satu tim, babak baru — 2027';
 
 const doodlePaths = Array.from(document.querySelectorAll('.doodle-path')).map(p => {
   const len = Math.ceil(p.getTotalLength ? p.getTotalLength() : 500) + 4;
@@ -1186,9 +1392,9 @@ function doodleById(sel) {
 }
 
 /* ============================================================================
-   5. MASTER TIMELINE 12 SCENE + 3D ELEMEN + 11 TRANSISI
+   5. MASTER TIMELINE 13 SCENE + 3D ELEMEN + 12 TRANSISI
    ============================================================================ */
-const sceneEls = Array.from({ length: 12 }, (_, i) => $(`#sc${i + 1}`));
+const sceneEls = Array.from({ length: 13 }, (_, i) => $(`#sc${i + 1}`));
 const snapRanges = BEATS.snap_scene.map(s => s.snap_downbeat);
 
 // Window overlap untuk transisi multi-scene (Sticker Peel & Parallax Push)
@@ -1321,7 +1527,7 @@ function buildTimeline() {
   tl.set(doodlePaths.map(d => d.el), { strokeDashoffset: i => doodlePaths[i].len }, 0);
 
   // Parallax drift halus (far 0.4x & mid 1.0x; drift lapisan dekat dimatikan saat hold untuk menjaga 60fps)
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 13; i++) {
     const startT = snapRanges[i][0] + 0.6;
     const endT = snapRanges[i][1] - 0.6;
     if (i !== 1 && endT > startT + 1) {
@@ -1425,7 +1631,7 @@ function buildTimeline() {
   tl.set('#s3-setup', { yPercent: 110 }, s3);
   tl.set('#s3-hero-num', { yPercent: 110 }, s3);
   tl.set(['#s3-pill', '#s3-photo-1', '#s3-photo-2'], { visibility: 'hidden' }, s3);
-  s3BarEls.forEach(b => tl.set(b, { scaleY: 0 }, s3));
+  s3NameEls.forEach(n => tl.set(n, { visibility: 'hidden' }, s3));
 
   tl.to('#s3-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s3 + 0.25);
   const c3Obj = { v: 0 };
@@ -1435,11 +1641,16 @@ function buildTimeline() {
 
   tl.set('#s3-pill', { visibility: 'visible' }, s3 + 2.507);
   tl.fromTo('#s3-pill', { scale: 1.4, rotation: -3 }, { scale: 1, rotation: -1, duration: 0.2, ease: 'power4.out', immediateRender: false }, s3 + 2.507);
-  s3BarEls.forEach((b, i) => tl.to(b, { scaleY: 1, duration: 0.32, ease: 'power4.out' }, s3B[4] + i * 0.14));
+  const s3NameRots = [-4, 3, -2];
+  s3NameEls.forEach((n, i) => {
+    const bt = s3B[5 + i * 2] || (s3 + 3.0 + i * 0.75);
+    tl.set(n, { visibility: 'visible' }, bt);
+    tl.fromTo(n, { transformPerspective: 900, rotationY: -38, scale: 1.5, rotation: s3NameRots[i % 3] - 10 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: s3NameRots[i % 3], duration: 0.36, ease: 'back.out(2.2)', immediateRender: false }, bt);
+  });
 
   // Foto 3D Card onboarding-1 & onboarding-2 + parallax tilt saat hold
-  animPhoto3D(tl, '#s3-photo-1', s3B[8], s(3) - 0.2, -2); // 21.060
-  animPhoto3D(tl, '#s3-photo-2', s3B[12], s(3) - 0.2, 2); // 23.057
+  animPhoto3D(tl, '#s3-photo-1', s3B[10] || (s3 + 5.0), s(3) - 0.2, -2);
+  animPhoto3D(tl, '#s3-photo-2', s3B[12] || (s3 + 6.0), s(3) - 0.2, 2);
 
   /* --- BEAT 4: GENERASI (27.051 -> 39.056) — Hard Cut masuk, Ring Wipe keluar --- */
   const s4 = s(3), s4B = beatsIn(s4, s(4));
@@ -1525,8 +1736,10 @@ function buildTimeline() {
   tl.to('#badge-baru', { x: -710, y: 24, scale: 0.72, duration: 0.36, ease: 'power3.inOut' }, listStart);
   tl.to('#dd-underline', { scaleX: 0.42, transformOrigin: '0% 50%', y: -76, duration: 0.36, ease: 'power3.inOut' }, listStart);
 
-  [s7B[4], s7B[6], s7B[8], s7B[10], s7B[12]].forEach((bt, idx) => {
-    const r = s7Rows[idx], chipAt = +(bt - 0.125).toFixed(3);
+  const s7Step = Math.min(0.55, 2.5 / Math.max(1, s7Rows.length));
+  s7Rows.forEach((r, idx) => {
+    const bt = +(listStart + 0.25 + idx * s7Step).toFixed(3);
+    const chipAt = +(bt - 0.125).toFixed(3);
     tl.set(r.chip, { visibility: 'visible' }, chipAt);
     tl.fromTo(r.chip, { transformPerspective: 900, rotationY: -38, scale: 1.6, rotation: r.chipRot - 12 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: r.chipRot, duration: 0.38, ease: 'back.out(2.2)', immediateRender: false }, chipAt);
     tl.to(r.inner, { yPercent: 0, duration: 0.36, ease: 'power4.out' }, bt);
@@ -1568,18 +1781,29 @@ function buildTimeline() {
   // TRANSISI D #2: Wipe Cincin / Hyperloop (Beat 8 -> Beat 9 di 81.061)
   ringWipe(tl, s(8), '--violet');
 
-  /* --- BEAT 9: JUMAT BUGAR (81.061 -> 91.069) --- */
+  /* --- BEAT 9: JUMAT BUGAR + TOP 3 PESERTA TERAJIN (81.061 -> 91.069) --- */
   const s9 = s(8), s9B = beatsIn(s9, s(9));
   tl.set('#s9-setup', { yPercent: 110 }, s9);
   tl.set('#s9-hero-num', { z: 0, scale: 1 }, s9);
-  tl.set(['#s9-hero-num', '#s9-pill', '#s9-photo-1', '#s9-photo-2', '#s9-photo-3'], { visibility: 'hidden' }, s9);
+  tl.set(['#s9-hero-num', '#s9-pill', '#s9-top3', '#s9-photo-1', '#s9-photo-2', '#s9-photo-3'], { visibility: 'hidden' }, s9);
+  tl.set('#s9-cal', { display: 'grid', visibility: 'visible' }, s9);
   s9Dots.forEach(d => tl.set(d, { visibility: 'hidden' }, s9));
+  s9Top3Rows.forEach(r => tl.set(r, { visibility: 'hidden' }, s9));
   tl.to('#s9-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s9 + 0.15);
   const c9Obj = { v: 0 };
   tl.set('#s9-hero-num', { visibility: 'visible' }, s9 + 0.2);
   tl.to(c9Obj, { v: DATA.beats[8].nilai, duration: 1.5, ease: 'power3.out', onUpdate() { setExtrudeText(s9Extrude, String(Math.round(c9Obj.v))); } }, s9 + 0.2);
   tl.set('#s9-pill', { visibility: 'visible' }, s9 + 1.8);
-  s9Dots.forEach((d, i) => tl.set(d, { visibility: 'visible', backgroundColor: 'var(--green)' }, s9 + 2.0 + i * 0.08));
+  s9Dots.forEach((d, i) => tl.set(d, { visibility: 'visible', backgroundColor: 'var(--green)' }, s9 + 2.0 + i * 0.06));
+  // Paruh kedua: sembunyikan kalender, tampilkan TOP 3 PESERTA TERAJIN
+  const s9TopAt = s9 + 4.8;
+  tl.set('#s9-cal', { display: 'none' }, s9TopAt);
+  tl.set('#s9-top3', { visibility: 'visible' }, s9TopAt);
+  s9Top3Rows.forEach((r, idx) => {
+    const bt = s9TopAt + 0.15 + idx * 0.35;
+    tl.set(r, { visibility: 'visible' }, bt);
+    tl.fromTo(r, { x: -48, scale: 1.05 }, { x: 0, scale: 1, duration: 0.28, ease: 'power4.out', immediateRender: false }, bt);
+  });
   ['#s9-photo-1', '#s9-photo-2', '#s9-photo-3'].forEach((sel, i) => {
     const bt = s9B[6 + i * 2] || (s9 + 3 + i * 1.2);
     animPhoto3D(tl, sel, bt, s(9) - 0.55, i % 2 === 0 ? 1.5 : -1.5);
@@ -1589,42 +1813,88 @@ function buildTimeline() {
   withWC(tl, '#s9-hero-num', s(9) - 0.51, 0.51);
   tl.to('#s9-hero-num', { transformPerspective: 900, z: 950, scale: 9, duration: 0.51, ease: 'power2.in' }, s(9) - 0.51);
 
-  /* --- BEAT 10: EVENT TERBESAR (91.069 -> 101.053) --- */
+  /* --- BEAT 10: ACARA INTERNAL (91.069 -> 101.053) --- */
   const s10 = s(9);
   tl.set('#s10-setup', { yPercent: 110 }, s10);
-  tl.set(['#s10-hero', '#s10-pill', '#s10-photo'], { visibility: 'hidden' }, s10);
+  tl.set(['#s10-hero', '#s10-photo'], { visibility: 'hidden' }, s10);
+  s10CardEls.forEach(c => tl.set(c, { visibility: 'hidden' }, s10));
   tl.to('#s10-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s10);
   tl.set('#s10-hero', { visibility: 'visible' }, s10 + 0.15);
   tl.fromTo('#s10-hero', { scale: 1.8 }, { scale: 1, duration: 0.4, ease: 'back.out(1.6)', immediateRender: false }, s10 + 0.15);
-  tl.set('#s10-pill', { visibility: 'visible' }, s10 + 1.2);
-  tl.fromTo('#s10-pill', { scale: 1.35 }, { scale: 1, duration: 0.24, ease: 'power4.out', immediateRender: false }, s10 + 1.2);
-  animPhoto3D(tl, '#s10-photo', s10 + 1.6, s(10) - 0.3, -1.5);
+  const s10Rots = [-2, 1.5, -1.5];
+  s10CardEls.forEach((c, i) => {
+    const bt = s10 + 1.0 + i * 0.45;
+    tl.set(c, { visibility: 'visible' }, bt);
+    tl.fromTo(c, { transformPerspective: 900, rotationY: -28, scale: 1.25, rotation: s10Rots[i % 3] - 8 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: s10Rots[i % 3], duration: 0.34, ease: 'back.out(2)', immediateRender: false }, bt);
+  });
+  animPhoto3D(tl, '#s10-photo', s10 + 2.4, s(10) - 0.3, -1.5);
 
   // TRANSISI C #2: 3D Flip Cut (Beat 10 -> Beat 11 di 101.053)
   flipCut3D(tl, s(10));
 
-  /* --- BEAT 11: REKAP SUPERLATIF (101.053 -> 109.064) --- */
+  /* --- BEAT 11: THINGS YOU DIDN'T KNOW — 4 FAKTA KILAT (101.053 -> 109.064) --- */
   const s11 = s(10);
   tl.set('#s11-setup', { yPercent: 110 }, s11);
-  tl.set('#s11-split', { scaleX: 0, transformOrigin: '0% 50%' }, s11);
-  tl.set('#s11-jargon', { visibility: 'hidden', z: 0, scale: 1 }, s11);
-  tl.to('#s11-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s11 + 0.15);
-  tl.to('#s11-split', { scaleX: 1, duration: 0.65, ease: 'power4.out' }, s11 + 0.4);
-  tl.set('#s11-jargon', { visibility: 'visible' }, s11 + 2.0);
-  tl.fromTo('#s11-jargon', { scale: 1.3, rotation: -3 }, { scale: 1, rotation: -1.5, duration: 0.24, ease: 'power4.out', immediateRender: false }, s11 + 2.0);
+  tl.set(['#s11-f1', '#s11-f2', '#s11-f3', '#s11-kinetic', '#s11-noted', '#s11-chat-icon'], { visibility: 'hidden' }, s11);
+  tl.set('#s11-noted', { z: 0, scale: 1 }, s11);
+  tl.to('#s11-setup', { yPercent: 0, duration: 0.35, ease: 'power4.out' }, s11 + 0.05);
 
-  // TRANSISI B #2: Zoom-Through Kata Hero (Beat 11 -> Beat 12 di 109.064)
-  withWC(tl, '#s11-jargon', s(11) - 0.51, 0.51);
-  tl.to('#s11-jargon', { transformPerspective: 900, z: 900, scale: 8, duration: 0.51, ease: 'power2.in' }, s(11) - 0.51);
+  // Fakta 1: Galon 593 (count-up -> = 11.267 LITER)
+  const f1At = s11 + 0.1;
+  const f1Obj = { v: 0 };
+  $('#s11-f1-main').textContent = '0';
+  tl.set('#s11-f1', { visibility: 'visible' }, f1At);
+  tl.fromTo('#s11-f1', { scale: 1.25, y: 40 }, { scale: 1, y: 0, duration: 0.3, ease: 'back.out(1.6)', immediateRender: false }, f1At);
+  tl.to(f1Obj, { v: s11Items[0].angka, duration: 1.0, ease: 'power3.out', onUpdate() { $('#s11-f1-main').textContent = String(Math.round(f1Obj.v)); } }, f1At + 0.08);
+  tl.set('#s11-f1', { visibility: 'hidden' }, s11 + 2.0);
 
-  /* --- BEAT 12: CLOSING (109.064 -> 119.072) --- */
+  // Fakta 2: Kopi 24 KG
+  const f2At = s11 + 2.0;
+  tl.set('#s11-f2', { visibility: 'visible' }, f2At);
+  tl.fromTo('#s11-f2', { scale: 1.3, rotation: -3 }, { scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(1.8)', immediateRender: false }, f2At);
+  tl.set('#s11-f2', { visibility: 'hidden' }, s11 + 4.0);
+
+  // Fakta 3: Meeting Room
+  const f3At = s11 + 4.0;
+  tl.set('#s11-f3', { visibility: 'visible' }, f3At);
+  tl.fromTo('#s11-f3', { scale: 1.3, rotation: 3 }, { scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(1.8)', immediateRender: false }, f3At);
+  tl.set('#s11-f3', { visibility: 'hidden' }, s11 + 6.0);
+
+  // Fakta 4: "noted, pak." kinetic typography penutup scene 11
+  const f4At = s11 + 6.0;
+  tl.set(['#s11-kinetic', '#s11-noted'], { visibility: 'visible' }, f4At);
+  tl.fromTo('#s11-noted', { scale: 2.3, rotation: -6 }, { scale: 1, rotation: -2, duration: 0.38, ease: 'back.out(1.7)', immediateRender: false }, f4At);
+  tl.set('#s11-chat-icon', { visibility: 'visible' }, f4At + 0.15);
+  tl.fromTo('#s11-chat-icon', { transformPerspective: 900, rotationY: -38, scale: 1.6, rotation: 16 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: 8, duration: 0.36, ease: 'back.out(2.2)', immediateRender: false }, f4At + 0.15);
+
+  // TRANSISI B #2: Zoom-Through "noted, pak." (Beat 11 -> Beat 12 di 109.064)
+  withWC(tl, '#s11-noted', s(11) - 0.51, 0.51);
+  tl.to('#s11-noted', { transformPerspective: 900, z: 900, scale: 8, duration: 0.51, ease: 'power2.in' }, s(11) - 0.51);
+
+  /* --- BEAT 12: JUARA CORE VALUES (109.064 -> 119.072) --- */
   const s12 = s(11);
-  tl.set(['#s12-logo', '#s12-hero', '#s12-sub'], { visibility: 'hidden' }, s12);
-  tl.set('#s12-logo', { visibility: 'visible' }, s12);
-  tl.fromTo('#s12-logo', { transformPerspective: 900, rotationY: -38, scale: 1.5, rotation: -8 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: -2, duration: 0.38, ease: 'back.out(2)', immediateRender: false }, s12);
-  tl.set('#s12-hero', { visibility: 'visible' }, s12 + 0.5);
-  tl.fromTo('#s12-hero', { scale: 1.8 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, s12 + 0.5);
-  tl.set('#s12-sub', { visibility: 'visible' }, s12 + 1.6);
+  tl.set('#s12-setup', { yPercent: 110 }, s12);
+  tl.set('#s12-hero', { visibility: 'hidden' }, s12);
+  s12ValRows.forEach(inner => tl.set(inner, { yPercent: 115 }, s12));
+  tl.to('#s12-setup', { yPercent: 0, duration: 0.35, ease: 'power4.out' }, s12 + 0.08);
+  tl.set('#s12-hero', { visibility: 'visible' }, s12 + 0.12);
+  tl.fromTo('#s12-hero', { scale: 1.7 }, { scale: 1, duration: 0.38, ease: 'back.out(1.6)', immediateRender: false }, s12 + 0.12);
+  s12ValRows.forEach((inner, idx) => {
+    const bt = s12 + 1.0 + idx * 0.65;
+    tl.to(inner, { yPercent: 0, duration: 0.36, ease: 'power4.out' }, bt);
+  });
+
+  // TRANSISI C #3: 3D Flip Cut (Beat 12 -> Beat 13 Closing di 119.072)
+  flipCut3D(tl, s(12));
+
+  /* --- BEAT 13: CLOSING (119.072 -> 127.06) --- */
+  const s13 = s(12);
+  tl.set(['#s13-logo', '#s13-hero', '#s13-sub'], { visibility: 'hidden' }, s13);
+  tl.set('#s13-logo', { visibility: 'visible' }, s13);
+  tl.fromTo('#s13-logo', { transformPerspective: 900, rotationY: -38, scale: 1.5, rotation: -8 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: -2, duration: 0.38, ease: 'back.out(2)', immediateRender: false }, s13);
+  tl.set('#s13-hero', { visibility: 'visible' }, s13 + 0.5);
+  tl.fromTo('#s13-hero', { scale: 1.8 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, s13 + 0.5);
+  tl.set('#s13-sub', { visibility: 'visible' }, s13 + 1.6);
   tl.to({}, { duration: 0.01 }, DURATION - 0.01);
 
   tl.eventCallback('onUpdate', () => renderAmbient(tl.time()));

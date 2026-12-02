@@ -170,8 +170,42 @@
         },
         {
           "label": "Booking meeting room",
-          "nilai": "1.240 booking • 2.860 jam",
-          "_status": "DUMMY — angka asli belum ada"
+          "nilai": "906 booking • 2.003 jam 25 menit",
+          "_status": "ASLI — laporan 'Overall 2026 meeting-room comparison' dari user 2 Des 2026; total terverifikasi: 333+239+193+76+65=906 booking, jam total 2.003 jam 25 menit",
+          "per_ruang": [
+            {
+              "ruang": "Collaboration",
+              "booking": 333,
+              "jam": "602 jam 45 menit",
+              "rata_rata": "1 jam 49 menit"
+            },
+            {
+              "ruang": "Genuine",
+              "booking": 239,
+              "jam": "344 jam 0 menit",
+              "rata_rata": "1 jam 26 menit"
+            },
+            {
+              "ruang": "Vision",
+              "booking": 193,
+              "jam": "497 jam 5 menit",
+              "rata_rata": "2 jam 35 menit"
+            },
+            {
+              "ruang": "Resilient",
+              "booking": 76,
+              "jam": "447 jam 0 menit",
+              "rata_rata": "5 jam 53 menit"
+            },
+            {
+              "ruang": "Agile",
+              "booking": 65,
+              "jam": "112 jam 35 menit",
+              "rata_rata": "1 jam 44 menit"
+            }
+          ],
+          "konversi": "2.003 jam = 83 hari rapat tanpa henti = 250 hari kerja",
+          "superlatif": "Collaboration paling laris (333 booking); Resilient paling maraton (rata-rata 5 jam 53 menit per booking)"
         },
         {
           "label": "Frasa paling sering terucap",
