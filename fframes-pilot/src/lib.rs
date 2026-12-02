@@ -1,18 +1,17 @@
-//! fframes pilot v2: "Glass Observatory 3D" — Scene 11 "Things You Didn't Know"
-//! Native SkSL atmospheric shaders + continuous 3D perspective camera + physics particles.
+//! fframes pilot v3: Spotify Wrapped Identity powered by native fframes/Skia.
 
-mod camera3d;
-mod hud;
-mod physics;
-mod world;
+mod posters;
+mod wrapped_fx;
 
 use fframes::{
     AudioMap, AudioTimestamp::*, AudioTrack, Color, Duration, FFramesContext, Frame, Shader,
     ShaderUniforms, Svgr, Video, include_media_dir,
 };
-use camera3d::camera_at;
-use physics::{beat_pulse, render_physics_particles};
-use world::render_world;
+use posters::{
+    render_poster_frasa, render_poster_galon, render_poster_kopi, render_poster_meeting,
+    render_poster_rekap,
+};
+use wrapped_fx::{BurstIcon, beat_pulse, render_celebration_burst};
 
 include_media_dir!(pub struct FframesPilotMedia, "media");
 
@@ -20,26 +19,22 @@ pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
 
 pub struct FframesPilotVideo {
-    atmos_shader: Shader,
-    bloom_shader: Shader,
+    paper_shader: Shader,
     use_audio_map: bool,
 }
 
 impl FframesPilotVideo {
     pub fn new(use_audio_map: bool) -> Self {
         Self {
-            atmos_shader: Shader::sksl(include_str!("shaders/atmos.sksl")),
-            bloom_shader: Shader::sksl(include_str!("shaders/lens_bloom.sksl")),
+            paper_shader: Shader::sksl(include_str!("shaders/wrapped_paper.sksl")),
             use_audio_map,
         }
     }
 
     pub fn validate_shaders(&self) -> Result<(), String> {
-        fframes_skia_renderer::render::compile_shader(&self.atmos_shader)
-            .map_err(|e| format!("atmos.sksl compile error: {e:?}"))?;
-        fframes_skia_renderer::render::compile_shader(&self.bloom_shader)
-            .map_err(|e| format!("lens_bloom.sksl compile error: {e:?}"))?;
-        Ok(())
+        fframes_skia_renderer::render::compile_shader(&self.paper_shader)
+            .map(|_| ())
+            .map_err(|e| format!("wrapped_paper.sksl compile error: {e:?}"))
     }
 }
 
@@ -74,50 +69,83 @@ impl Video for FframesPilotVideo {
 
     fn render_frame<'a>(&'a self, mut frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
         let t = frame.seconds();
-        let (cam, stage_f, speed) = camera_at(t);
         let beat = beat_pulse(t);
 
-        let light_x = if stage_f < 1.5 {
-            0.30
-        } else if stage_f < 2.5 {
-            0.42
+        // 5 distinct saturated dominant Wrapped poster colors (never two consecutive stages alike)
+        let (base_rgb, tone_rgb) = if t < 4.017 {
+            ([0.114_f32, 0.420, 1.000], [0.060, 0.250, 0.820]) // Electric Cobalt #1D6BFF
+        } else if t < 8.011 {
+            ([1.000, 0.722, 0.000], [0.920, 0.520, 0.000]) // Marigold Yellow #FFB800
+        } else if t < 12.028 {
+            ([0.118, 0.843, 0.376], [0.060, 0.640, 0.260]) // Acid Green #1ED760
+        } else if t < 15.000 {
+            ([1.000, 0.180, 0.388], [0.800, 0.080, 0.280]) // Magenta-Coral #FF2E63
         } else {
-            0.50
+            ([0.071, 0.071, 0.071], [0.140, 0.140, 0.140]) // Deep Ink #121212
         };
-        let light_y = 0.44;
 
-        let atmos_img = self.atmos_shader.draw(
+        let bg_img = self.paper_shader.draw(
             &frame,
             ShaderUniforms::new()
                 .float("uTime", t)
-                .float("uStage", stage_f)
                 .float("uBeat", beat)
-                .float("uSpeed", speed)
-                .float2("uLightPos", light_x, light_y),
+                .float3("uBaseColor", base_rgb[0], base_rgb[1], base_rgb[2])
+                .float3("uToneColor", tone_rgb[0], tone_rgb[1], tone_rgb[2]),
         );
 
-        let bloom_img = self.bloom_shader.draw(
-            &frame,
-            ShaderUniforms::new()
-                .float("uTime", t)
-                .float("uStage", stage_f)
-                .float("uBeat", beat)
-                .float("uSpeed", speed)
-                .float2("uLightPos", light_x, light_y),
-        );
+        let burst = if t < 4.017 {
+            render_celebration_burst(
+                t,
+                1.510,
+                &[BurstIcon::Drop, BurstIcon::Sparkle, BurstIcon::Thumb],
+                &[260.0, 960.0, 1620.0],
+                16,
+            )
+        } else if t < 8.011 {
+            render_celebration_burst(
+                t,
+                5.016,
+                &[BurstIcon::Cup, BurstIcon::Heart, BurstIcon::Sparkle],
+                &[280.0, 960.0, 1640.0],
+                16,
+            )
+        } else if t < 12.028 {
+            render_celebration_burst(
+                t,
+                9.497,
+                &[BurstIcon::Thumb, BurstIcon::Clock, BurstIcon::Sparkle],
+                &[260.0, 960.0, 1640.0],
+                16,
+            )
+        } else if t < 15.000 {
+            render_celebration_burst(
+                t,
+                12.68,
+                &[BurstIcon::Laugh, BurstIcon::Chat, BurstIcon::Sparkle, BurstIcon::Thumb],
+                &[220.0, 960.0, 1700.0],
+                20,
+            )
+        } else {
+            Svgr::empty()
+        };
 
-        let particles = render_physics_particles(&cam, t, stage_f, speed);
-        let world = render_world(&mut frame, ctx, &cam, t, stage_f, beat);
-        let progress_w = (t / 16.0 * 1728.0).max(2.0);
+        let poster = if t < 4.017 {
+            render_poster_galon(&mut frame, ctx, t)
+        } else if t < 8.011 {
+            render_poster_kopi(&mut frame, ctx, t)
+        } else if t < 12.028 {
+            render_poster_meeting(&mut frame, ctx, t)
+        } else if t < 15.000 {
+            render_poster_frasa(&mut frame, ctx, t)
+        } else {
+            render_poster_rekap(t)
+        };
 
         fframes::svgr!(
             <svg xmlns="http://www.w3.org/2000/svg" width={WIDTH} height={HEIGHT} viewBox="0 0 1920 1080">
-                <image href={atmos_img.href()} x="0" y="0" width="1920" height="1080" />
-                {particles}
-                {world}
-                <image href={bloom_img.href()} x="0" y="0" width="1920" height="1080" />
-                <rect x="96" y="42" width="1728" height="3" rx="1.5" fill="#FFFFFF" fill-opacity="0.16" />
-                <rect x="96" y="42" width={progress_w} height="3" rx="1.5" fill="#FFFFFF" fill-opacity="0.82" />
+                <image href={bg_img.href()} x="0" y="0" width="1920" height="1080" />
+                {burst}
+                {poster}
             </svg>
         )
     }
