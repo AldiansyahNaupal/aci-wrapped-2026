@@ -10,7 +10,7 @@ use fframes_skia_renderer::{
 use std::path::Path;
 use std::process::ExitCode;
 
-#[derive(Debug, cli::clap::Args)]
+#[derive(Debug, clap::Args)]
 struct VideoArgs {}
 
 fn main() -> ExitCode {
@@ -32,6 +32,11 @@ fn main() -> ExitCode {
 
     let use_audio_map = runtime_audio.is_some();
     let video = FframesPilotVideo::new(use_audio_map);
+    if let Err(err) = video.validate_shaders() {
+        eprintln!("FATAL: {err}");
+        return ExitCode::FAILURE;
+    }
+
     let gpu = SkiaVulkanCtx::new(WIDTH, HEIGHT).expect("GPU context");
 
     let combined;
