@@ -89,8 +89,7 @@ html, body {
 #sc9  { background: var(--violet); }
 #sc10 { background: var(--coral); }
 #sc11 { background: var(--blue); }
-#sc12 { background: var(--pink); }
-#sc13 { background: var(--ink); }
+#sc12 { background: var(--ink); }
 
 .bg-pattern {
   position: absolute; inset: -120px;
@@ -108,7 +107,7 @@ html, body {
   opacity: 0.13;
 }
 #sc2 .bg-pat-row { font-size: 360px; opacity: 0.14; }
-#sc5 .bg-pat-row, #sc13 .bg-pat-row { color: var(--paper); opacity: 0.08; }
+#sc5 .bg-pat-row, #sc12 .bg-pat-row { color: var(--paper); opacity: 0.08; }
 
 .mask-box { overflow: hidden; }
 .mask-inner { display: inline-block; }
@@ -454,91 +453,136 @@ html, body {
 #s9-photo-2 { left: 1420px; top: 120px; width: 400px; height: 420px; }
 #s9-photo-3 { left: 960px; top: 580px; width: 860px; height: 400px; }
 
-/* === SCENE 10: ACARA INTERNAL (FULL-BLEED FOTO + TIKET DISOBEK BERTUMPUK) === */
-#s10-photo { left: 0; top: 0; width: 1920px; height: 1080px; border: none; box-shadow: none; z-index: 1; }
-#s10-header-card {
-  position: absolute; left: 96px; top: 72px; max-width: 880px;
-  background: var(--coral); border: 8px solid var(--ink); box-shadow: 14px 14px 0 var(--ink);
-  padding: 28px 40px; z-index: 5;
-}
-#s10-setup-wrap { margin-bottom: 10px; }
-#s10-setup { font-size: 44px; font-weight: 700; color: var(--ink); }
-#s10-hero { font-size: 76px; font-weight: 900; line-height: 1.0; color: var(--ink); visibility: hidden; }
-#s10-cards { position: absolute; left: 110px; top: 455px; width: 820px; display: flex; flex-direction: column; gap: 22px; }
-.s10-ticket {
-  position: relative; display: flex; align-items: center; justify-content: space-between;
-  background: var(--paper); color: var(--ink);
-  border: 7px solid var(--ink); box-shadow: 14px 14px 0 var(--ink);
-  padding: 26px 42px; font-size: 46px; font-weight: 900;
-  visibility: hidden;
-}
-.s10-ticket:nth-child(2) { background: var(--yellow); margin-left: 36px; }
-.s10-ticket:nth-child(3) { background: var(--green); margin-left: 16px; }
-.s10-ticket-stub {
-  padding-left: 28px; margin-left: 24px;
-  border-left: 6px dashed var(--ink);
-  font-size: 28px; font-weight: 900; letter-spacing: 0.06em;
-}
-
-/* === SCENE 11: THINGS YOU DIDN'T KNOW (PIKTOGRAM ISI + BAR RACE + JAM) === */
-#s11-setup-wrap { position: absolute; left: 96px; top: 64px; }
-#s11-setup { font-size: var(--t-setup); font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
-#s11-facts { position: absolute; left: 96px; top: 168px; right: 96px; bottom: 72px; }
-.s11-fact {
+/* === SCENE 10: ACARA INTERNAL (PEMBUKA + 3 PANGGUNG ACARA TERPISAH) === */
+.s10-stage {
   position: absolute; inset: 0;
-  display: flex; align-items: center; gap: 68px;
-  visibility: hidden;
+  display: none; overflow: hidden;
 }
-#s11-galon-svg { width: 350px; height: 500px; flex-shrink: 0; filter: drop-shadow(14px 14px 0 var(--ink)); overflow: visible; }
-.s11-fact-text { display: flex; flex-direction: column; gap: 20px; flex: 1; }
+#s10-intro { background: var(--coral); flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+#s10-intro-num { font-size: 340px; font-weight: 900; line-height: 0.85; color: var(--yellow); text-shadow: 14px 14px 0 var(--ink); }
+#s10-intro-txt { font-size: 92px; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; text-align: center; }
+
+#s10-ev1 { background: var(--coral); flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+.s10-lantern { position: absolute; top: -10px; width: 170px; height: 340px; transform-origin: 50% 0%; overflow: visible; filter: drop-shadow(10px 10px 0 var(--ink)); }
+#s10-lantern-1 { left: 130px; }
+#s10-lantern-2 { right: 130px; }
+#s10-lantern-3 { left: 420px; width: 120px; height: 240px; }
+.s10-angpao { position: absolute; width: 88px; height: 118px; overflow: visible; filter: drop-shadow(7px 7px 0 var(--ink)); }
+
+#s10-ev2 { background: var(--green); flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+#s10-geo-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; opacity: 0.14; pointer-events: none; }
+.s10-ketupat { position: absolute; top: -10px; width: 200px; height: 320px; transform-origin: 50% 0%; overflow: visible; filter: drop-shadow(10px 10px 0 var(--ink)); }
+#s10-ketupat-1 { left: 120px; }
+#s10-ketupat-2 { right: 120px; }
+#s10-handshake { width: 320px; height: 180px; overflow: visible; margin-top: 10px; }
+
+#s10-ev3 { background: var(--ink); flex-direction: column; align-items: center; justify-content: center; }
+#s10-photo { left: 0; top: 0; width: 1920px; height: 1080px; border: none; box-shadow: none; z-index: 1; }
+#s10-bunting { position: absolute; left: -20px; top: -6px; width: 1960px; height: 170px; z-index: 5; transform-origin: 50% 0%; overflow: visible; filter: drop-shadow(8px 8px 0 var(--ink)); }
+#s10-ev3-panel {
+  position: relative; z-index: 6;
+  background: var(--ink); border: 8px solid var(--yellow); box-shadow: 16px 16px 0 var(--coral);
+  padding: 44px 68px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center;
+}
+.s10-ev-pill {
+  background: var(--yellow); color: var(--ink);
+  border: 6px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+  padding: 10px 32px; font-size: 34px; font-weight: 900; letter-spacing: 0.04em;
+}
+.s10-ev-hero {
+  font-size: 132px; font-weight: 900; line-height: 0.96; color: var(--ink);
+  text-align: center; max-width: 1480px; letter-spacing: -0.02em;
+}
+#s10-ev3-hero { color: var(--paper); font-size: 112px; }
+
+/* === SCENE 11: THINGS YOU DIDN'T KNOW (4 PANGGUNG MINI 4 DETIK FULL-SCREEN) === */
+.s11-stage {
+  position: absolute; inset: 0;
+  display: none; overflow: hidden;
+  padding: 64px 96px;
+}
+.s11-stage-inner {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.s11-tag {
+  display: inline-block; align-self: flex-start;
+  background: var(--paper); color: var(--ink);
+  border: 5px solid var(--ink); box-shadow: 7px 7px 0 var(--ink);
+  padding: 8px 26px; font-size: 32px; font-weight: 900; letter-spacing: 0.02em;
+}
+.s11-body { flex: 1; display: flex; align-items: center; gap: 72px; }
+
+/* Fakta 1: Galon (bg --blue) */
+#s11-st1 { background: var(--blue); }
+#s11-galon-svg { width: 480px; height: 860px; flex-shrink: 0; filter: drop-shadow(16px 16px 0 var(--ink)); overflow: visible; }
+.s11-f1-right { flex: 1; display: flex; flex-direction: column; gap: 24px; position: relative; }
 .s11-fact-lbl {
   display: inline-block; align-self: flex-start;
   background: var(--yellow); color: var(--ink);
   border: 6px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
   padding: 12px 30px; font-size: 40px; font-weight: 900;
 }
-.s11-fact-main { font-size: 164px; font-weight: 900; line-height: 0.92; color: var(--ink); font-variant-numeric: tabular-nums; }
-.s11-fact-conv {
+#s11-f1-main { font-size: 230px; font-weight: 900; line-height: 0.88; color: var(--ink); font-variant-numeric: tabular-nums; }
+#s11-f1-conv {
   display: inline-block; align-self: flex-start;
   background: var(--paper); color: var(--ink);
-  border: 6px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
-  padding: 14px 32px; font-size: 46px; font-weight: 900;
+  border: 7px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
+  padding: 18px 36px; font-size: 56px; font-weight: 900;
   font-variant-numeric: tabular-nums; visibility: hidden;
 }
-/* Sub-beat 2: Grid 23 Cangkir Kopi + Uap */
-#s11-coffee-box { position: relative; width: 640px; flex-shrink: 0; padding-top: 64px; }
-#s11-coffee-steam { position: absolute; left: 80px; top: 0; width: 460px; height: 70px; overflow: visible; }
-#s11-coffee-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; }
-.s11-cup-svg { width: 66px; height: 66px; overflow: visible; }
-.s11-cup-body { fill: color-mix(in srgb, var(--ink) 20%, transparent); stroke: var(--ink); stroke-width: 4; }
+#s11-galon-mini {
+  position: absolute; right: 20px; top: -20px; width: 200px; height: 220px;
+  filter: drop-shadow(12px 12px 0 var(--ink)); visibility: hidden; overflow: visible;
+}
 
-/* Sub-beat 3: Bar Race 5 Ruangan + Jam Berputar + Konversi */
-#s11-f3 { flex-direction: column; align-items: stretch; justify-content: center; gap: 26px; }
-#s11-f3-top { display: flex; align-items: center; gap: 48px; width: 100%; }
-#s11-rooms { flex: 1; display: flex; flex-direction: column; gap: 16px; position: relative; }
-.s11-room-row { display: flex; align-items: center; gap: 18px; position: relative; }
-.s11-room-lbl { width: 240px; font-size: 32px; font-weight: 900; color: var(--ink); flex-shrink: 0; }
-.s11-room-track { flex: 1; display: flex; align-items: center; gap: 16px; }
+/* Fakta 2: Kopi (bg --ink, aksen --yellow) */
+#s11-st2 { background: var(--ink); }
+#s11-st2 .s11-tag { background: var(--yellow); color: var(--ink); border-color: var(--paper); box-shadow: 7px 7px 0 var(--coral); }
+#s11-coffee-box { position: relative; width: 820px; flex-shrink: 0; padding-top: 76px; }
+#s11-coffee-steam { position: absolute; left: 90px; top: 0; width: 640px; height: 80px; overflow: visible; }
+#s11-coffee-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 18px; }
+.s11-cup-svg { width: 84px; height: 84px; overflow: visible; }
+.s11-cup-body { fill: var(--yellow); stroke: var(--paper); stroke-width: 4; }
+.s11-f2-right { flex: 1; display: flex; flex-direction: column; gap: 26px; }
+#s11-f2-lbl { background: var(--coral); color: var(--ink); border-color: var(--paper); box-shadow: 8px 8px 0 var(--yellow); }
+#s11-f2-main { font-size: 196px; font-weight: 900; line-height: 0.9; color: var(--yellow); font-variant-numeric: tabular-nums; }
+#s11-f2-conv {
+  display: inline-block; align-self: flex-start;
+  background: var(--yellow); color: var(--ink);
+  border: 6px solid var(--paper); box-shadow: 10px 10px 0 var(--coral);
+  padding: 18px 36px; font-size: 50px; font-weight: 900;
+  font-variant-numeric: tabular-nums; visibility: hidden;
+}
+
+/* Fakta 3: Meeting Room (bg --green) */
+#s11-st3 { background: var(--green); }
+#s11-f3-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+#s11-f3-top { display: flex; align-items: center; gap: 44px; width: 100%; }
+#s11-rooms { flex: 1; display: flex; flex-direction: column; gap: 18px; }
+.s11-room-row { display: flex; align-items: center; gap: 18px; }
+.s11-room-lbl { width: 295px; font-size: 40px; font-weight: 900; color: var(--ink); flex-shrink: 0; }
+.s11-room-track { flex: 1; display: flex; align-items: center; gap: 14px; }
 .s11-room-bar {
-  height: 54px; background: var(--paper); border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+  height: 64px; background: var(--paper); border: 6px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
   transform-origin: 0% 50%; transform: scaleX(0);
 }
-.s11-room-row:nth-child(1) .s11-room-bar { background: var(--green); }
-.s11-room-row:nth-child(2) .s11-room-bar { background: var(--yellow); }
-.s11-room-row:nth-child(3) .s11-room-bar { background: var(--coral); }
+.s11-room-row:nth-child(1) .s11-room-bar { background: var(--yellow); }
+.s11-room-row:nth-child(2) .s11-room-bar { background: var(--coral); }
+.s11-room-row:nth-child(3) .s11-room-bar { background: var(--violet); }
 .s11-room-row:nth-child(4) .s11-room-bar { background: var(--pink); }
-.s11-room-num { font-size: 36px; font-weight: 900; color: var(--paper); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.s11-door-svg { width: 46px; height: 64px; flex-shrink: 0; overflow: visible; filter: drop-shadow(4px 4px 0 var(--ink)); visibility: hidden; }
+.s11-room-num { font-size: 40px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; flex-shrink: 0; }
 #s11-marathon-sticker {
-  position: absolute; left: 410px; top: 210px;
   background: var(--yellow); color: var(--ink);
   border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
-  padding: 8px 20px; font-size: 24px; font-weight: 900;
-  transform: rotate(-3deg); visibility: hidden; z-index: 6; white-space: nowrap;
+  padding: 8px 18px; font-size: 24px; font-weight: 900;
+  transform: rotate(-2.5deg); visibility: hidden; white-space: nowrap; margin-left: 10px;
 }
-#s11-clock-panel { width: 470px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-#s11-clock-svg { width: 250px; height: 250px; filter: drop-shadow(10px 10px 0 var(--ink)); overflow: visible; }
-#s11-jam-num { font-size: 108px; font-weight: 900; line-height: 0.92; color: var(--ink); font-variant-numeric: tabular-nums; }
-#s11-jam-lbl { font-size: 32px; font-weight: 900; color: var(--paper); }
+#s11-clock-panel { width: 410px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+#s11-clock-svg { width: 240px; height: 240px; filter: drop-shadow(10px 10px 0 var(--ink)); overflow: visible; }
+#s11-jam-num { font-size: 112px; font-weight: 900; line-height: 0.9; color: var(--ink); font-variant-numeric: tabular-nums; }
+#s11-jam-lbl { font-size: 34px; font-weight: 900; color: var(--paper); text-shadow: 3px 3px 0 var(--ink); }
 #s11-f3-conv {
   align-self: flex-start;
   background: var(--yellow); color: var(--ink);
@@ -547,61 +591,38 @@ html, body {
   visibility: hidden;
 }
 
-#s11-kinetic {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center; gap: 48px;
-  visibility: hidden;
-}
-#s11-chat-icon { width: 220px; height: 220px; flex-shrink: 0; filter: drop-shadow(12px 12px 0 var(--ink)); }
+/* Fakta 4: Frasa "noted, pak." (bg --coral, huruf per huruf + freeze 2 detik) */
+#s11-st4 { background: var(--coral); }
+#s11-kinetic { flex: 1; display: flex; align-items: center; justify-content: center; gap: 48px; }
+#s11-chat-icon { width: 220px; height: 220px; flex-shrink: 0; filter: drop-shadow(12px 12px 0 var(--ink)); visibility: hidden; }
 #s11-noted {
   font-size: 230px; font-weight: 900; line-height: 0.9;
   color: var(--ink); letter-spacing: -0.04em;
-  white-space: nowrap;
+  white-space: nowrap; display: inline-flex; align-items: baseline;
+}
+.s11-char { display: inline-block; visibility: hidden; }
+.s11-char.is-space { width: 0.28em; }
+.s11-period-wrap { position: relative; }
+#s11-period-echo {
+  position: absolute; left: 50%; top: 72%;
+  width: 120px; height: 120px; margin: -60px 0 0 -60px;
+  border-radius: 50%; border: 12px solid var(--paper);
+  visibility: hidden; pointer-events: none;
 }
 
-/* === SCENE 12: JUARA CORE VALUES (KARTU FLIP 3D, TANPA ANGKA) === */
-#s12-setup-wrap { position: absolute; left: 96px; top: 72px; }
-#s12-setup { font-size: var(--t-setup); font-weight: 700; color: var(--ink); }
-#s12-hero { position: absolute; left: 96px; top: 155px; font-size: 100px; font-weight: 900; line-height: 0.98; color: var(--ink); visibility: hidden; }
-#s12-cards {
-  position: absolute; left: 96px; right: 96px; top: 320px; height: 590px;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;
-}
-.s12-card-wrap { perspective: 1100px; height: 100%; }
-.s12-card-inner {
-  position: relative; width: 100%; height: 100%;
-  transform-style: preserve-3d; visibility: hidden;
-}
-.s12-card-face {
-  position: absolute; inset: 0; backface-visibility: hidden;
-  border: 8px solid var(--ink); box-shadow: 12px 12px 0 var(--ink);
-  padding: 32px 24px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  text-align: center;
-}
-.s12-card-front { background: var(--yellow); color: var(--ink); }
-.s12-card-back { background: var(--paper); color: var(--ink); transform: rotateY(180deg); justify-content: center; gap: 36px; }
-.s12-front-emblem { width: 130px; height: 130px; }
-.s12-front-val { font-size: 40px; font-weight: 900; line-height: 1.05; }
-.s12-back-pill {
-  background: var(--green); color: var(--ink);
-  border: 5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
-  padding: 10px 22px; font-size: 30px; font-weight: 900;
-}
-.s12-back-name { font-size: 58px; font-weight: 900; line-height: 1.05; color: var(--ink); }
-
-/* === SCENE 13: CLOSING (MARQUEE REKAP + PENUTUP) === */
-#s13-logo { position: absolute; left: 96px; top: 76px; width: 170px; height: 170px; background: var(--paper); border: 8px solid var(--yellow); box-shadow: 14px 14px 0 var(--coral); overflow: hidden; visibility: hidden; }
-#s13-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.75); display: block; }
-#s13-marquee {
+/* === SCENE 12: CLOSING (MARQUEE REKAP + PENUTUP) === */
+#s12-logo { position: absolute; left: 96px; top: 76px; width: 170px; height: 170px; background: var(--paper); border: 8px solid var(--yellow); box-shadow: 14px 14px 0 var(--coral); overflow: hidden; visibility: hidden; }
+#s12-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.75); display: block; }
+#s12-marquee {
   position: absolute; left: 0; right: 0; top: 295px; height: 84px;
   background: var(--yellow); color: var(--ink);
   border-top: 6px solid var(--paper); border-bottom: 6px solid var(--paper);
   display: flex; align-items: center; overflow: hidden; visibility: hidden;
 }
-#s13-marquee-track { white-space: nowrap; font-size: 42px; font-weight: 900; letter-spacing: 0.03em; }
-#s13-hero-wrap { position: absolute; left: 96px; top: 440px; }
-#s13-hero { font-size: 168px; font-weight: 900; line-height: 0.95; color: var(--paper); visibility: hidden; }
-#s13-sub { position: absolute; left: 96px; top: 800px; font-size: 64px; font-weight: 700; color: var(--yellow); visibility: hidden; }
+#s12-marquee-track { white-space: nowrap; font-size: 42px; font-weight: 900; letter-spacing: 0.03em; }
+#s12-hero-wrap { position: absolute; left: 96px; top: 440px; }
+#s12-hero { font-size: 168px; font-weight: 900; line-height: 0.95; color: var(--paper); visibility: hidden; }
+#s12-sub { position: absolute; left: 96px; top: 800px; font-size: 64px; font-weight: 700; color: var(--yellow); visibility: hidden; }
 
 /* Wipe Cincin / Hyperloop (Transisi D) */
 #ring-wipe {
@@ -889,129 +910,208 @@ html, body {
       <div class="layer-near"><div id="s9-pill"></div></div>
     </section>
 
-    <!-- BEAT 10: ACARA INTERNAL -->
+    <!-- BEAT 10: ACARA INTERNAL (PEMBUKA + 3 PANGGUNG ACARA TERPISAH) -->
     <section class="scene" id="sc10">
       <div class="layer-far"><div class="bg-pattern" id="s10-bg-pattern"></div></div>
       <div class="layer-mid">
-        <div class="photo-stamp" id="s10-photo"></div>
-        <div id="s10-header-card">
-          <div class="mask-box" id="s10-setup-wrap"><div class="mask-inner" id="s10-setup"></div></div>
-          <div id="s10-hero"></div>
+        <!-- Pembuka 1 detik -->
+        <div class="s10-stage" id="s10-intro">
+          <div id="s10-intro-num">3</div>
+          <div id="s10-intro-txt">ACARA BESAR TAHUN INI</div>
+        </div>
+        <!-- Acara 1: CNY (bg coral, lampion & angpao) -->
+        <div class="s10-stage" id="s10-ev1">
+          <svg class="s10-lantern" id="s10-lantern-1" viewBox="0 0 160 320">
+            <line x1="80" y1="0" x2="80" y2="54" stroke="var(--ink)" stroke-width="8"/>
+            <rect x="52" y="52" width="56" height="22" rx="6" fill="var(--yellow)" stroke="var(--ink)" stroke-width="6"/>
+            <ellipse cx="80" cy="152" rx="64" ry="84" fill="var(--yellow)" stroke="var(--ink)" stroke-width="8"/>
+            <ellipse cx="80" cy="152" rx="30" ry="84" fill="none" stroke="var(--ink)" stroke-width="5"/>
+            <rect x="52" y="226" width="56" height="22" rx="6" fill="var(--yellow)" stroke="var(--ink)" stroke-width="6"/>
+            <line x1="66" y1="248" x2="62" y2="304" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round"/>
+            <line x1="80" y1="248" x2="80" y2="312" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round"/>
+            <line x1="94" y1="248" x2="98" y2="304" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+          <svg class="s10-lantern" id="s10-lantern-2" viewBox="0 0 160 320">
+            <line x1="80" y1="0" x2="80" y2="54" stroke="var(--ink)" stroke-width="8"/>
+            <rect x="52" y="52" width="56" height="22" rx="6" fill="var(--yellow)" stroke="var(--ink)" stroke-width="6"/>
+            <ellipse cx="80" cy="152" rx="64" ry="84" fill="var(--yellow)" stroke="var(--ink)" stroke-width="8"/>
+            <ellipse cx="80" cy="152" rx="30" ry="84" fill="none" stroke="var(--ink)" stroke-width="5"/>
+            <rect x="52" y="226" width="56" height="22" rx="6" fill="var(--yellow)" stroke="var(--ink)" stroke-width="6"/>
+            <line x1="66" y1="248" x2="62" y2="304" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round"/>
+            <line x1="80" y1="248" x2="80" y2="312" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round"/>
+            <line x1="94" y1="248" x2="98" y2="304" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+          <svg class="s10-lantern" id="s10-lantern-3" viewBox="0 0 160 320">
+            <line x1="80" y1="0" x2="80" y2="54" stroke="var(--ink)" stroke-width="8"/>
+            <rect x="52" y="52" width="56" height="22" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="6"/>
+            <ellipse cx="80" cy="152" rx="64" ry="84" fill="var(--paper)" stroke="var(--ink)" stroke-width="8"/>
+            <rect x="52" y="226" width="56" height="22" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="6"/>
+            <line x1="80" y1="248" x2="80" y2="308" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+          <div id="s10-angpao-layer"></div>
+          <div class="s10-ev-pill">ACARA 01 / 03</div>
+          <div class="s10-ev-hero" id="s10-ev1-hero"></div>
+        </div>
+        <!-- Acara 2: Halal bi Halal (bg green, ketupat + jabat tangan + bintang geometris) -->
+        <div class="s10-stage" id="s10-ev2">
+          <svg id="s10-geo-bg" viewBox="0 0 1920 1080"></svg>
+          <svg class="s10-ketupat" id="s10-ketupat-1" viewBox="0 0 180 280">
+            <line x1="90" y1="0" x2="90" y2="54" stroke="var(--ink)" stroke-width="8"/>
+            <polygon points="90,54 156,128 90,202 24,128" fill="var(--yellow)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round"/>
+            <line x1="57" y1="91" x2="123" y2="165" stroke="var(--ink)" stroke-width="6"/>
+            <line x1="123" y1="91" x2="57" y2="165" stroke="var(--ink)" stroke-width="6"/>
+            <path fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" d="M76 202 Q68 242 54 268 M104 202 Q112 242 126 268"/>
+          </svg>
+          <svg class="s10-ketupat" id="s10-ketupat-2" viewBox="0 0 180 280">
+            <line x1="90" y1="0" x2="90" y2="54" stroke="var(--ink)" stroke-width="8"/>
+            <polygon points="90,54 156,128 90,202 24,128" fill="var(--paper)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round"/>
+            <line x1="57" y1="91" x2="123" y2="165" stroke="var(--ink)" stroke-width="6"/>
+            <line x1="123" y1="91" x2="57" y2="165" stroke="var(--ink)" stroke-width="6"/>
+            <path fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" d="M76 202 Q68 242 54 268 M104 202 Q112 242 126 268"/>
+          </svg>
+          <div class="s10-ev-pill">ACARA 02 / 03</div>
+          <div class="s10-ev-hero" id="s10-ev2-hero"></div>
+          <svg id="s10-handshake" viewBox="0 0 320 180">
+            <path class="doodle-path" stroke="var(--ink)" d="M22 92 L88 92 L126 60 Q148 44 172 62 L212 92 L298 92"/>
+            <path class="doodle-path" stroke="var(--paper)" d="M96 106 Q132 138 176 124 L216 98"/>
+            <path class="doodle-path" stroke="var(--yellow)" d="M128 90 L152 114 M150 84 L174 108 M172 78 L194 100"/>
+          </svg>
+        </div>
+        <!-- Acara 3: ACI Family Festival (foto full-bleed + bunting + panel ink) -->
+        <div class="s10-stage" id="s10-ev3">
+          <div class="photo-stamp" id="s10-photo"></div>
+          <svg id="s10-bunting" viewBox="0 0 1960 170"></svg>
+          <div id="s10-ev3-panel">
+            <div class="s10-ev-pill">ACARA 03 / 03</div>
+            <div class="s10-ev-hero" id="s10-ev3-hero"></div>
+          </div>
         </div>
       </div>
-      <div class="layer-near"><div id="s10-cards"></div></div>
+      <div class="layer-near"></div>
     </section>
 
-    <!-- BEAT 11: THINGS YOU DIDN'T KNOW (PIKTOGRAM ISI + BAR RACE + JAM) -->
+    <!-- BEAT 11: THINGS YOU DIDN'T KNOW (16 DETIK = 4 PANGGUNG MINI x 4 DETIK) -->
     <section class="scene" id="sc11">
       <div class="layer-far"><div class="bg-pattern" id="s11-bg-pattern"></div></div>
       <div class="layer-mid">
-        <div class="mask-box" id="s11-setup-wrap"><div class="mask-inner" id="s11-setup"></div></div>
-        <div id="s11-facts">
-          <!-- Fakta 1: Galon Air Besar Terisi + Gelembung -->
-          <div class="s11-fact" id="s11-f1">
-            <svg id="s11-galon-svg" viewBox="0 0 340 480">
-              <defs>
-                <clipPath id="s11-galon-clip">
-                  <path d="M90 100 H250 L292 175 V430 A28 28 0 0 1 264 458 H76 A28 28 0 0 1 48 430 V175 Z"/>
-                </clipPath>
-              </defs>
-              <rect x="122" y="24" width="96" height="44" rx="10" fill="var(--coral)" stroke="var(--ink)" stroke-width="10"/>
-              <path fill="var(--paper)" stroke="var(--ink)" stroke-width="12" stroke-linejoin="round" d="M90 100 H250 L292 175 V430 A28 28 0 0 1 264 458 H76 A28 28 0 0 1 48 430 V175 Z"/>
-              <g clip-path="url(#s11-galon-clip)">
-                <rect id="s11-water-rect" x="40" y="466" width="260" height="0" fill="var(--green)"/>
-                <g id="s11-bubbles">
-                  <circle cx="115" cy="400" r="14" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
-                  <circle cx="170" cy="420" r="18" fill="var(--yellow)" stroke="var(--ink)" stroke-width="4"/>
-                  <circle cx="220" cy="390" r="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
-                  <circle cx="145" cy="360" r="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
-                  <circle cx="195" cy="340" r="15" fill="var(--yellow)" stroke="var(--ink)" stroke-width="4"/>
+        <!-- Panggung 1: Galon (bg --blue) -->
+        <div class="s11-stage" id="s11-st1">
+          <div class="s11-stage-inner">
+            <div class="s11-tag" id="s11-tag-1"></div>
+            <div class="s11-body">
+              <svg id="s11-galon-svg" viewBox="0 0 340 580">
+                <defs>
+                  <clipPath id="s11-galon-clip">
+                    <path d="M90 110 H250 L296 196 V518 A30 30 0 0 1 266 548 H74 A30 30 0 0 1 44 518 V196 Z"/>
+                  </clipPath>
+                </defs>
+                <rect x="120" y="24" width="100" height="50" rx="10" fill="var(--coral)" stroke="var(--ink)" stroke-width="10"/>
+                <path fill="var(--paper)" stroke="var(--ink)" stroke-width="12" stroke-linejoin="round" d="M90 110 H250 L296 196 V518 A30 30 0 0 1 266 548 H74 A30 30 0 0 1 44 518 V196 Z"/>
+                <g clip-path="url(#s11-galon-clip)">
+                  <rect id="s11-water-rect" x="36" y="556" width="268" height="0" fill="var(--green)"/>
+                  <g id="s11-bubbles">
+                    <circle cx="95" cy="490" r="16" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+                    <circle cx="155" cy="520" r="22" fill="var(--yellow)" stroke="var(--ink)" stroke-width="4"/>
+                    <circle cx="220" cy="480" r="14" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+                    <circle cx="130" cy="430" r="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+                    <circle cx="200" cy="410" r="18" fill="var(--yellow)" stroke="var(--ink)" stroke-width="4"/>
+                    <circle cx="245" cy="460" r="11" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+                  </g>
                 </g>
-              </g>
-              <path fill="none" stroke="var(--ink)" stroke-width="12" stroke-linejoin="round" d="M90 100 H250 L292 175 V430 A28 28 0 0 1 264 458 H76 A28 28 0 0 1 48 430 V175 Z"/>
-            </svg>
-            <div class="s11-fact-text">
-              <span class="s11-fact-lbl" id="s11-f1-lbl"></span>
-              <div class="s11-fact-main" id="s11-f1-main">0</div>
-              <div class="s11-fact-conv" id="s11-f1-conv"></div>
-            </div>
-          </div>
-
-          <!-- Fakta 2: Grid 23 Cangkir Kopi + Uap -->
-          <div class="s11-fact" id="s11-f2">
-            <div id="s11-coffee-box">
-              <svg id="s11-coffee-steam" viewBox="0 0 460 70">
-                <path class="s11-steam-p" fill="none" stroke="var(--paper)" stroke-width="8" stroke-linecap="round" d="M70 60 Q54 36 74 12"/>
-                <path class="s11-steam-p" fill="none" stroke="var(--yellow)" stroke-width="8" stroke-linecap="round" d="M165 60 Q149 36 169 12"/>
-                <path class="s11-steam-p" fill="none" stroke="var(--paper)" stroke-width="8" stroke-linecap="round" d="M260 60 Q244 36 264 12"/>
-                <path class="s11-steam-p" fill="none" stroke="var(--yellow)" stroke-width="8" stroke-linecap="round" d="M355 60 Q339 36 359 12"/>
+                <path fill="none" stroke="var(--ink)" stroke-width="12" stroke-linejoin="round" d="M90 110 H250 L296 196 V518 A30 30 0 0 1 266 548 H74 A30 30 0 0 1 44 518 V196 Z"/>
               </svg>
-              <div id="s11-coffee-grid"></div>
-            </div>
-            <div class="s11-fact-text">
-              <span class="s11-fact-lbl" id="s11-f2-lbl"></span>
-              <div class="s11-fact-main" id="s11-f2-main"></div>
-              <div class="s11-fact-conv" id="s11-f2-conv"></div>
-            </div>
-          </div>
-
-          <!-- Fakta 3: Bar Race 5 Ruangan + Jam Berputar + Konversi -->
-          <div class="s11-fact" id="s11-f3">
-            <div id="s11-f3-top">
-              <div id="s11-rooms">
-                <div id="s11-marathon-sticker"></div>
-              </div>
-              <div id="s11-clock-panel">
-                <svg id="s11-clock-svg" viewBox="0 0 240 240">
-                  <circle cx="120" cy="120" r="106" fill="var(--paper)" stroke="var(--ink)" stroke-width="12"/>
-                  <circle cx="120" cy="120" r="88" fill="none" stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 14"/>
-                  <line id="s11-hour-hand" x1="120" y1="120" x2="120" y2="66" stroke="var(--ink)" stroke-width="12" stroke-linecap="round"/>
-                  <line id="s11-min-hand" x1="120" y1="120" x2="120" y2="42" stroke="var(--coral)" stroke-width="9" stroke-linecap="round"/>
-                  <circle cx="120" cy="120" r="12" fill="var(--yellow)" stroke="var(--ink)" stroke-width="5"/>
+              <div class="s11-f1-right">
+                <span class="s11-fact-lbl" id="s11-f1-lbl"></span>
+                <div id="s11-f1-main">0</div>
+                <div id="s11-f1-conv"></div>
+                <svg id="s11-galon-mini" viewBox="0 0 180 200">
+                  <rect x="20" y="14" width="140" height="172" rx="28" fill="var(--yellow)" stroke="var(--paper)" stroke-width="12"/>
+                  <rect x="68" y="34" width="44" height="20" rx="6" fill="var(--coral)" stroke="var(--ink)" stroke-width="6"/>
+                  <path fill="var(--blue)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" d="M62 54 H118 L132 82 V154 A12 12 0 0 1 120 166 H60 A12 12 0 0 1 48 154 V82 Z"/>
+                  <path fill="none" stroke="var(--paper)" stroke-width="7" stroke-linecap="round" d="M66 108 Q90 96 114 108 M66 132 Q90 120 114 132"/>
                 </svg>
-                <div id="s11-jam-num">0</div>
-                <div id="s11-jam-lbl" id-data="booking"></div>
               </div>
             </div>
-            <div id="s11-f3-conv"></div>
           </div>
+        </div>
 
-          <!-- Fakta 4: Kata Kinetik Raksasa + Gelembung Chat -->
-          <div id="s11-kinetic">
-            <svg id="s11-chat-icon" viewBox="0 0 220 220">
-              <path fill="var(--yellow)" stroke="var(--paper)" stroke-width="14" stroke-linejoin="round" d="M26 42 H194 A16 16 0 0 1 210 58 V148 A16 16 0 0 1 194 164 H88 L44 198 V164 H26 A16 16 0 0 1 10 148 V58 A16 16 0 0 1 26 42 Z"/>
-              <path fill="none" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" d="M26 42 H194 A16 16 0 0 1 210 58 V148 A16 16 0 0 1 194 164 H88 L44 198 V164 H26 A16 16 0 0 1 10 148 V58 A16 16 0 0 1 26 42 Z"/>
-              <circle cx="72" cy="103" r="11" fill="var(--ink)"/>
-              <circle cx="110" cy="103" r="11" fill="var(--ink)"/>
-              <circle cx="148" cy="103" r="11" fill="var(--ink)"/>
-            </svg>
-            <div id="s11-noted"></div>
+        <!-- Panggung 2: Kopi (bg --ink, aksen --yellow) -->
+        <div class="s11-stage" id="s11-st2">
+          <div class="s11-stage-inner">
+            <div class="s11-tag" id="s11-tag-2"></div>
+            <div class="s11-body">
+              <div id="s11-coffee-box">
+                <svg id="s11-coffee-steam" viewBox="0 0 640 80">
+                  <path class="s11-steam-p" fill="none" stroke="var(--yellow)" stroke-width="9" stroke-linecap="round" d="M70 68 Q52 40 74 12"/>
+                  <path class="s11-steam-p" fill="none" stroke="var(--paper)" stroke-width="9" stroke-linecap="round" d="M190 68 Q172 40 194 12"/>
+                  <path class="s11-steam-p" fill="none" stroke="var(--yellow)" stroke-width="9" stroke-linecap="round" d="M310 68 Q292 40 314 12"/>
+                  <path class="s11-steam-p" fill="none" stroke="var(--paper)" stroke-width="9" stroke-linecap="round" d="M430 68 Q412 40 434 12"/>
+                  <path class="s11-steam-p" fill="none" stroke="var(--yellow)" stroke-width="9" stroke-linecap="round" d="M550 68 Q532 40 554 12"/>
+                </svg>
+                <div id="s11-coffee-grid"></div>
+              </div>
+              <div class="s11-f2-right">
+                <span class="s11-fact-lbl" id="s11-f2-lbl"></span>
+                <div id="s11-f2-main"></div>
+                <div id="s11-f2-conv"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panggung 3: Meeting Room (bg --green, 4 detik penuh) -->
+        <div class="s11-stage" id="s11-st3">
+          <div class="s11-stage-inner">
+            <div class="s11-tag" id="s11-tag-3"></div>
+            <div id="s11-f3-wrap">
+              <div id="s11-f3-top">
+                <div id="s11-rooms"></div>
+                <div id="s11-clock-panel">
+                  <svg id="s11-clock-svg" viewBox="0 0 240 240">
+                    <circle cx="120" cy="120" r="106" fill="var(--paper)" stroke="var(--ink)" stroke-width="12"/>
+                    <circle cx="120" cy="120" r="88" fill="none" stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 14"/>
+                    <line id="s11-hour-hand" x1="120" y1="120" x2="120" y2="66" stroke="var(--ink)" stroke-width="12" stroke-linecap="round"/>
+                    <line id="s11-min-hand" x1="120" y1="120" x2="120" y2="42" stroke="var(--coral)" stroke-width="9" stroke-linecap="round"/>
+                    <circle cx="120" cy="120" r="12" fill="var(--yellow)" stroke="var(--ink)" stroke-width="5"/>
+                  </svg>
+                  <div id="s11-jam-num">0</div>
+                  <div id="s11-jam-lbl"></div>
+                </div>
+              </div>
+              <div id="s11-f3-conv"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panggung 4: Frasa "noted, pak." (bg --coral, huruf per huruf + freeze 2 detik) -->
+        <div class="s11-stage" id="s11-st4">
+          <div class="s11-stage-inner">
+            <div class="s11-tag" id="s11-tag-4"></div>
+            <div id="s11-kinetic">
+              <svg id="s11-chat-icon" viewBox="0 0 220 220">
+                <path fill="var(--yellow)" stroke="var(--paper)" stroke-width="14" stroke-linejoin="round" d="M26 42 H194 A16 16 0 0 1 210 58 V148 A16 16 0 0 1 194 164 H88 L44 198 V164 H26 A16 16 0 0 1 10 148 V58 A16 16 0 0 1 26 42 Z"/>
+                <path fill="none" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round" d="M26 42 H194 A16 16 0 0 1 210 58 V148 A16 16 0 0 1 194 164 H88 L44 198 V164 H26 A16 16 0 0 1 10 148 V58 A16 16 0 0 1 26 42 Z"/>
+                <circle cx="72" cy="103" r="11" fill="var(--ink)"/>
+                <circle cx="110" cy="103" r="11" fill="var(--ink)"/>
+                <circle cx="148" cy="103" r="11" fill="var(--ink)"/>
+              </svg>
+              <div id="s11-noted"></div>
+            </div>
           </div>
         </div>
       </div>
       <div class="layer-near"></div>
     </section>
 
-    <!-- BEAT 12: JUARA CORE VALUES (bg --pink, KARTU FLIP 3D, TANPA ANGKA) -->
+    <!-- BEAT 12: CLOSING (MARQUEE REKAP + PENUTUP) -->
     <section class="scene" id="sc12">
       <div class="layer-far"><div class="bg-pattern" id="s12-bg-pattern"></div></div>
       <div class="layer-mid">
-        <div class="mask-box" id="s12-setup-wrap"><div class="mask-inner" id="s12-setup"></div></div>
-        <div id="s12-hero"></div>
-        <div id="s12-cards"></div>
+        <div id="s12-logo"></div>
+        <div id="s12-marquee"><div id="s12-marquee-track"></div></div>
+        <div id="s12-hero-wrap"><div id="s12-hero"></div></div>
       </div>
-      <div class="layer-near"></div>
-    </section>
-
-    <!-- BEAT 13: CLOSING (MARQUEE REKAP + PENUTUP) -->
-    <section class="scene" id="sc13">
-      <div class="layer-far"><div class="bg-pattern" id="s13-bg-pattern"></div></div>
-      <div class="layer-mid">
-        <div id="s13-logo"></div>
-        <div id="s13-marquee"><div id="s13-marquee-track"></div></div>
-        <div id="s13-hero-wrap"><div id="s13-hero"></div></div>
-      </div>
-      <div class="layer-near"><div id="s13-sub"></div></div>
+      <div class="layer-near"><div id="s12-sub"></div></div>
     </section>
   </div>
 
@@ -1033,7 +1133,7 @@ html, body {
    1. SATU OBJEK DATA (Salin dari data.json — ganti dengan data FINAL di sini)
    ============================================================================ */
 const DATA = {
-  "_peringatan": "CAMPURAN: field berstatus ASLI sudah data beneran dari user (2 Des 2026); field DUMMY masih contoh untuk test; field SEMENTARA contoh belum final. SEBELUM TAYANG: semua status harus ASLI.",
+  "_peringatan": "CAMPURAN: field ASLI = data beneran user; DUMMY = contoh test; SEMENTARA = contoh belum final. Scene penghargaan ruang DIBATALKAN user 2 Des 2026 — Collaboration/Genuine/Resilient/Agile/Vision adalah NAMA RUANG MEETING ACI; nama orang per ruangan TIDAK ditampilkan.",
   "project": {
     "judul": "ACI Wrapped 2026",
     "scope": "ACI saja (satu entitas) — DIPUTUSKAN user 1 Des 2026",
@@ -1116,7 +1216,7 @@ const DATA = {
       "field_id": "EV-01..EV-02"
     },
     {
-      "beat": 11, "segmen": "Things You Didn't Know", "durasi_detik": 8,
+      "beat": 11, "segmen": "Things You Didn't Know", "durasi_detik": 16,
       "headline": "THINGS YOU DIDN'T KNOW",
       "items": [
         { "label": "Galon habis", "nilai": "593 galon = 11.267 liter" },
@@ -1137,18 +1237,7 @@ const DATA = {
         { "label": "Frasa paling sering terucap", "nilai": "noted, pak." }
       ]
     },
-    {
-      "beat": 12, "segmen": "Juara Core Values", "durasi_detik": 10,
-      "headline": "WAJAH-WAJAH NILAI KITA",
-      "juara": [
-        { "nilai": "Collaboration", "nama": "Matthew" },
-        { "nilai": "Genuine", "nama": "Sean" },
-        { "nilai": "Resilient", "nama": "Fadhil" },
-        { "nilai": "Agile", "nama": "Naupal" },
-        { "nilai": "Vision", "nama": "Marco" }
-      ]
-    },
-    { "beat": 13, "segmen": "Closing", "durasi_detik": 8, "headline": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027", "visual": "teks penutup + logo lockup", "aset": ["logo"] }
+    { "beat": 12, "segmen": "Closing", "durasi_detik": 10, "headline": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027", "visual": "teks penutup + logo lockup", "aset": ["logo"] }
   ]
 };
 
@@ -1178,14 +1267,16 @@ const BEATS = {
     97.059, 97.57, 98.058, 98.569, 99.056, 99.567, 100.055, 100.566, 101.053, 101.564, 102.052, 102.563,
     103.073, 103.561, 104.072, 104.559, 105.07, 105.558, 106.069, 106.556, 107.067, 107.578, 108.066, 108.553,
     109.064, 109.575, 110.063, 110.55, 111.061, 111.572, 112.06, 112.57, 113.081, 113.569, 114.08, 114.567,
-    115.078, 115.589, 116.1, 116.587, 117.075, 117.586, 118.073, 118.561, 119.072
+    115.078, 115.589, 116.1, 116.587, 117.075, 117.586, 118.073, 118.561, 119.072,
+    119.583, 120.07, 120.581, 121.069, 121.58, 122.067, 122.578, 123.066, 123.577, 124.087, 124.575, 125.063, 125.574, 126.084, 126.572, 127.06
   ],
   "downbeats_detik": [
     1.068, 3.065, 5.062, 7.059, 9.056, 11.076, 13.073, 15.07, 17.067, 19.064, 21.06, 23.057,
     25.054, 27.051, 29.048, 31.068, 33.065, 35.062, 37.059, 39.056, 41.053, 43.073, 45.07, 47.067,
     49.064, 51.061, 53.058, 55.055, 57.051, 59.072, 61.068, 63.065, 65.062, 67.059, 69.079, 71.076,
     73.073, 75.07, 77.067, 79.064, 81.061, 83.058, 85.055, 87.052, 89.072, 91.069, 93.066, 95.062,
-    97.059, 99.056, 101.053, 103.073, 105.07, 107.067, 109.064, 111.061, 113.081, 115.078, 117.075, 119.072
+    97.059, 99.056, 101.053, 103.073, 105.07, 107.067, 109.064, 111.061, 113.081, 115.078, 117.075, 119.072,
+    121.069, 123.066, 125.063, 127.06
   ],
   "snap_scene": [
     { "beat": 1,  "judul": "WRAPPED 2026", "snap_downbeat": [0.0, 7.059] },
@@ -1198,9 +1289,8 @@ const BEATS = {
     { "beat": 8,  "judul": "JUARA MAKAN SIANG: [MENU #1]", "snap_downbeat": [73.073, 81.061] },
     { "beat": 9,  "judul": "HARI PALING DITUNGGU: JUMAT — 34 KALI KITA BUGAR BARENG", "snap_downbeat": [81.061, 91.069] },
     { "beat": 10, "judul": "3 ACARA, SATU KELUARGA BESAR", "snap_downbeat": [91.069, 101.053] },
-    { "beat": 11, "judul": "THINGS YOU DIDN'T KNOW", "snap_downbeat": [101.053, 109.064] },
-    { "beat": 12, "judul": "WAJAH-WAJAH NILAI KITA", "snap_downbeat": [109.064, 119.072] },
-    { "beat": 13, "judul": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027", "snap_downbeat": [119.072, 127.06] }
+    { "beat": 11, "judul": "THINGS YOU DIDN'T KNOW", "snap_downbeat": [101.053, 117.075] },
+    { "beat": 12, "judul": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027", "snap_downbeat": [117.075, 127.06] }
   ]
 };
 
@@ -1369,8 +1459,7 @@ const patByScene = [
   fillPattern('#s9-bg-pattern', 'JUMAT BUGAR'),
   fillPattern('#s10-bg-pattern', 'ACI 2026'),
   fillPattern('#s11-bg-pattern', 'DID YOU KNOW'),
-  fillPattern('#s12-bg-pattern', 'CORE VALUES'),
-  fillPattern('#s13-bg-pattern', '2027')
+  fillPattern('#s12-bg-pattern', '2027')
 ];
 
 // Scene 1
@@ -1567,21 +1656,41 @@ mountAssetImg($('#s9-photo-1'), DATA.assets.foto[9], 'Jumat Bugar 1');
 mountAssetImg($('#s9-photo-2'), DATA.assets.foto[10], 'Jumat Bugar 2');
 mountAssetImg($('#s9-photo-3'), DATA.assets.foto[11], 'Jumat Bugar 3');
 
-// Scene 10 (Tiket Disobek & Bertumpuk di atas Foto Full-Bleed)
-$('#s10-setup').textContent = 'Acara internal';
-$('#s10-hero').textContent = DATA.beats[9].headline;
-const s10CardEls = (DATA.beats[9].acara_asli || []).map((acara, idx) => {
-  const c = document.createElement('div');
-  c.className = 's10-ticket';
-  c.innerHTML = `<span>${acara}</span><span class="s10-ticket-stub">2026 #0${idx + 1}</span>`;
-  $('#s10-cards').appendChild(c);
-  return c;
-});
+// Scene 10 (Acara Internal — 3 Panggung Terpisah + Pembuka)
+const s10Events = DATA.beats[9].acara_asli || [];
+$('#s10-ev1-hero').textContent = s10Events[0] || '';
+$('#s10-ev2-hero').textContent = s10Events[1] || '';
+$('#s10-ev3-hero').textContent = s10Events[2] || '';
 mountAssetImg($('#s10-photo'), DATA.assets.foto[12], 'Event Terbesar');
+const s10AngpaoEls = [180, 520, 1340, 1660].map((leftPx, idx) => {
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<svg class="s10-angpao" style="left:${leftPx}px; top:${idx % 2 === 0 ? 180 : 280}px;" viewBox="0 0 88 118"><rect x="4" y="4" width="80" height="110" rx="10" fill="var(--yellow)" stroke="var(--ink)" stroke-width="6"/><path fill="var(--coral)" stroke="var(--ink)" stroke-width="5" d="M4 20 L44 58 L84 20"/><circle cx="44" cy="64" r="14" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/></svg>`;
+  const el = wrap.firstElementChild;
+  $('#s10-angpao-layer').appendChild(el);
+  return el;
+});
+// Pola bintang geometris tipis untuk Halal bi Halal
+let geoHtml = '';
+for (let gx = 120; gx < 1920; gx += 320) {
+  for (let gy = 110; gy < 1080; gy += 320) {
+    geoHtml += `<g transform="translate(${gx},${gy})"><rect x="-38" y="-38" width="76" height="76" fill="none" stroke="var(--ink)" stroke-width="5"/><rect x="-38" y="-38" width="76" height="76" fill="none" stroke="var(--ink)" stroke-width="5" transform="rotate(45)"/></g>`;
+  }
+}
+$('#s10-geo-bg').innerHTML = geoHtml;
+// Bunting segitiga warna token untuk ACI Family Festival
+const buntingColors = ['--yellow', '--coral', '--green', '--pink', '--blue', '--paper'];
+let buntingHtml = `<path fill="none" stroke="var(--ink)" stroke-width="8" d="M0 18 Q490 56 980 22 T1960 18"/>`;
+for (let i = 0; i < 20; i++) {
+  const x0 = i * 98, xm = x0 + 49, x1 = x0 + 98;
+  const col = buntingColors[i % buntingColors.length];
+  buntingHtml += `<polygon points="${x0},24 ${x1},24 ${xm},136" fill="var(${col})" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/>`;
+}
+$('#s10-bunting').innerHTML = buntingHtml;
 
-// Scene 11 (Things You Didn't Know — Piktogram Isi + Grid Kopi + Bar Race + Jam)
+// Scene 11 (Things You Didn't Know — 4 Panggung Mini x 4 Detik)
 const s11Items = DATA.beats[10].items;
-$('#s11-setup').textContent = DATA.beats[10].headline;
+const s11Head = DATA.beats[10].headline;
+['#s11-tag-1', '#s11-tag-2', '#s11-tag-3', '#s11-tag-4'].forEach(sel => { $(sel).textContent = s11Head; });
 
 // Fakta 1: Galon ("593 galon = 11.267 liter" dari DATA)
 const s11GalonParts = s11Items[0].nilai.split('=');
@@ -1589,72 +1698,73 @@ const s11GalonNum = parseInt(s11GalonParts[0], 10) || 0;
 $('#s11-f1-lbl').textContent = s11Items[0].label.toUpperCase();
 $('#s11-f1-conv').textContent = `= ${(s11GalonParts[1] || '').trim().toUpperCase()}`;
 
-// Fakta 2: Kopi ("24 kg = ± 2.300 cangkir" dari DATA + 23 cangkir)
+// Fakta 2: Kopi ("24 kg = ± 2.300 cangkir" dari DATA + 23 cangkir jatuh dari atas)
 const s11KopiParts = s11Items[1].nilai.split('=');
 $('#s11-f2-lbl').textContent = s11Items[1].label.toUpperCase();
 $('#s11-f2-main').textContent = (s11KopiParts[0] || '').trim().toUpperCase();
 $('#s11-f2-conv').textContent = (s11KopiParts[1] || '').trim().toUpperCase();
-const s11CupBodies = Array.from({ length: 23 }, () => {
+const s11CupEls = Array.from({ length: 23 }, () => {
   const wrap = document.createElement('div');
-  wrap.innerHTML = `<svg class="s11-cup-svg" viewBox="0 0 64 64"><path fill="none" stroke="var(--ink)" stroke-width="5" d="M46 26 H54 A6 6 0 0 1 54 38 H46"/><path class="s11-cup-body" d="M12 20 H46 V42 A14 14 0 0 1 32 56 H26 A14 14 0 0 1 12 42 Z"/></svg>`;
+  wrap.innerHTML = `<svg class="s11-cup-svg" viewBox="0 0 64 64"><path fill="none" stroke="var(--paper)" stroke-width="5" d="M46 26 H54 A6 6 0 0 1 54 38 H46"/><path class="s11-cup-body" d="M12 20 H46 V42 A14 14 0 0 1 32 56 H26 A14 14 0 0 1 12 42 Z"/></svg>`;
   const svg = wrap.firstElementChild;
   $('#s11-coffee-grid').appendChild(svg);
-  return svg.querySelector('.s11-cup-body');
+  return svg;
 });
 
-// Fakta 3: Bar Race 5 Ruangan + Jam Berputar + Konversi Persis dari DATA
+// Fakta 3: Bar Race 5 Ruangan BESAR + Pintu SVG + Jam Berputar + Konversi Persis dari DATA
 const s11Meet = s11Items[2];
 const s11RoomsData = s11Meet.per_ruang || [];
 const s11MaxBook = Math.max(...s11RoomsData.map(r => r.booking), 1);
+const resilientRoom = s11RoomsData.find(r => r.ruang === 'Resilient') || s11RoomsData[3];
 const s11RoomEls = s11RoomsData.map(r => {
   const row = document.createElement('div'); row.className = 's11-room-row';
   const lbl = document.createElement('div'); lbl.className = 's11-room-lbl'; lbl.textContent = r.ruang;
   const trk = document.createElement('div'); trk.className = 's11-room-track';
   const bar = document.createElement('div'); bar.className = 's11-room-bar';
-  bar.style.width = `${Math.max(10, Math.round((r.booking / s11MaxBook) * 80))}%`;
+  const isResilient = r.ruang === 'Resilient';
+  bar.style.width = `${Math.max(12, Math.round((r.booking / s11MaxBook) * 68))}%`;
+  const doorWrap = document.createElement('div');
+  doorWrap.innerHTML = `<svg class="s11-door-svg" viewBox="0 0 46 64"><rect x="4" y="4" width="38" height="56" rx="4" fill="var(--yellow)" stroke="var(--ink)" stroke-width="5"/><rect x="11" y="11" width="24" height="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><circle cx="33" cy="39" r="3.5" fill="var(--ink)"/></svg>`;
+  const door = doorWrap.firstElementChild;
   const num = document.createElement('div'); num.className = 's11-room-num'; num.textContent = '0';
-  trk.append(bar, num); row.append(lbl, trk); $('#s11-rooms').appendChild(row);
-  return { row, bar, num, booking: r.booking };
+  trk.append(bar, door, num);
+  if (isResilient && resilientRoom) {
+    const sticker = document.createElement('div');
+    sticker.id = 's11-marathon-sticker';
+    const shortAvg = resilientRoom.rata_rata.replace(/\s*jam\s*/i, 'J ').replace(/\s*menit/i, 'M').trim();
+    sticker.textContent = `MARATON: ${resilientRoom.ruang.toUpperCase()} ${shortAvg.toUpperCase()} / RAPAT`;
+    trk.appendChild(sticker);
+  }
+  row.append(lbl, trk); $('#s11-rooms').appendChild(row);
+  return { row, bar, door, num, booking: r.booking };
 });
 const s11MeetBookCount = s11RoomsData.reduce((acc, r) => acc + r.booking, 0);
 const s11JamMatch = s11Meet.nilai.match(/([\d.]+)\s*jam/i);
 const s11JamTarget = s11JamMatch ? parseInt(s11JamMatch[1].replace(/\./g, ''), 10) : 2003;
 $('#s11-jam-lbl').textContent = `${s11MeetBookCount} BOOKING`;
 $('#s11-f3-conv').textContent = s11Meet.konversi.toUpperCase();
-const resilientRoom = s11RoomsData.find(r => r.ruang === 'Resilient') || s11RoomsData[3];
-if (resilientRoom) {
-  const shortAvg = resilientRoom.rata_rata.replace(/\s*jam\s*/i, 'J ').replace(/\s*menit/i, 'M').trim();
-  $('#s11-marathon-sticker').textContent = `MARATON: ${resilientRoom.ruang.toUpperCase()} ${shortAvg.toUpperCase()} / RAPAT`;
-}
-$('#s11-noted').textContent = s11Items[3].nilai;
 
-// Scene 12 (Juara Core Values — 5 Kartu Flip 3D, TANPA ANGKA SAMA SEKALI)
-$('#s12-setup').textContent = 'Juara Core Values';
-$('#s12-hero').textContent = DATA.beats[11].headline;
-const s12Emblems = [
-  `<svg class="s12-front-emblem" viewBox="0 0 120 120"><circle cx="44" cy="60" r="28" fill="var(--coral)" stroke="var(--ink)" stroke-width="7"/><circle cx="76" cy="60" r="28" fill="var(--blue)" stroke="var(--ink)" stroke-width="7"/></svg>`,
-  `<svg class="s12-front-emblem" viewBox="0 0 120 120"><path fill="var(--pink)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" d="M60 98 L20 58 A22 22 0 0 1 60 36 A22 22 0 0 1 100 58 Z"/></svg>`,
-  `<svg class="s12-front-emblem" viewBox="0 0 120 120"><path fill="var(--green)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" d="M60 16 L96 32 V62 C96 84 60 104 60 104 C60 104 24 84 24 62 V32 Z"/></svg>`,
-  `<svg class="s12-front-emblem" viewBox="0 0 120 120"><polygon fill="var(--coral)" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" points="68,14 26,66 56,66 48,106 94,52 64,52"/></svg>`,
-  `<svg class="s12-front-emblem" viewBox="0 0 120 120"><path fill="var(--blue)" stroke="var(--ink)" stroke-width="7" d="M16 60 Q60 20 104 60 Q60 100 16 60 Z"/><circle cx="60" cy="60" r="16" fill="var(--paper)" stroke="var(--ink)" stroke-width="6"/></svg>`
-];
-const s12CardEls = (DATA.beats[11].juara || []).map((item, idx) => {
-  const wrap = document.createElement('div'); wrap.className = 's12-card-wrap';
-  const inner = document.createElement('div'); inner.className = 's12-card-inner';
-  inner.innerHTML = `
-    <div class="s12-card-face s12-card-front">${s12Emblems[idx % s12Emblems.length]}<div class="s12-front-val">${item.nilai}</div></div>
-    <div class="s12-card-face s12-card-back"><div class="s12-back-pill">${item.nilai}</div><div class="s12-back-name">${item.nama}</div></div>
-  `;
-  wrap.appendChild(inner); $('#s12-cards').appendChild(wrap);
-  return inner;
+// Fakta 4: "noted, pak." huruf per huruf + cincin echo di titik akhir
+const s11NotedStr = s11Items[3].nilai;
+const s11CharEls = Array.from(s11NotedStr).map((ch, idx) => {
+  const sp = document.createElement('span');
+  sp.className = 's11-char' + (ch === ' ' ? ' is-space' : '');
+  if (idx === s11NotedStr.length - 1 && ch === '.') {
+    sp.classList.add('s11-period-wrap');
+    sp.innerHTML = `.<span id="s11-period-echo"></span>`;
+  } else {
+    sp.textContent = ch === ' ' ? '\u00A0' : ch;
+  }
+  $('#s11-noted').appendChild(sp);
+  return sp;
 });
 
-// Scene 13 (Closing + Marquee Rekap dari DATA)
-mountAssetImg($('#s13-logo'), DATA.assets.logo, 'Logo ACI');
+// Scene 12 (Closing + Marquee Rekap dari DATA)
+mountAssetImg($('#s12-logo'), DATA.assets.logo, 'Logo ACI');
 const recapStr = `${DATA.totalKaryawan} ORANG • ${DATA.beats[2].nilai} WAJAH BARU • ${s11MeetBookCount} BOOKING • ${(s11GalonParts[1] || '').trim().toUpperCase()} • ${DATA.beats[8].nilai} JUMAT • `;
-$('#s13-marquee-track').textContent = Array(6).fill(recapStr).join('');
-$('#s13-hero').textContent = 'Terima kasih, 2026.';
-$('#s13-sub').textContent = 'Satu tim, babak baru — 2027';
+$('#s12-marquee-track').textContent = Array(6).fill(recapStr).join('');
+$('#s12-hero').textContent = 'Terima kasih, 2026.';
+$('#s12-sub').textContent = 'Satu tim, babak baru — 2027';
 
 const doodlePaths = Array.from(document.querySelectorAll('.doodle-path')).map(p => {
   const len = Math.ceil(p.getTotalLength ? p.getTotalLength() : 500) + 4;
@@ -1667,9 +1777,9 @@ function doodleById(sel) {
 }
 
 /* ============================================================================
-   5. MASTER TIMELINE 13 SCENE + 3D ELEMEN + 12 TRANSISI
+   5. MASTER TIMELINE 12 SCENE + 3D ELEMEN + 11 TRANSISI
    ============================================================================ */
-const sceneEls = Array.from({ length: 13 }, (_, i) => $(`#sc${i + 1}`));
+const sceneEls = Array.from({ length: 12 }, (_, i) => $(`#sc${i + 1}`));
 const snapRanges = BEATS.snap_scene.map(s => s.snap_downbeat);
 
 // Window overlap untuk transisi multi-scene (Sticker Peel & Parallax Push)
@@ -1802,7 +1912,7 @@ function buildTimeline() {
   tl.set(doodlePaths.map(d => d.el), { strokeDashoffset: i => doodlePaths[i].len }, 0);
 
   // Parallax drift halus (far 0.4x & mid 1.0x; drift lapisan dekat dimatikan saat hold untuk menjaga 60fps)
-  for (let i = 0; i < 13; i++) {
+  for (let i = 0; i < 12; i++) {
     const startT = snapRanges[i][0] + 0.6;
     const endT = snapRanges[i][1] - 0.6;
     if (i !== 1 && endT > startT + 1) {
@@ -2166,145 +2276,156 @@ function buildTimeline() {
   withWC(tl, '#s9-hero-num', s(9) - 0.51, 0.51);
   tl.to('#s9-hero-num', { transformPerspective: 900, z: 950, scale: 9, duration: 0.51, ease: 'power2.in' }, s(9) - 0.51);
 
-  /* --- BEAT 10: ACARA INTERNAL (91.069 -> 101.053) — TIKET DISOBEK BERTUMPUK --- */
+  /* --- BEAT 10: ACARA INTERNAL (91.069 -> 101.053) — PEMBUKA + 3 PANGGUNG TERPISAH --- */
   const s10 = s(9);
   tl.set('#sc10 .layer-mid', { scale: 1 }, s10);
-  tl.set('#s10-setup', { yPercent: 110 }, s10);
-  tl.set(['#s10-hero', '#s10-photo'], { visibility: 'hidden' }, s10);
-  s10CardEls.forEach(c => tl.set(c, { visibility: 'hidden' }, s10));
-  tl.set('#s10-photo', { visibility: 'visible', scale: 1.08, rotation: 0 }, s10);
-  tl.to('#s10-photo', { scale: 1, duration: 9.4, ease: 'none' }, s10);
-  tl.to('#s10-setup', { yPercent: 0, duration: 0.4, ease: 'power4.out' }, s10 + 0.1);
-  tl.set('#s10-hero', { visibility: 'visible' }, s10 + 0.2);
-  tl.fromTo('#s10-hero', { scale: 1.6 }, { scale: 1, duration: 0.4, ease: 'back.out(1.6)', immediateRender: false }, s10 + 0.2);
-  tl.to('#sc10 .layer-mid', { scale: 1.04, duration: 3.0, ease: 'power1.out' }, s10 + 0.9);
-  const s10Rots = [-4.5, 2, -2];
-  s10CardEls.forEach((c, i) => {
-    const bt = s10 + 1.0 + i * 0.55;
-    tl.set(c, { visibility: 'visible' }, bt);
-    tl.fromTo(c,
-      { transformPerspective: 900, x: -320, y: 120, rotationY: -22, scale: 1.15, rotation: s10Rots[i % 3] - 12 },
-      { transformPerspective: 900, x: 0, y: 0, rotationY: 0, scale: 1, rotation: s10Rots[i % 3], duration: 0.42, ease: 'back.out(1.8)', immediateRender: false },
-      bt
-    );
-    tl.to(c, { rotation: s10Rots[i % 3] + (i % 2 === 0 ? 1.5 : -1.5), duration: 2.2, repeat: 2, yoyo: true, ease: 'sine.inOut' }, bt + 0.6);
+  tl.set(['#s10-intro', '#s10-ev1', '#s10-ev2', '#s10-ev3'], { display: 'none' }, s10);
+  tl.set(['#s10-ev1-hero', '#s10-ev2-hero', '#s10-ev3-hero', '#s10-photo'], { visibility: 'hidden' }, s10);
+
+  // 0) Pembuka 1 detik (s10 -> s10 + 1.05)
+  tl.set('#s10-intro', { display: 'flex' }, s10);
+  tl.fromTo('#s10-intro-num', { scale: 2.2 }, { scale: 1, duration: 0.36, ease: 'back.out(1.8)', immediateRender: false }, s10 + 0.04);
+  tl.fromTo('#s10-intro-txt', { y: 40, scale: 1.15 }, { y: 0, scale: 1, duration: 0.34, ease: 'power4.out', immediateRender: false }, s10 + 0.14);
+  tl.set('#s10-intro', { display: 'none' }, s10 + 1.05);
+
+  // 1) CNY (Chinese New Year) — bg coral, lampion goyang + angpao jatuh (s10 + 1.05 -> s10 + 4.00)
+  const ev1At = s10 + 1.05;
+  tl.set('#s10-ev1', { display: 'flex' }, ev1At);
+  tl.set('#s10-ev1-hero', { visibility: 'visible' }, ev1At + 0.07);
+  tl.fromTo('#s10-ev1-hero', { scale: 1.9 }, { scale: 1, duration: 0.40, ease: 'back.out(1.6)', immediateRender: false }, ev1At + 0.07);
+  ['#s10-lantern-1', '#s10-lantern-2', '#s10-lantern-3'].forEach((sel, i) => {
+    tl.fromTo(sel, { rotation: i % 2 === 0 ? -7 : 7 }, { rotation: i % 2 === 0 ? 7 : -7, duration: 1.35, repeat: 1, yoyo: true, ease: 'sine.inOut', immediateRender: false }, ev1At);
   });
+  s10AngpaoEls.forEach((el, i) => {
+    tl.fromTo(el, { y: -180, rotation: -12 + i * 6 }, { y: 680, rotation: 12 - i * 5, duration: 2.9, ease: 'none', immediateRender: false }, ev1At + i * 0.12);
+  });
+  tl.set('#s10-ev1', { display: 'none' }, s10 + 4.00);
+
+  // 2) Halal bi Halal — bg green, ketupat + jabat tangan draw-on + bintang geometris (s10 + 4.00 -> s10 + 7.00)
+  const ev2At = s10 + 4.00;
+  tl.set('#s10-ev2', { display: 'flex' }, ev2At);
+  tl.set('#s10-ev2-hero', { visibility: 'visible' }, ev2At + 0.08);
+  tl.fromTo('#s10-ev2-hero', { scale: 1.9 }, { scale: 1, duration: 0.40, ease: 'back.out(1.6)', immediateRender: false }, ev2At + 0.08);
+  ['#s10-ketupat-1', '#s10-ketupat-2'].forEach((sel, i) => {
+    tl.fromTo(sel, { rotation: i === 0 ? -6 : 6 }, { rotation: i === 0 ? 6 : -6, duration: 1.4, repeat: 1, yoyo: true, ease: 'sine.inOut', immediateRender: false }, ev2At);
+  });
+  drawDoodle(tl, '#s10-handshake', ev2At + 0.22, 0.72);
+  tl.set('#s10-ev2', { display: 'none' }, s10 + 7.00);
+
+  // 3) ACI Family Festival — foto full-bleed + bunting + panel ink (s10 + 7.00 -> 101.053)
+  const ev3At = s10 + 7.00;
+  tl.set('#s10-ev3', { display: 'flex' }, ev3At);
+  tl.set('#s10-photo', { visibility: 'visible', scale: 1.07, rotation: 0 }, ev3At);
+  tl.to('#s10-photo', { scale: 1.0, duration: 2.9, ease: 'none' }, ev3At);
+  tl.fromTo('#s10-bunting', { rotation: -1.4 }, { rotation: 1.4, duration: 1.4, repeat: 1, yoyo: true, ease: 'sine.inOut', immediateRender: false }, ev3At);
+  tl.set('#s10-ev3-hero', { visibility: 'visible' }, ev3At + 0.08);
+  tl.fromTo('#s10-ev3-hero', { scale: 1.7 }, { scale: 1, duration: 0.40, ease: 'back.out(1.6)', immediateRender: false }, ev3At + 0.08);
 
   // TRANSISI C #2: 3D Flip Cut (Beat 10 -> Beat 11 di 101.053)
   flipCut3D(tl, s(10));
 
-  /* --- BEAT 11: THINGS YOU DIDN'T KNOW (101.053 -> 109.064) — PIKTOGRAM ISI + BAR RACE + JAM --- */
+  /* --- BEAT 11: THINGS YOU DIDN'T KNOW (101.053 -> 117.075, 16 DETIK = 4 x 4 DETIK) --- */
   const s11 = s(10);
   tl.set('#sc11 .layer-mid', { scale: 1 }, s11);
-  tl.set('#s11-setup', { yPercent: 110 }, s11);
-  tl.set(['#s11-f1', '#s11-f1-conv', '#s11-f2', '#s11-f2-conv', '#s11-f3', '#s11-f3-conv', '#s11-marathon-sticker', '#s11-kinetic', '#s11-noted', '#s11-chat-icon'], { visibility: 'hidden' }, s11);
-  tl.set('#s11-water-rect', { attr: { y: 466, height: 0 } }, s11);
+  tl.set(['#s11-st1', '#s11-st2', '#s11-st3', '#s11-st4'], { display: 'none' }, s11);
+  tl.set(['#s11-f1-conv', '#s11-galon-mini', '#s11-f2-conv', '#s11-f3-conv', '#s11-marathon-sticker', '#s11-chat-icon', '#s11-period-echo'], { visibility: 'hidden' }, s11);
+  tl.set('#s11-water-rect', { attr: { y: 556, height: 0 } }, s11);
   tl.set('#s11-noted', { z: 0, scale: 1 }, s11);
-  s11CupBodies.forEach(b => tl.set(b, { fill: 'color-mix(in srgb, var(--ink) 20%, transparent)' }, s11));
-  s11RoomEls.forEach(r => { tl.set(r.bar, { scaleX: 0 }, s11); r.num.textContent = '0'; });
+  s11CupEls.forEach(c => tl.set(c, { y: -640, scale: 1.3, rotation: 0 }, s11));
+  s11RoomEls.forEach(r => { tl.set(r.bar, { scaleX: 0 }, s11); tl.set(r.door, { visibility: 'hidden' }, s11); r.num.textContent = '0'; });
+  s11CharEls.forEach(ch => tl.set(ch, { visibility: 'hidden', scale: 1, y: 0, rotation: 0 }, s11));
   tl.set(['#s11-min-hand', '#s11-hour-hand'], { rotation: 0, svgOrigin: '120 120' }, s11);
-  tl.to('#s11-setup', { yPercent: 0, duration: 0.3, ease: 'power4.out' }, s11 + 0.02);
 
-  // Sub-beat 1: Galon Air terisi naik sampai 593 + gelembung + konversi 0.4s setelah penuh (s11 -> s11+1.95)
-  const f1At = s11 + 0.05;
+  // PANGGUNG 1: GALON (s11 + 0.00 -> s11 + 4.00, bg --blue, jeda baca 1.95s)
+  const p1 = s11;
   const f1Obj = { v: 0 };
   $('#s11-f1-main').textContent = '0';
-  tl.set('#s11-f1', { visibility: 'visible' }, f1At);
-  tl.to('#s11-water-rect', { attr: { y: 96, height: 370 }, duration: 1.0, ease: 'none' }, f1At + 0.05);
-  tl.to(f1Obj, { v: s11GalonNum, duration: 1.0, ease: 'none', onUpdate() { $('#s11-f1-main').textContent = String(Math.round(f1Obj.v)); } }, f1At + 0.05);
-  tl.to('#sc11 .layer-mid', { scale: 1.04, duration: 1.0, ease: 'power1.out' }, f1At + 0.05);
+  tl.set('#s11-st1', { display: 'flex' }, p1);
+  tl.to('#s11-water-rect', { attr: { y: 120, height: 436 }, duration: 1.2, ease: 'none' }, p1 + 0.15);
+  tl.to(f1Obj, { v: s11GalonNum, duration: 1.2, ease: 'none', onUpdate() { $('#s11-f1-main').textContent = String(Math.round(f1Obj.v)); } }, p1 + 0.15);
+  tl.to('#s11-st1', { scale: 1.035, duration: 1.4, ease: 'power1.out' }, p1 + 0.15);
   document.querySelectorAll('#s11-bubbles circle').forEach((b, idx) => {
-    tl.fromTo(b, { y: 40 }, { y: -220, duration: 1.6, ease: 'none' }, f1At + idx * 0.08);
+    tl.fromTo(b, { y: 40 }, { y: -320, duration: 1.9, repeat: 1, ease: 'none', immediateRender: false }, p1 + idx * 0.12);
   });
-  // 0.4s setelah angka 593 mendarat (1.05 + 0.4 = 1.45)
-  tl.set('#s11-f1-conv', { visibility: 'visible' }, f1At + 1.45);
-  tl.fromTo('#s11-f1-conv', { scale: 1.2, y: 18 }, { scale: 1, y: 0, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, f1At + 1.45);
-  tl.set(['#s11-f1', '#s11-f1-conv'], { visibility: 'hidden' }, s11 + 1.95);
+  tl.set('#s11-f1-conv', { visibility: 'visible' }, p1 + 1.45);
+  tl.fromTo('#s11-f1-conv', { scale: 1.45, y: 20 }, { scale: 1, y: 0, duration: 0.30, ease: 'back.out(2)', immediateRender: false }, p1 + 1.45);
+  tl.set('#s11-galon-mini', { visibility: 'visible' }, p1 + 1.68);
+  tl.fromTo('#s11-galon-mini', { transformPerspective: 900, rotationY: -36, scale: 1.6, rotation: -18 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: -8, duration: 0.35, ease: 'back.out(2.2)', immediateRender: false }, p1 + 1.68);
+  tl.set(['#s11-st1', '#s11-f1-conv', '#s11-galon-mini'], { display: 'none' }, p1 + 4.00);
 
-  // Sub-beat 2: Kopi — grid 23 cangkir + uap + konversi (s11+1.95 -> s11+3.65)
-  const f2At = s11 + 1.95;
-  tl.set('#sc11 .layer-mid', { scale: 1 }, f2At);
-  tl.set('#s11-f2', { visibility: 'visible' }, f2At);
-  tl.to('#sc11 .layer-mid', { scale: 1.04, duration: 0.9, ease: 'power1.out' }, f2At);
-  s11CupBodies.forEach((b, idx) => {
-    tl.set(b, { fill: idx % 3 === 0 ? 'var(--yellow)' : 'var(--coral)' }, f2At + 0.05 + idx * 0.035);
+  // PANGGUNG 2: KOPI (s11 + 4.00 -> s11 + 8.00, bg --ink, 23 cangkir jatuh dari atas, jeda baca 1.9s)
+  const p2 = s11 + 4.00;
+  tl.set('#s11-st2', { display: 'flex', scale: 1 }, p2);
+  tl.to('#s11-st2', { scale: 1.035, duration: 1.8, ease: 'power1.out' }, p2 + 0.1);
+  s11CupEls.forEach((c, idx) => {
+    const bt = +(p2 + 0.08 + idx * 0.05).toFixed(3);
+    const startRot = idx % 2 === 0 ? -14 : 14;
+    tl.fromTo(c, { y: -640, scale: 1.32, rotation: startRot }, { y: 0, scale: 1, rotation: 0, duration: 0.30, ease: 'back.out(1.6)', immediateRender: false }, bt);
   });
   document.querySelectorAll('.s11-steam-p').forEach((sp, idx) => {
-    tl.fromTo(sp, { y: 12, opacity: 0.9 }, { y: -14, opacity: 0.4, duration: 0.7, repeat: 1, yoyo: true, ease: 'sine.inOut' }, f2At + idx * 0.1);
+    tl.fromTo(sp, { y: 14, opacity: 0.95 }, { y: -18, opacity: 0.35, duration: 0.85, repeat: 3, yoyo: true, ease: 'sine.inOut', immediateRender: false }, p2 + 0.4 + idx * 0.12);
   });
-  tl.set('#s11-f2-conv', { visibility: 'visible' }, f2At + 1.0);
-  tl.fromTo('#s11-f2-conv', { scale: 1.2 }, { scale: 1, duration: 0.24, ease: 'back.out(2)', immediateRender: false }, f2At + 1.0);
-  tl.set(['#s11-f2', '#s11-f2-conv'], { visibility: 'hidden' }, s11 + 3.65);
+  tl.fromTo('#s11-f2-main', { scale: 1.7 }, { scale: 1, duration: 0.35, ease: 'back.out(1.8)', immediateRender: false }, p2 + 1.30);
+  tl.set('#s11-f2-conv', { visibility: 'visible' }, p2 + 1.75);
+  tl.fromTo('#s11-f2-conv', { scale: 1.35 }, { scale: 1, duration: 0.28, ease: 'back.out(2)', immediateRender: false }, p2 + 1.75);
+  tl.set(['#s11-st2', '#s11-f2-conv'], { display: 'none' }, p2 + 4.00);
 
-  // Sub-beat 3: Meeting Room Bar Race + Jam Berputar + Konversi DATA (s11+3.65 -> s11+6.55)
-  const f3At = s11 + 3.65;
+  // PANGGUNG 3: MEETING ROOM (s11 + 8.00 -> s11 + 12.00, 4 detik penuh, bg --green, jeda baca 1.7s)
+  const p3 = s11 + 8.00;
   $('#s11-jam-num').textContent = '0';
-  tl.set('#sc11 .layer-mid', { scale: 1 }, f3At);
-  tl.set('#s11-f3', { visibility: 'visible' }, f3At);
-  tl.to('#sc11 .layer-mid', { scale: 1.04, duration: 1.4, ease: 'power1.out' }, f3At + 0.05);
+  tl.set('#s11-st3', { display: 'flex', scale: 1 }, p3);
+  tl.to('#s11-st3', { scale: 1.035, duration: 1.8, ease: 'power1.out' }, p3 + 0.1);
   s11RoomEls.forEach((r, idx) => {
-    const bt = f3At + 0.05 + idx * 0.10;
+    const bt = p3 + 0.12 + idx * 0.14;
     const ro = { v: 0 };
-    tl.to(r.bar, { scaleX: 1, duration: 0.65, ease: 'power3.out' }, bt);
-    tl.to(ro, { v: r.booking, duration: 0.65, ease: 'power3.out', onUpdate() { r.num.textContent = String(Math.round(ro.v)); } }, bt);
+    tl.to(r.bar, { scaleX: 1, duration: 0.75, ease: 'power3.out' }, bt);
+    tl.to(ro, { v: r.booking, duration: 0.75, ease: 'power3.out', onUpdate() { r.num.textContent = String(Math.round(ro.v)); } }, bt);
+    tl.set(r.door, { visibility: 'visible' }, bt + 0.55);
+    tl.fromTo(r.door, { scale: 1.4, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, bt + 0.55);
   });
   const jamObj = { v: 0 };
-  tl.to(jamObj, { v: s11JamTarget, duration: 1.2, ease: 'power3.out', onUpdate() { $('#s11-jam-num').textContent = Math.round(jamObj.v).toLocaleString('id-ID'); } }, f3At + 0.20);
-  tl.to('#s11-min-hand', { rotation: 1440, duration: 1.2, ease: 'power2.out' }, f3At + 0.20);
-  tl.to('#s11-hour-hand', { rotation: 180, duration: 1.2, ease: 'power2.out' }, f3At + 0.20);
-  tl.to('#s11-min-hand', { rotation: 1560, duration: 1.3, ease: 'none' }, f3At + 1.40);
-  tl.set('#s11-marathon-sticker', { visibility: 'visible' }, f3At + 1.15);
-  tl.fromTo('#s11-marathon-sticker', { scale: 1.5, rotation: -10 }, { scale: 1, rotation: -3, duration: 0.28, ease: 'back.out(2.2)', immediateRender: false }, f3At + 1.15);
-  // 0.4s setelah angka 2.003 mendarat (1.40 + 0.40 = 1.80)
-  tl.set('#s11-f3-conv', { visibility: 'visible' }, f3At + 1.80);
-  tl.fromTo('#s11-f3-conv', { scale: 1.15, y: 16 }, { scale: 1, y: 0, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, f3At + 1.80);
-  tl.set(['#s11-f3', '#s11-f3-conv', '#s11-marathon-sticker'], { visibility: 'hidden' }, s11 + 6.55);
+  tl.to(jamObj, { v: s11JamTarget, duration: 1.4, ease: 'power3.out', onUpdate() { $('#s11-jam-num').textContent = Math.round(jamObj.v).toLocaleString('id-ID'); } }, p3 + 0.20);
+  tl.to('#s11-min-hand', { rotation: 1440, duration: 1.4, ease: 'power2.out' }, p3 + 0.20);
+  tl.to('#s11-hour-hand', { rotation: 210, duration: 1.4, ease: 'power2.out' }, p3 + 0.20);
+  tl.to('#s11-min-hand', { rotation: 1620, duration: 2.3, ease: 'none' }, p3 + 1.65);
+  tl.set('#s11-marathon-sticker', { visibility: 'visible' }, p3 + 1.35);
+  tl.fromTo('#s11-marathon-sticker', { scale: 1.5, rotation: -10 }, { scale: 1, rotation: -2.5, duration: 0.28, ease: 'back.out(2.2)', immediateRender: false }, p3 + 1.35);
+  tl.set('#s11-f3-conv', { visibility: 'visible' }, p3 + 1.95);
+  tl.fromTo('#s11-f3-conv', { scale: 1.15, y: 16 }, { scale: 1, y: 0, duration: 0.28, ease: 'back.out(2)', immediateRender: false }, p3 + 1.95);
+  tl.set(['#s11-st3', '#s11-f3-conv', '#s11-marathon-sticker'], { display: 'none' }, p3 + 4.00);
 
-  // Sub-beat 4: "noted, pak." kinetic typography penutup scene 11 (s11+6.55 -> 109.064)
-  const f4At = s11 + 6.55;
-  tl.set('#sc11 .layer-mid', { scale: 1 }, f4At);
-  tl.set(['#s11-kinetic', '#s11-noted'], { visibility: 'visible' }, f4At);
-  tl.fromTo('#s11-noted', { scale: 2.3, rotation: -6 }, { scale: 1, rotation: -2, duration: 0.38, ease: 'back.out(1.7)', immediateRender: false }, f4At);
-  tl.set('#s11-chat-icon', { visibility: 'visible' }, f4At + 0.15);
-  tl.fromTo('#s11-chat-icon', { transformPerspective: 900, rotationY: -38, scale: 1.6, rotation: 16 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: 8, duration: 0.36, ease: 'back.out(2.2)', immediateRender: false }, f4At + 0.15);
+  // PANGGUNG 4: "noted, pak." (s11 + 12.00 -> 117.075, bg --coral, huruf per huruf + FREEZE 2+ detik)
+  const p4 = s11 + 12.00;
+  tl.set('#s11-st4', { display: 'flex' }, p4);
+  s11CharEls.forEach((ch, idx) => {
+    const ct = +(p4 + 0.08 + idx * 0.06).toFixed(3);
+    const rot = idx % 2 === 0 ? -10 : 10;
+    tl.set(ch, { visibility: 'visible' }, ct);
+    tl.fromTo(ch, { scale: 2.4, y: -80, rotation: rot }, { scale: 1, y: 0, rotation: 0, duration: 0.28, ease: 'back.out(1.8)', immediateRender: false }, ct);
+  });
+  tl.set('#s11-chat-icon', { visibility: 'visible' }, p4 + 0.22);
+  tl.fromTo('#s11-chat-icon', { transformPerspective: 900, rotationY: -38, scale: 1.6, rotation: 16 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: 8, duration: 0.36, ease: 'back.out(2.2)', immediateRender: false }, p4 + 0.22);
+  const echoAt = p4 + 0.74;
+  tl.set('#s11-period-echo', { visibility: 'visible' }, echoAt);
+  tl.fromTo('#s11-period-echo', { scale: 0.3, opacity: 1 }, { scale: 3.8, opacity: 0, duration: 0.64, ease: 'power2.out', immediateRender: false }, echoAt);
+  tl.set('#s11-period-echo', { visibility: 'hidden' }, echoAt + 0.66);
+  // FREEZE 2+ detik penuh (114.43 -> 116.565) sebelum Zoom-Through
 
-  // TRANSISI B #2: Zoom-Through "noted, pak." (Beat 11 -> Beat 12 di 109.064)
+  // TRANSISI B #2: Zoom-Through "noted, pak." (Beat 11 -> Beat 12 Closing di 117.075)
   withWC(tl, '#s11-noted', s(11) - 0.51, 0.51);
   tl.to('#s11-noted', { transformPerspective: 900, z: 900, scale: 8, duration: 0.51, ease: 'power2.in' }, s(11) - 0.51);
 
-  /* --- BEAT 12: JUARA CORE VALUES (109.064 -> 119.072) — KARTU FLIP 3D, TANPA ANGKA --- */
+  /* --- BEAT 12: CLOSING (117.075 -> 127.06) — MARQUEE REKAP + PENUTUP --- */
   const s12 = s(11);
-  tl.set('#sc12 .layer-mid', { scale: 1 }, s12);
-  tl.set('#s12-setup', { yPercent: 110 }, s12);
-  tl.set('#s12-hero', { visibility: 'hidden' }, s12);
-  s12CardEls.forEach(c => tl.set(c, { visibility: 'hidden', rotationY: 0, scale: 0.85 }, s12));
-  tl.to('#s12-setup', { yPercent: 0, duration: 0.35, ease: 'power4.out' }, s12 + 0.08);
-  tl.set('#s12-hero', { visibility: 'visible' }, s12 + 0.12);
-  tl.fromTo('#s12-hero', { scale: 1.7 }, { scale: 1, duration: 0.38, ease: 'back.out(1.6)', immediateRender: false }, s12 + 0.12);
-  tl.to('#sc12 .layer-mid', { scale: 1.04, duration: 5.5, ease: 'power1.out' }, s12 + 0.5);
-  s12CardEls.forEach((c, idx) => {
-    const enterAt = s12 + 0.5 + idx * 0.14;
-    const flipAt = s12 + 1.8 + idx * 0.85;
-    tl.set(c, { visibility: 'visible' }, enterAt);
-    tl.to(c, { scale: 1, duration: 0.32, ease: 'back.out(2)' }, enterAt);
-    tl.to(c, { rotationY: 180, duration: 0.65, ease: 'power3.inOut' }, flipAt);
-    tl.to(c, { rotationY: 184, duration: 1.2, repeat: 2, yoyo: true, ease: 'sine.inOut' }, flipAt + 0.8);
-  });
-
-  // TRANSISI C #3: 3D Flip Cut (Beat 12 -> Beat 13 Closing di 119.072)
-  flipCut3D(tl, s(12));
-
-  /* --- BEAT 13: CLOSING (119.072 -> 127.06) — MARQUEE REKAP + PENUTUP --- */
-  const s13 = s(12);
-  tl.set(['#s13-logo', '#s13-marquee', '#s13-hero', '#s13-sub'], { visibility: 'hidden' }, s13);
-  tl.set('#s13-marquee-track', { x: 0 }, s13);
-  tl.set('#s13-logo', { visibility: 'visible' }, s13);
-  tl.fromTo('#s13-logo', { transformPerspective: 900, rotationY: -38, scale: 1.5, rotation: -8 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: -2, duration: 0.38, ease: 'back.out(2)', immediateRender: false }, s13);
-  tl.set('#s13-marquee', { visibility: 'visible' }, s13 + 0.25);
-  tl.to('#s13-marquee-track', { x: -1800, duration: DURATION - s13 - 0.25, ease: 'none' }, s13 + 0.25);
-  tl.set('#s13-hero', { visibility: 'visible' }, s13 + 0.5);
-  tl.fromTo('#s13-hero', { scale: 1.8 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, s13 + 0.5);
-  tl.set('#s13-sub', { visibility: 'visible' }, s13 + 1.6);
+  tl.set(['#s12-logo', '#s12-marquee', '#s12-hero', '#s12-sub'], { visibility: 'hidden' }, s12);
+  tl.set('#s12-marquee-track', { x: 0 }, s12);
+  tl.set('#s12-logo', { visibility: 'visible' }, s12);
+  tl.fromTo('#s12-logo', { transformPerspective: 900, rotationY: -38, scale: 1.5, rotation: -8 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: -2, duration: 0.38, ease: 'back.out(2)', immediateRender: false }, s12);
+  tl.set('#s12-marquee', { visibility: 'visible' }, s12 + 0.25);
+  tl.to('#s12-marquee-track', { x: -1800, duration: DURATION - s12 - 0.25, ease: 'none' }, s12 + 0.25);
+  tl.set('#s12-hero', { visibility: 'visible' }, s12 + 0.5);
+  tl.fromTo('#s12-hero', { scale: 1.8 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, s12 + 0.5);
+  tl.set('#s12-sub', { visibility: 'visible' }, s12 + 1.6);
   tl.to({}, { duration: 0.01 }, DURATION - 0.01);
 
   tl.eventCallback('onUpdate', () => renderAmbient(tl.time()));

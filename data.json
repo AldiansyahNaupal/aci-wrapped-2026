@@ -1,5 +1,5 @@
 {
-  "_peringatan": "CAMPURAN: field berstatus ASLI sudah data beneran dari user (2 Des 2026); field DUMMY masih contoh untuk test; field SEMENTARA contoh belum final. SEBELUM TAYANG: semua status harus ASLI.",
+  "_peringatan": "CAMPURAN: field ASLI = data beneran user; DUMMY = contoh test; SEMENTARA = contoh belum final. Scene 'Juara Core Values' DIBATALKAN user 2 Des 2026 — Collaboration/Genuine/Resilient/Agile/Vision adalah NAMA RUANG MEETING ACI, bukan penghargaan; nama orang per ruangan TIDAK ditampilkan.",
   "project": {
     "judul": "ACI Wrapped 2026",
     "scope": "ACI saja (satu entitas) — DIPUTUSKAN user 1 Des 2026",
@@ -153,9 +153,9 @@
     {
       "beat": 11,
       "segmen": "Things You Didn't Know",
-      "durasi_detik": 8,
+      "durasi_detik": 16,
       "headline": "THINGS YOU DIDN'T KNOW",
-      "visual": "4 fakta kilat berurutan, frasa jadi kata kinetik raksasa penutup scene",
+      "visual": "4 fakta = 4 panggung mini full-screen berurutan (warna bg berganti tiap fakta), piktogram raksasa, tiap fakta 4 detik dengan jeda baca >= 1.6 detik setelah angka mendarat",
       "field_id": "FN-01..FN-03",
       "items": [
         {
@@ -213,41 +213,10 @@
           "_status": "ASLI"
         }
       ],
-      "_status": "MENGGANTIKAN scene Kopi vs Teh — keputusan user 2 Des 2026"
+      "_status": "DIPERPANJANG 2 Des 2026: 8 -> 16 detik (keluhan user: terlalu cepat, audiens tidak sempat membaca; visual harus lebih heboh)"
     },
     {
       "beat": 12,
-      "segmen": "Juara Core Values",
-      "durasi_detik": 10,
-      "headline": "WAJAH-WAJAH NILAI KITA",
-      "juara": [
-        {
-          "nilai": "Collaboration",
-          "nama": "Matthew"
-        },
-        {
-          "nilai": "Genuine",
-          "nama": "Sean"
-        },
-        {
-          "nilai": "Resilient",
-          "nama": "Fadhil"
-        },
-        {
-          "nilai": "Agile",
-          "nama": "Naupal"
-        },
-        {
-          "nilai": "Vision",
-          "nama": "Marco"
-        }
-      ],
-      "visual": "5 kartu nilai + nama, masuk berurutan gaya ranked list Scene 7",
-      "_status": "ASLI (nama) — angka internal user TIDAK ditampilkan, nama saja. Keputusan user 2 Des 2026",
-      "_catatan": "Ejaan resmi: Resilient (bukan Resilliant), PenMark pakai M besar"
-    },
-    {
-      "beat": 13,
       "segmen": "Closing",
       "durasi_detik": 10,
       "headline": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027",
