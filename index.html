@@ -327,10 +327,10 @@ html, body {
   display: flex; align-items: center; gap: 16px;
 }
 .s5-odo-drum {
-  width: 112px; height: 136px; overflow: hidden;
+  width: 112px; height: 152px; overflow: hidden;
   background: var(--paper); border: 7px solid var(--yellow); box-shadow: 10px 10px 0 var(--coral);
   display: flex; align-items: center; justify-content: center;
-  font-size: 98px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums;
+  font-size: 90px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums;
 }
 #s5-timeline-svg { position: absolute; left: 96px; top: 345px; width: 920px; height: 90px; overflow: visible; }
 #s5-hero-wrap { position: absolute; left: 96px; top: 440px; padding: 0 54px 20px 0; }
@@ -386,10 +386,10 @@ html, body {
 .s7-row.is-band { background: color-mix(in srgb, var(--ink) 10%, transparent); }
 .s7-chip { width: 96px; height: 96px; flex-shrink: 0; overflow: visible; filter: drop-shadow(10px 10px 0 var(--ink)); visibility: hidden; }
 .s7-text-mask { overflow: hidden; flex: 1; min-width: 0; }
-.s7-row-inner { width: 100%; display: flex; align-items: baseline; }
+.s7-row-inner { width: 100%; display: flex; align-items: center; }
 .s7-num { font-size: 90px; font-weight: 900; line-height: 1; color: var(--paper); font-variant-numeric: tabular-nums; min-width: 138px; flex-shrink: 0; display: inline-block; transform-origin: 0% 60%; }
 .s7-name { font-size: var(--t-list); font-weight: 900; line-height: 1.05; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
-.s7-impact { font-size: var(--t-label); font-weight: 400; line-height: 1.2; color: var(--ink); margin-left: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s7-impact { font-size: var(--t-label); font-weight: 400; line-height: 1.15; color: var(--ink); margin-left: 18px; flex: 1; min-width: 0; white-space: normal; overflow-wrap: break-word; }
 .s7-thumb { margin-left: 20px; align-self: center; width: 160px; height: 96px; border: 5px solid var(--paper); background: var(--ink); overflow: hidden; flex-shrink: 0; visibility: hidden; }
 .s7-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .s7-meter-track { margin-left: auto; align-self: center; width: 150px; height: 20px; background: color-mix(in srgb, var(--ink) 20%, transparent); border: 4px solid var(--ink); overflow: hidden; flex-shrink: 0; }
@@ -421,12 +421,12 @@ html, body {
 .s8-pod-col { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
 #s8-plate-wrap { position: relative; width: 136px; height: 96px; margin-bottom: -8px; visibility: hidden; }
 #s8-plate-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(6px 6px 0 var(--ink)); }
-.s8-pod { width: 100%; background: var(--paper); border: 8px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; transform-origin: 50% 100%; visibility: hidden; }
+.s8-pod { width: 100%; background: var(--paper); border: 8px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; transform-origin: 50% 100%; visibility: hidden; }
 .s8-pod-col:nth-child(2) .s8-pod { background: var(--green); }
-.s8-pod-rank { font-size: 86px; font-weight: 900; color: var(--coral); line-height: 0.9; }
+.s8-pod-rank { font-size: 64px; font-weight: 900; color: var(--coral); line-height: 0.92; }
 .s8-pod-col:nth-child(2) .s8-pod-rank { color: var(--ink); }
-.s8-pod-pct { font-size: 72px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
-.s8-pod-name { font-size: 34px; font-weight: 700; color: var(--ink); }
+.s8-pod-pct { font-size: 56px; font-weight: 900; line-height: 1.0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.s8-pod-name { font-size: 32px; font-weight: 700; line-height: 1.12; color: var(--ink); max-width: 100%; overflow-wrap: break-word; }
 #s8-photo { left: 1180px; top: 240px; width: 640px; height: 640px; }
 
 /* === SCENE 9: JUMAT BUGAR (KALENDER JUMAT + PODIUM TOP 3) === */
@@ -437,18 +437,18 @@ html, body {
 #s9-pill { position: absolute; left: 96px; top: 485px; background: var(--yellow); color: var(--ink); border: 6px solid var(--ink); border-radius: 999px; padding: 14px 36px; font-size: var(--t-label); font-weight: 900; visibility: hidden; }
 #s9-cal { position: absolute; left: 96px; top: 600px; width: 760px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px; }
 .s9-dot { height: 54px; background: var(--ink); border: 4px solid var(--ink); visibility: hidden; }
-#s9-top3 { position: absolute; left: 96px; top: 585px; width: 800px; display: flex; flex-direction: column; gap: 14px; visibility: hidden; }
+#s9-top3 { position: absolute; left: 96px; top: 570px; width: 800px; display: flex; flex-direction: column; gap: 12px; visibility: hidden; }
 #s9-top3-title { font-size: 30px; font-weight: 900; color: var(--yellow); letter-spacing: 0.02em; }
-#s9-top3-list { width: 100%; height: 290px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; }
+#s9-top3-list { width: 100%; height: 315px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; }
 .s9-pod-step {
   background: var(--paper); border: 6px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
-  padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between;
   transform-origin: 50% 100%; visibility: hidden;
 }
 .s9-pod-step.is-first { background: var(--yellow); }
-.s9-top-rank { font-size: 46px; font-weight: 900; color: var(--coral); font-variant-numeric: tabular-nums; line-height: 0.95; }
+.s9-top-rank { font-size: 40px; font-weight: 900; color: var(--coral); font-variant-numeric: tabular-nums; line-height: 0.95; }
 .s9-pod-step.is-first .s9-top-rank { color: var(--ink); }
-.s9-top-name { font-size: 28px; font-weight: 900; color: var(--ink); line-height: 1.15; }
+.s9-top-name { font-size: 26px; font-weight: 900; color: var(--ink); line-height: 1.14; max-width: 100%; overflow-wrap: break-word; }
 #s9-photo-1 { left: 960px; top: 120px; width: 420px; height: 420px; }
 #s9-photo-2 { left: 1420px; top: 120px; width: 400px; height: 420px; }
 #s9-photo-3 { left: 960px; top: 580px; width: 860px; height: 400px; }
@@ -490,10 +490,16 @@ html, body {
   padding: 10px 32px; font-size: 34px; font-weight: 900; letter-spacing: 0.04em;
 }
 .s10-ev-hero {
-  font-size: 132px; font-weight: 900; line-height: 0.96; color: var(--ink);
-  text-align: center; max-width: 1480px; letter-spacing: -0.02em;
+  font-size: 132px; font-weight: 900; line-height: 1.04; color: var(--ink);
+  text-align: center; max-width: 1520px; letter-spacing: -0.02em;
 }
 #s10-ev3-hero { color: var(--paper); font-size: 112px; }
+
+/* === LAPISAN PARTIKEL EMOJI SVG (DI BELAKANG TEKS/ANGKA) === */
+.emoji-fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.em-wrap { position: absolute; left: 0; top: 0; will-change: transform, opacity; visibility: hidden; }
+.em-inner { width: 100%; height: 100%; transform-style: preserve-3d; }
+.em-svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(4px 4px 0 var(--ink)); }
 
 /* === SCENE 11: THINGS YOU DIDN'T KNOW (4 PANGGUNG MINI 4 DETIK FULL-SCREEN) === */
 .s11-stage {
@@ -502,6 +508,7 @@ html, body {
   padding: 64px 96px;
 }
 .s11-stage-inner {
+  position: relative; z-index: 3;
   width: 100%; height: 100%;
   display: flex; flex-direction: column; justify-content: space-between;
 }
@@ -561,7 +568,7 @@ html, body {
 #s11-f3-top { display: flex; align-items: center; gap: 44px; width: 100%; }
 #s11-rooms { flex: 1; display: flex; flex-direction: column; gap: 18px; }
 .s11-room-row { display: flex; align-items: center; gap: 18px; }
-.s11-room-lbl { width: 295px; font-size: 40px; font-weight: 900; color: var(--ink); flex-shrink: 0; }
+.s11-room-lbl { width: 295px; max-width: 295px; font-size: 40px; font-weight: 900; line-height: 1.1; color: var(--ink); flex-shrink: 0; overflow-wrap: break-word; }
 .s11-room-track { flex: 1; display: flex; align-items: center; gap: 14px; }
 .s11-room-bar {
   height: 64px; background: var(--paper); border: 6px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
@@ -584,10 +591,10 @@ html, body {
 #s11-jam-num { font-size: 112px; font-weight: 900; line-height: 0.9; color: var(--ink); font-variant-numeric: tabular-nums; }
 #s11-jam-lbl { font-size: 34px; font-weight: 900; color: var(--paper); text-shadow: 3px 3px 0 var(--ink); }
 #s11-f3-conv {
-  align-self: flex-start;
+  align-self: flex-start; max-width: 100%;
   background: var(--yellow); color: var(--ink);
   border: 6px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
-  padding: 14px 32px; font-size: var(--t-label); font-weight: 900;
+  padding: 14px 32px; font-size: var(--t-label); font-weight: 900; line-height: 1.15;
   visibility: hidden;
 }
 
@@ -611,18 +618,18 @@ html, body {
 }
 
 /* === SCENE 12: CLOSING (MARQUEE REKAP + PENUTUP) === */
-#s12-logo { position: absolute; left: 96px; top: 76px; width: 170px; height: 170px; background: var(--paper); border: 8px solid var(--yellow); box-shadow: 14px 14px 0 var(--coral); overflow: hidden; visibility: hidden; }
+#s12-logo { position: absolute; left: 96px; top: 76px; width: 170px; height: 170px; background: var(--paper); border: 8px solid var(--yellow); box-shadow: 14px 14px 0 var(--coral); overflow: hidden; visibility: hidden; z-index: 4; }
 #s12-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.75); display: block; }
 #s12-marquee {
   position: absolute; left: 0; right: 0; top: 295px; height: 84px;
   background: var(--yellow); color: var(--ink);
   border-top: 6px solid var(--paper); border-bottom: 6px solid var(--paper);
-  display: flex; align-items: center; overflow: hidden; visibility: hidden;
+  display: flex; align-items: center; overflow: hidden; visibility: hidden; z-index: 4;
 }
 #s12-marquee-track { white-space: nowrap; font-size: 42px; font-weight: 900; letter-spacing: 0.03em; }
-#s12-hero-wrap { position: absolute; left: 96px; top: 440px; }
+#s12-hero-wrap { position: absolute; left: 96px; top: 440px; z-index: 4; }
 #s12-hero { font-size: 168px; font-weight: 900; line-height: 0.95; color: var(--paper); visibility: hidden; }
-#s12-sub { position: absolute; left: 96px; top: 800px; font-size: 64px; font-weight: 700; color: var(--yellow); visibility: hidden; }
+#s12-sub { position: absolute; left: 96px; top: 800px; font-size: 64px; font-weight: 700; color: var(--yellow); visibility: hidden; z-index: 4; }
 
 /* Wipe Cincin / Hyperloop (Transisi D) */
 #ring-wipe {
@@ -996,6 +1003,7 @@ html, body {
       <div class="layer-mid">
         <!-- Panggung 1: Galon (bg --blue) -->
         <div class="s11-stage" id="s11-st1">
+          <div class="emoji-fx-layer" id="s11-fx-1"></div>
           <div class="s11-stage-inner">
             <div class="s11-tag" id="s11-tag-1"></div>
             <div class="s11-body">
@@ -1037,6 +1045,7 @@ html, body {
 
         <!-- Panggung 2: Kopi (bg --ink, aksen --yellow) -->
         <div class="s11-stage" id="s11-st2">
+          <div class="emoji-fx-layer" id="s11-fx-2"></div>
           <div class="s11-stage-inner">
             <div class="s11-tag" id="s11-tag-2"></div>
             <div class="s11-body">
@@ -1061,6 +1070,7 @@ html, body {
 
         <!-- Panggung 3: Meeting Room (bg --green, 4 detik penuh) -->
         <div class="s11-stage" id="s11-st3">
+          <div class="emoji-fx-layer" id="s11-fx-3"></div>
           <div class="s11-stage-inner">
             <div class="s11-tag" id="s11-tag-3"></div>
             <div id="s11-f3-wrap">
@@ -1083,8 +1093,9 @@ html, body {
           </div>
         </div>
 
-        <!-- Panggung 4: Frasa "noted, pak." (bg --coral, huruf per huruf + freeze 2 detik) -->
+        <!-- Panggung 4: Frasa "noted, pak." (bg --coral, huruf per huruf + FREEZE 2 detik) -->
         <div class="s11-stage" id="s11-st4">
+          <div class="emoji-fx-layer" id="s11-fx-4"></div>
           <div class="s11-stage-inner">
             <div class="s11-tag" id="s11-tag-4"></div>
             <div id="s11-kinetic">
@@ -1107,6 +1118,7 @@ html, body {
     <section class="scene" id="sc12">
       <div class="layer-far"><div class="bg-pattern" id="s12-bg-pattern"></div></div>
       <div class="layer-mid">
+        <div class="emoji-fx-layer" id="s12-fx"></div>
         <div id="s12-logo"></div>
         <div id="s12-marquee"><div id="s12-marquee-track"></div></div>
         <div id="s12-hero-wrap"><div id="s12-hero"></div></div>
@@ -1627,8 +1639,8 @@ const s8PodCols = [1, 0, 2].map((idx) => {
     col.appendChild(pw);
   }
   const el = document.createElement('div'); el.className = 's8-pod';
-  el.style.height = `${Math.max(200, Math.round((m.persen / maxMenuPct) * 430))}px`;
-  el.innerHTML = `<span class="s8-pod-rank">#${idx + 1}</span><span class="s8-pod-pct">${m.persen}%</span><span class="s8-pod-name">${m.nama}</span>`;
+  el.style.height = `${Math.max(255, Math.round((m.persen / maxMenuPct) * 440))}px`;
+  el.innerHTML = `<span class="s8-pod-rank">#${idx + 1}</span><span class="s8-pod-pct">${m.persen}%</span><span class="s8-pod-name" data-fit data-max-lines="2">${m.nama}</span>`;
   col.appendChild(el); $('#s8-podium').appendChild(col);
   return { col, pod: el, pctEl: el.querySelector('.s8-pod-pct'), targetPct: m.persen };
 });
@@ -1647,8 +1659,8 @@ const s9TopNames = DATA.beats[8].top3_peserta_tersering || [];
 const s9PodSteps = [1, 0, 2].map((rankIdx, colIdx) => {
   const step = document.createElement('div');
   step.className = 's9-pod-step' + (rankIdx === 0 ? ' is-first' : '');
-  step.style.height = ['190px', '265px', '145px'][colIdx];
-  step.innerHTML = `<span class="s9-top-rank">#${rankIdx + 1}</span><span class="s9-top-name">${s9TopNames[rankIdx] || ''}</span>`;
+  step.style.height = ['225px', '295px', '195px'][colIdx];
+  step.innerHTML = `<span class="s9-top-rank">#${rankIdx + 1}</span><span class="s9-top-name" data-fit data-max-lines="2">${s9TopNames[rankIdx] || ''}</span>`;
   $('#s9-top3-list').appendChild(step);
   return step;
 });
@@ -1765,6 +1777,156 @@ const recapStr = `${DATA.totalKaryawan} ORANG • ${DATA.beats[2].nilai} WAJAH B
 $('#s12-marquee-track').textContent = Array(6).fill(recapStr).join('');
 $('#s12-hero').textContent = 'Terima kasih, 2026.';
 $('#s12-sub').textContent = 'Satu tim, babak baru — 2027';
+
+// Tandai elemen teks dinamis untuk pengecekan fit-teks (lantai 24px)
+[
+  ['#s4-race .s4-race-lbl', '2'], ['#s5-nama', '2'], ['#s6-meters .s6-meter-lbl', '2'],
+  ['#s7-list .s7-name', '1'], ['#s7-list .s7-impact', '2'], ['#s8-hero', '2'],
+  ['#s10-ev1-hero', '2'], ['#s10-ev2-hero', '2'], ['#s10-ev3-hero', '2'],
+  ['#s11-rooms .s11-room-lbl', '2'], ['#s11-f3-conv', '2'], ['#s11-f1-conv', '2'], ['#s11-f2-conv', '2'],
+  ['#s12-hero', '2'], ['#s12-sub', '2']
+].forEach(([sel, maxL]) => {
+  document.querySelectorAll(sel).forEach(el => {
+    el.setAttribute('data-fit', '');
+    el.setAttribute('data-max-lines', maxL);
+  });
+});
+
+const fitLog = [];
+function fitAllText() {
+  fitLog.length = 0;
+  const hiddenStages = Array.from(document.querySelectorAll('.s10-stage, .s11-stage'));
+  const prevDisplays = hiddenStages.map(st => ({ st, d: st.style.display, v: st.style.visibility }));
+  hiddenStages.forEach(st => { st.style.display = 'flex'; st.style.visibility = 'hidden'; });
+
+  document.querySelectorAll('[data-fit]').forEach(el => {
+    const cs = getComputedStyle(el);
+    const startPx = Math.round(parseFloat(cs.fontSize) || 32);
+    const maxLines = parseInt(el.getAttribute('data-max-lines') || '2', 10);
+    const box = el.closest('.s8-pod, .s9-pod-step, #s10-ev3-panel, .s7-text-mask, #s11-f3-wrap');
+    let px = startPx;
+    const isOver = () => {
+      const r = el.getBoundingClientRect();
+      if (el.scrollWidth > el.clientWidth + 2) return true;
+      if (r.right > 1920 || r.left < 0 || r.bottom > 1080 || r.top < 0) return true;
+      if ((cs.overflowY === 'hidden' || cs.overflowY === 'clip') && el.scrollHeight > el.clientHeight + 2) return true;
+      if (maxLines > 0) {
+        const lh = parseFloat(getComputedStyle(el).lineHeight) || px * 1.15;
+        if (r.height > lh * maxLines + px * 0.35) return true;
+      }
+      if (box) {
+        const br = box.getBoundingClientRect();
+        if (r.right > br.right + 2 || r.bottom > br.bottom + 2 || r.left < br.left - 2 || r.top < br.top - 2) return true;
+      }
+      return false;
+    };
+    while (px > 24 && isOver()) {
+      px -= 1;
+      el.style.fontSize = `${px}px`;
+    }
+    if (px !== startPx) {
+      fitLog.push({ id: el.id || el.className, text: el.textContent.trim().slice(0, 48), fromPx: startPx, toPx: px });
+    }
+  });
+
+  prevDisplays.forEach(({ st, d, v }) => { st.style.display = d; st.style.visibility = v; });
+}
+
+/* === PARTIKEL EMOJI SVG INLINE DETERMINISTIK (TANPA EMOJI NATIVE / MATH.RANDOM) === */
+const EMOJI_SVGS = {
+  drop: `<svg class="em-svg" viewBox="0 0 64 64"><path fill="var(--paper)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" d="M32 6 C32 6 12 28 12 42 A20 20 0 0 0 52 42 C52 28 32 6 32 6 Z"/><path fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" d="M23 40 A9 9 0 0 0 32 49"/></svg>`,
+  bubble: `<svg class="em-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="var(--green)" stroke="var(--ink)" stroke-width="5"/><path fill="none" stroke="var(--paper)" stroke-width="5" stroke-linecap="round" d="M20 24 A14 14 0 0 1 34 16"/><circle cx="44" cy="42" r="4" fill="var(--paper)"/></svg>`,
+  sparkle: `<svg class="em-svg" viewBox="0 0 64 64"><path fill="var(--yellow)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" d="M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z"/></svg>`,
+  fresh: `<svg class="em-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="var(--yellow)" stroke="var(--ink)" stroke-width="5"/><circle cx="23" cy="27" r="3.5" fill="var(--ink)"/><circle cx="41" cy="27" r="3.5" fill="var(--ink)"/><path fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" d="M21 38 Q32 48 43 38"/><path fill="var(--paper)" stroke="var(--ink)" stroke-width="3" d="M51 12 C51 12 45 20 45 24 A6 6 0 0 0 57 24 C57 20 51 12 51 12 Z"/></svg>`,
+  cup: `<svg class="em-svg" viewBox="0 0 64 64"><path fill="none" stroke="var(--paper)" stroke-width="5" d="M46 28 H54 A6 6 0 0 1 54 40 H46"/><path fill="var(--yellow)" stroke="var(--paper)" stroke-width="4" stroke-linejoin="round" d="M12 22 H46 V42 A14 14 0 0 1 32 56 H26 A14 14 0 0 1 12 42 Z"/><path fill="none" stroke="var(--coral)" stroke-width="4" stroke-linecap="round" d="M22 15 Q19 10 24 6 M34 15 Q31 10 36 6"/></svg>`,
+  yum: `<svg class="em-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="var(--yellow)" stroke="var(--paper)" stroke-width="4"/><path fill="none" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round" d="M18 26 Q23 21 28 26 M36 26 Q41 21 46 26"/><path fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" d="M20 37 Q32 46 44 37"/><path fill="var(--pink)" stroke="var(--ink)" stroke-width="4" d="M28 41 V49 A5 5 0 0 0 38 49 V40 Z"/></svg>`,
+  heart: `<svg class="em-svg" viewBox="0 0 64 64"><path fill="var(--pink)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" d="M32 54 L10 32 A13 13 0 0 1 32 18 A13 13 0 0 1 54 32 Z"/></svg>`,
+  thumb: `<svg class="em-svg" viewBox="0 0 64 64"><rect x="8" y="28" width="13" height="26" rx="4" fill="var(--blue)" stroke="var(--ink)" stroke-width="4.5"/><path fill="var(--yellow)" stroke="var(--ink)" stroke-width="4.5" stroke-linejoin="round" d="M21 30 L31 10 A5 5 0 0 1 40 13 L37 26 H51 A6 6 0 0 1 57 33 L52 50 A6 6 0 0 1 46 54 H21 Z"/></svg>`,
+  calendar: `<svg class="em-svg" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="42" rx="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="4.5"/><rect x="10" y="14" width="44" height="14" rx="5" fill="var(--coral)" stroke="var(--ink)" stroke-width="4.5"/><circle cx="22" cy="39" r="3.5" fill="var(--ink)"/><circle cx="32" cy="39" r="3.5" fill="var(--ink)"/><circle cx="42" cy="39" r="3.5" fill="var(--ink)"/></svg>`,
+  clock: `<svg class="em-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/><line x1="32" y1="32" x2="32" y2="17" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><line x1="32" y1="32" x2="44" y2="36" stroke="var(--coral)" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+  hyped: `<svg class="em-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="var(--yellow)" stroke="var(--ink)" stroke-width="5"/><polygon fill="var(--coral)" stroke="var(--ink)" stroke-width="2" points="22,19 24,24 29,24 25,27 26,32 22,29 18,32 19,27 15,24 20,24"/><polygon fill="var(--coral)" stroke="var(--ink)" stroke-width="2" points="42,19 44,24 49,24 45,27 46,32 42,29 38,32 39,27 35,24 40,24"/><path fill="var(--paper)" stroke="var(--ink)" stroke-width="4" d="M20 38 H44 A12 12 0 0 1 20 38 Z"/></svg>`,
+  laugh: `<svg class="em-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="var(--yellow)" stroke="var(--ink)" stroke-width="5"/><path fill="none" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round" d="M17 24 L27 27 L17 30 M47 24 L37 27 L47 30"/><path fill="var(--paper)" stroke="var(--ink)" stroke-width="4" d="M19 36 H45 A13 13 0 0 1 19 36 Z"/><path fill="var(--blue)" stroke="var(--ink)" stroke-width="3" d="M12 28 C6 33 6 40 12 40 C16 40 16 33 12 28 Z M52 28 C58 33 58 40 52 40 C48 40 48 33 52 28 Z"/></svg>`,
+  chat: `<svg class="em-svg" viewBox="0 0 64 64"><path fill="var(--paper)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" d="M10 14 H54 A4 4 0 0 1 58 18 V42 A4 4 0 0 1 54 46 H26 L14 56 V46 H10 A4 4 0 0 1 6 42 V18 A4 4 0 0 1 10 14 Z"/><circle cx="22" cy="30" r="3.5" fill="var(--ink)"/><circle cx="32" cy="30" r="3.5" fill="var(--ink)"/><circle cx="42" cy="30" r="3.5" fill="var(--ink)"/></svg>`,
+  star: `<svg class="em-svg" viewBox="0 0 64 64"><polygon fill="var(--yellow)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" points="32,6 39,23 58,24 43,36 48,55 32,45 16,55 21,36 6,24 25,23"/></svg>`,
+  happy: `<svg class="em-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="var(--green)" stroke="var(--ink)" stroke-width="5"/><circle cx="23" cy="27" r="3.5" fill="var(--ink)"/><circle cx="41" cy="27" r="3.5" fill="var(--ink)"/><path fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" d="M20 38 Q32 49 44 38"/></svg>`
+};
+
+const EMOJI_SIZES = [44, 68, 52, 82, 38, 62, 76, 48, 58, 84, 42, 72, 46, 64, 54, 78, 40, 66, 50, 80, 44, 70, 56, 74];
+const EMOJI_DX = [-260, 210, -140, 290, -320, 120, -190, 250, -90, 170, -280, 310, -160, 140, -230, 260, -110, 200, -300, 150, -180, 270, -130, 220];
+const EMOJI_TOP_Y = [240, 160, 310, 130, 280, 190, 350, 140, 260, 170, 320, 150, 220, 180, 290, 120, 250, 200, 330, 160, 270, 140, 300, 175];
+const EMOJI_DURS = [1.85, 2.25, 1.65, 2.40, 1.95, 2.15, 1.75, 2.30, 2.05, 2.45, 1.70, 2.20, 1.90, 2.35, 1.80, 2.10, 1.95, 2.28, 1.68, 2.38, 2.02, 2.18, 1.88, 2.32];
+const EMOJI_SWAYS = [36, -44, 28, -52, 40, -34, 48, -30, 38, -46, 32, -42, 35, -48, 30, -40, 44, -36, 50, -32, 38, -44, 34, -42];
+
+function mountEmojiNodes(container, types, count, origins, isStream) {
+  const nodes = [];
+  for (let i = 0; i < count; i++) {
+    const type = types[i % types.length];
+    const size = EMOJI_SIZES[i % EMOJI_SIZES.length];
+    const wrap = document.createElement('div');
+    wrap.className = 'em-wrap';
+    wrap.style.width = `${size}px`;
+    wrap.style.height = `${size}px`;
+    const inner = document.createElement('div');
+    inner.className = 'em-inner';
+    inner.innerHTML = EMOJI_SVGS[type] || EMOJI_SVGS.sparkle;
+    wrap.appendChild(inner);
+    container.appendChild(wrap);
+    nodes.push({
+      wrap, inner, idx: i,
+      originX: origins[i % origins.length],
+      dx: isStream ? (i % 2 === 0 ? 45 : -45) : EMOJI_DX[i % EMOJI_DX.length],
+      targetY: isStream ? 90 + (i % 3) * 70 : EMOJI_TOP_Y[i % EMOJI_TOP_Y.length],
+      dur: isStream ? 2.6 + (i % 3) * 0.35 : EMOJI_DURS[i % EMOJI_DURS.length],
+      sway: EMOJI_SWAYS[i % EMOJI_SWAYS.length],
+      delay: isStream ? [0.12, 0.64, 1.48, 2.04, 2.86, 3.35][i % 6] : (i % 5) * 0.055 + Math.floor(i / 5) * 0.04
+    });
+  }
+  return nodes;
+}
+
+function animEmojiNodes(tlRef, nodes, startAt, resetAt) {
+  nodes.forEach(n => {
+    tlRef.set(n.wrap, { visibility: 'hidden', x: n.originX, y: 1120, opacity: 1, scale: 0.7 }, resetAt);
+    tlRef.set(n.inner, { x: 0, rotation: 0, rotationY: 0, scale: 1 }, resetAt);
+    const t0 = +(startAt + n.delay).toFixed(3);
+    tlRef.set(n.wrap, { visibility: 'visible', x: n.originX, y: 1120, opacity: 1, scale: 0.72 }, t0);
+    tlRef.to(n.wrap, { x: n.originX + n.dx, y: n.targetY, scale: 1.05, duration: n.dur, ease: 'power2.out' }, t0);
+    tlRef.to(n.inner, { x: n.sway, duration: n.dur * 0.48, ease: 'sine.inOut' }, t0);
+    tlRef.to(n.inner, { x: -n.sway * 0.7, duration: n.dur * 0.52, ease: 'sine.inOut' }, +(t0 + n.dur * 0.48).toFixed(3));
+    const mode = n.idx % 3;
+    if (mode === 0) {
+      tlRef.fromTo(n.inner, { rotation: -24 }, { rotation: 38, duration: n.dur, ease: 'sine.inOut', immediateRender: false }, t0);
+    } else if (mode === 1) {
+      tlRef.fromTo(n.inner, { transformPerspective: 600, rotationY: 0 }, { transformPerspective: 600, rotationY: 360, duration: n.dur, ease: 'none', immediateRender: false }, t0);
+    } else {
+      tlRef.to(n.inner, { scale: 1.2, duration: n.dur * 0.35, repeat: 2, yoyo: true, ease: 'sine.inOut' }, t0);
+    }
+    const fadeAt = +(t0 + n.dur * 0.65).toFixed(3);
+    const fadeDur = +(n.dur * 0.35).toFixed(3);
+    tlRef.to(n.wrap, { opacity: 0, scale: 1.24, duration: fadeDur, ease: 'power1.in' }, fadeAt);
+    tlRef.set(n.wrap, { visibility: 'hidden' }, +(t0 + n.dur + 0.02).toFixed(3));
+  });
+}
+
+const s11FxData = [
+  {
+    burst: mountEmojiNodes($('#s11-fx-1'), ['drop', 'bubble', 'sparkle', 'fresh'], 16, [240, 960, 1620], false),
+    stream: mountEmojiNodes($('#s11-fx-1'), ['drop', 'bubble', 'fresh', 'sparkle'], 6, [85, 1785, 145, 1715, 105, 1755], true)
+  },
+  {
+    burst: mountEmojiNodes($('#s11-fx-2'), ['cup', 'yum', 'heart', 'sparkle'], 16, [280, 960, 1640], false),
+    stream: mountEmojiNodes($('#s11-fx-2'), ['cup', 'heart', 'yum', 'sparkle'], 6, [90, 1790, 150, 1720, 110, 1760], true)
+  },
+  {
+    burst: mountEmojiNodes($('#s11-fx-3'), ['thumb', 'calendar', 'clock', 'hyped'], 18, [260, 960, 1640], false),
+    stream: mountEmojiNodes($('#s11-fx-3'), ['thumb', 'hyped', 'calendar', 'clock'], 6, [80, 1795, 140, 1725, 100, 1765], true)
+  },
+  {
+    burst: mountEmojiNodes($('#s11-fx-4'), ['laugh', 'thumb', 'chat', 'sparkle'], 24, [220, 960, 1700], false),
+    stream: mountEmojiNodes($('#s11-fx-4'), ['laugh', 'chat', 'thumb', 'sparkle'], 6, [95, 1780, 155, 1710, 115, 1750], true)
+  }
+];
+const s12BurstFx = mountEmojiNodes($('#s12-fx'), ['star', 'heart', 'happy'], 10, [320, 1540], false);
 
 const doodlePaths = Array.from(document.querySelectorAll('.doodle-path')).map(p => {
   const len = Math.ceil(p.getTotalLength ? p.getTotalLength() : 500) + 4;
@@ -1897,7 +2059,9 @@ function renderAmbient(t) {
   for (let i = 0; i < rows.length; i++) {
     const dir = i % 2 === 0 ? -1 : 1;
     const base = i % 2 === 0 ? -60 : -520;
-    rows[i].style.transform = `translateX(${(base + dir * localT * 38).toFixed(1)}px)`;
+    // Scene 5 (sIdx === 4): dots/pattern latar WAJIB diam; scene lain drift sangat pelan (1 siklus 24 dtk)
+    const drift = sIdx === 4 ? 0 : Math.sin((localT / 24) * Math.PI * 2) * 18;
+    rows[i].style.transform = `translateX(${(base + dir * drift).toFixed(1)}px)`;
   }
 }
 
@@ -1911,11 +2075,11 @@ function buildTimeline() {
   tl.set('#ring-wipe', { visibility: 'hidden' }, 0);
   tl.set(doodlePaths.map(d => d.el), { strokeDashoffset: i => doodlePaths[i].len }, 0);
 
-  // Parallax drift halus (far 0.4x & mid 1.0x; drift lapisan dekat dimatikan saat hold untuk menjaga 60fps)
+  // Parallax drift halus (far 0.4x & mid 1.0x; Scene 2 & Scene 5 dikunci statis)
   for (let i = 0; i < 12; i++) {
     const startT = snapRanges[i][0] + 0.6;
     const endT = snapRanges[i][1] - 0.6;
-    if (i !== 1 && endT > startT + 1) {
+    if (i !== 1 && i !== 4 && endT > startT + 1) {
       const midT = (startT + endT) / 2;
       tl.to(`#sc${i + 1} .layer-far`, { x: -8,  duration: midT - startT, ease: 'sine.inOut' }, startT);
       tl.to(`#sc${i + 1} .layer-mid`, { x: -20, duration: midT - startT, ease: 'sine.inOut' }, startT);
@@ -2109,13 +2273,12 @@ function buildTimeline() {
   tl.to('#s5-tl-line', { strokeDashoffset: 0, duration: 1.7, ease: 'none' }, s5 + 0.20);
   tl.to('#s5-tl-dot', { attr: { cx: 880 }, duration: 1.7, ease: 'none' }, s5 + 0.20);
   tl.to('#sc5 .layer-mid', { scale: 1.04, duration: 2.2, ease: 'power1.out' }, s5 + 0.20);
-  tl.to('#s5-tl-dot', { scale: 1.18, duration: 1.0, repeat: 4, yoyo: true, ease: 'sine.inOut' }, s5 + 2.0);
   tl.set('#s5-hero-num', { visibility: 'visible' }, s5 + 2.05);
   tl.fromTo('#s5-hero-num', { scale: 1.9 }, { scale: 1, duration: 0.42, ease: 'back.out(1.6)', immediateRender: false }, s5 + 2.05);
   tl.set('#s5-pill', { visibility: 'visible' }, s5 + 2.55);
   tl.fromTo('#s5-pill', { scale: 1.3 }, { scale: 1, duration: 0.25, ease: 'power4.out', immediateRender: false }, s5 + 2.55);
   tl.set('#s5-nama', { visibility: 'visible' }, s5 + 3.0);
-  animPhoto3D(tl, '#s5-photo', s5 + 3.1, s(5) - 0.3, -1);
+  animPhoto3D(tl, '#s5-photo', s5 + 3.1, s5 + 4.0, -1);
 
   // TRANSISI A: Parallax Push #2 (Beat 5 -> Beat 6 di 49.064)
   parallaxPush(tl, 5, 6, s(5));
@@ -2341,6 +2504,8 @@ function buildTimeline() {
   const f1Obj = { v: 0 };
   $('#s11-f1-main').textContent = '0';
   tl.set('#s11-st1', { display: 'flex' }, p1);
+  animEmojiNodes(tl, s11FxData[0].stream, p1, p1);
+  animEmojiNodes(tl, s11FxData[0].burst, p1 + 1.35, p1);
   tl.to('#s11-water-rect', { attr: { y: 120, height: 436 }, duration: 1.2, ease: 'none' }, p1 + 0.15);
   tl.to(f1Obj, { v: s11GalonNum, duration: 1.2, ease: 'none', onUpdate() { $('#s11-f1-main').textContent = String(Math.round(f1Obj.v)); } }, p1 + 0.15);
   tl.to('#s11-st1', { scale: 1.035, duration: 1.4, ease: 'power1.out' }, p1 + 0.15);
@@ -2356,6 +2521,8 @@ function buildTimeline() {
   // PANGGUNG 2: KOPI (s11 + 4.00 -> s11 + 8.00, bg --ink, 23 cangkir jatuh dari atas, jeda baca 1.9s)
   const p2 = s11 + 4.00;
   tl.set('#s11-st2', { display: 'flex', scale: 1 }, p2);
+  animEmojiNodes(tl, s11FxData[1].stream, p2, p2);
+  animEmojiNodes(tl, s11FxData[1].burst, p2 + 1.30, p2);
   tl.to('#s11-st2', { scale: 1.035, duration: 1.8, ease: 'power1.out' }, p2 + 0.1);
   s11CupEls.forEach((c, idx) => {
     const bt = +(p2 + 0.08 + idx * 0.05).toFixed(3);
@@ -2374,6 +2541,8 @@ function buildTimeline() {
   const p3 = s11 + 8.00;
   $('#s11-jam-num').textContent = '0';
   tl.set('#s11-st3', { display: 'flex', scale: 1 }, p3);
+  animEmojiNodes(tl, s11FxData[2].stream, p3, p3);
+  animEmojiNodes(tl, s11FxData[2].burst, p3 + 1.45, p3);
   tl.to('#s11-st3', { scale: 1.035, duration: 1.8, ease: 'power1.out' }, p3 + 0.1);
   s11RoomEls.forEach((r, idx) => {
     const bt = p3 + 0.12 + idx * 0.14;
@@ -2397,6 +2566,8 @@ function buildTimeline() {
   // PANGGUNG 4: "noted, pak." (s11 + 12.00 -> 117.075, bg --coral, huruf per huruf + FREEZE 2+ detik)
   const p4 = s11 + 12.00;
   tl.set('#s11-st4', { display: 'flex' }, p4);
+  animEmojiNodes(tl, s11FxData[3].stream, p4, p4);
+  animEmojiNodes(tl, s11FxData[3].burst, p4 + 0.72, p4);
   s11CharEls.forEach((ch, idx) => {
     const ct = +(p4 + 0.08 + idx * 0.06).toFixed(3);
     const rot = idx % 2 === 0 ? -10 : 10;
@@ -2420,6 +2591,7 @@ function buildTimeline() {
   tl.set(['#s12-logo', '#s12-marquee', '#s12-hero', '#s12-sub'], { visibility: 'hidden' }, s12);
   tl.set('#s12-marquee-track', { x: 0 }, s12);
   tl.set('#s12-logo', { visibility: 'visible' }, s12);
+  animEmojiNodes(tl, s12BurstFx, s12 + 0.08, s12);
   tl.fromTo('#s12-logo', { transformPerspective: 900, rotationY: -38, scale: 1.5, rotation: -8 }, { transformPerspective: 900, rotationY: 0, scale: 1, rotation: -2, duration: 0.38, ease: 'back.out(2)', immediateRender: false }, s12);
   tl.set('#s12-marquee', { visibility: 'visible' }, s12 + 0.25);
   tl.to('#s12-marquee-track', { x: -1800, duration: DURATION - s12 - 0.25, ease: 'none' }, s12 + 0.25);
@@ -2516,7 +2688,7 @@ addEventListener('keydown', e => {
 if (Q.has('debug')) $('#ui').classList.add('on');
 
 window.OPENER = {
-  W, H, tl, DURATION, seek, ready: false, DATA, BEATS,
+  W, H, tl, DURATION, seek, ready: false, DATA, BEATS, fitLog,
   getPerf() {
     const imgResNow = performance.getEntriesByType('resource').filter(e => e.initiatorType === 'img').length;
     const maxIn = (a, b) => perfSamples.filter(s => s.t >= a && s.t <= b).reduce((m, s) => Math.max(m, s.dt), 0);
@@ -2543,6 +2715,7 @@ Promise.all([
   decodeMountedDomImages(),
   waitAudioReady(bgm)
 ]).then(() => {
+  fitAllText();
   buildTimeline();
   updateActiveScenes(0);
   if (Q.has('t')) {
