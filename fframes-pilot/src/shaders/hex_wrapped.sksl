@@ -1,0 +1,77 @@
+uniform float3 iResolution;
+uniform float uTime;
+uniform float uBeat;
+uniform float uImpact;
+uniform float2 uFocusPos;
+uniform float3 uBaseColor;
+uniform float3 uToneColor;
+uniform float3 uAccentColor;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.23);
+    return fract(p.x * p.y);
+}
+
+float hexDist(float2 p) {
+    p = abs(p);
+    float c = dot(p, float2(0.5, 0.8660254));
+    return max(c, p.x);
+}
+
+float4 hexCoords(float2 uv) {
+    float2 r = float2(1.0, 1.7320508);
+    float2 h = r * 0.5;
+    float2 a = mod(uv, r) - h;
+    float2 b = mod(uv - h, r) - h;
+    float2 gv = dot(a, a) < dot(b, b) ? a : b;
+    float2 id = uv - gv;
+    float d = 0.5 - hexDist(gv);
+    return float4(gv.x, gv.y, id.x, id.y) + float4(0.0, 0.0, 0.0, 0.0);
+}
+
+half4 main(float2 coord) {
+    float2 res = max(iResolution.xy, float2(1.0, 1.0));
+    float2 uv = coord / res;
+    float aspect = res.x / res.y;
+    float2 p = float2((uv.x - 0.5) * aspect, uv.y - 0.5);
+
+    // Analytic hexagonal honeycomb grid
+    float scale = 11.5;
+    float2 huv = p * scale + float2(uTime * 0.16, -uTime * 0.09);
+    float2 r = float2(1.0, 1.7320508);
+    float2 h = r * 0.5;
+    float2 a = mod(huv, r) - h;
+    float2 b = mod(huv - h, r) - h;
+    float2 gv = dot(a, a) < dot(b, b) ? a : b;
+    float2 id = huv - gv;
+    float edgeDist = 0.5 - hexDist(gv);
+
+    // Per-cell subtle organic pulse + traveling wave
+    float cellRand = hash21(id);
+    float wave = sin(id.x * 0.45 + id.y * 0.35 - uTime * 1.9 + cellRand * 2.2) * 0.5 + 0.5;
+
+    // Interactive shockwave ring expanding from uFocusPos when hero data lands
+    float2 focusP = float2((uFocusPos.x - 0.5) * aspect, uFocusPos.y - 0.5);
+    float2 cellWorld = (id - float2(uTime * 0.16, -uTime * 0.09)) / scale;
+    float dFocus = length(cellWorld - focusP);
+    float ringRadius = uImpact * 1.85;
+    float ringBand = exp(-pow((dFocus - ringRadius) * 7.5, 2.0)) * step(0.005, uImpact) * (1.0 - smoothstep(0.65, 1.0, uImpact));
+
+    // Crisp hex border line
+    float borderLine = 1.0 - smoothstep(0.015, 0.048, edgeDist);
+
+    // Keep ONE dominant saturated Wrapped poster color, modulated cleanly by hex tiles & ripples
+    float3 col = mix(uBaseColor, uToneColor, wave * 0.24 + cellRand * 0.08);
+    col = mix(col, uAccentColor, ringBand * (0.42 + 0.22 * uBeat));
+
+    float edgeStrength = 0.08 + 0.12 * uBeat + 0.38 * ringBand;
+    col = mix(col, uAccentColor, borderLine * edgeStrength);
+
+    // Subtle risograph paper grain
+    float grain = hash21(coord + float2(uTime * 97.3, uTime * 193.1)) - 0.5;
+    col += grain * 0.026;
+
+    col = clamp(col, 0.0, 1.0);
+    return half4(col, 1.0);
+}
