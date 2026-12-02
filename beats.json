@@ -325,7 +325,7 @@
     125.063,
     127.06
   ],
-  "catatan": "Downbeat = estimasi tiap 4 beat (fase onset terkuat), cukup untuk snap potongan scene. beats_detik untuk micro-pulse (angka/bar memantul di beat).",
+  "catatan": "Downbeat = estimasi tiap 4 beat (fase onset terkuat), cukup untuk snap potongan scene. beats_detik untuk micro-pulse (angka/bar memantul di beat). | UPDATE 2 Des 2026: film jadi 13 scene (scene 12 baru 'Juara Core Values' [109.064, 119.072]; closing geser [119.072, 127.06]); total 127.06 dtk dari musik 134.03 dtk — fade-out audio 125.06->127.06 saat export.",
   "snap_scene": [
     {
       "beat": 1,
@@ -461,7 +461,7 @@
     },
     {
       "beat": 12,
-      "judul": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027",
+      "judul": "WAJAH-WAJAH NILAI KITA",
       "rencana_detik": [
         110.0,
         120.0
@@ -469,6 +469,18 @@
       "snap_downbeat": [
         109.064,
         119.072
+      ]
+    },
+    {
+      "beat": 13,
+      "judul": "TERIMA KASIH, 2026. SATU TIM, BABAK BARU — 2027",
+      "rencana_detik": [
+        120.0,
+        130.0
+      ],
+      "snap_downbeat": [
+        119.072,
+        127.06
       ]
     }
   ]
