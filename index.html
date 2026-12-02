@@ -92,7 +92,7 @@ html, body {
 #sc12 { background: var(--ink); }
 
 .bg-pattern {
-  position: absolute; inset: -120px;
+  position: absolute; inset: 0;
   pointer-events: none;
   display: flex; flex-direction: column; justify-content: space-between;
   overflow: hidden;
@@ -106,8 +106,10 @@ html, body {
   font-size: 300px;
   opacity: 0.13;
 }
-#sc2 .bg-pat-row { font-size: 360px; opacity: 0.14; }
-#sc5 .bg-pat-row, #sc12 .bg-pat-row { color: var(--paper); opacity: 0.08; }
+.bg-motif-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; will-change: transform; }
+.s10-motif-bg, .s11-motif-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+#s5-gears-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; opacity: 0.14; }
+#s10-ev1 > .s10-ev-pill, #s10-ev1 > .s10-ev-hero, #s10-ev2 > .s10-ev-pill, #s10-ev2 > .s10-ev-hero, #s10-handshake, .s10-lantern, .s10-ketupat, #s10-angpao-layer { z-index: 2; }
 
 .mask-box { overflow: hidden; }
 .mask-inner { display: inline-block; }
@@ -814,7 +816,23 @@ html, body {
 
     <!-- BEAT 5: MASA KERJA TERLAMA -->
     <section class="scene" id="sc5">
-      <div class="layer-far"><div class="bg-pattern" id="s5-bg-pattern"></div></div>
+      <div class="layer-far">
+        <div class="bg-pattern" id="s5-bg-pattern"></div>
+        <svg id="s5-gears-svg" viewBox="0 0 1920 1080">
+          <g id="s5-gear-1" transform="translate(990,850)">
+            <circle cx="0" cy="0" r="150" fill="none" stroke="var(--yellow)" stroke-width="18" stroke-dasharray="34 24"/>
+            <circle cx="0" cy="0" r="106" fill="none" stroke="var(--paper)" stroke-width="8"/>
+            <circle cx="0" cy="0" r="32" fill="var(--yellow)"/>
+            <line x1="0" y1="-106" x2="0" y2="106" stroke="var(--yellow)" stroke-width="8"/>
+            <line x1="-106" y1="0" x2="106" y2="0" stroke="var(--yellow)" stroke-width="8"/>
+          </g>
+          <g id="s5-gear-2" transform="translate(1760,125)">
+            <circle cx="0" cy="0" r="115" fill="none" stroke="var(--paper)" stroke-width="14" stroke-dasharray="28 20"/>
+            <circle cx="0" cy="0" r="78" fill="none" stroke="var(--yellow)" stroke-width="6"/>
+            <circle cx="0" cy="0" r="22" fill="var(--paper)"/>
+          </g>
+        </svg>
+      </div>
       <div class="layer-mid">
         <div class="mask-box" id="s5-setup-wrap"><div class="mask-inner" id="s5-setup"></div></div>
         <div id="s5-odometer">
@@ -928,6 +946,7 @@ html, body {
         </div>
         <!-- Acara 1: CNY (bg coral, lampion & angpao) -->
         <div class="s10-stage" id="s10-ev1">
+          <div class="s10-motif-bg" id="s10-bg-1"></div>
           <svg class="s10-lantern" id="s10-lantern-1" viewBox="0 0 160 320">
             <line x1="80" y1="0" x2="80" y2="54" stroke="var(--ink)" stroke-width="8"/>
             <rect x="52" y="52" width="56" height="22" rx="6" fill="var(--yellow)" stroke="var(--ink)" stroke-width="6"/>
@@ -961,7 +980,7 @@ html, body {
         </div>
         <!-- Acara 2: Halal bi Halal (bg green, ketupat + jabat tangan + bintang geometris) -->
         <div class="s10-stage" id="s10-ev2">
-          <svg id="s10-geo-bg" viewBox="0 0 1920 1080"></svg>
+          <div class="s10-motif-bg" id="s10-bg-2"></div>
           <svg class="s10-ketupat" id="s10-ketupat-1" viewBox="0 0 180 280">
             <line x1="90" y1="0" x2="90" y2="54" stroke="var(--ink)" stroke-width="8"/>
             <polygon points="90,54 156,128 90,202 24,128" fill="var(--yellow)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round"/>
@@ -1003,6 +1022,7 @@ html, body {
       <div class="layer-mid">
         <!-- Panggung 1: Galon (bg --blue) -->
         <div class="s11-stage" id="s11-st1">
+          <div class="s11-motif-bg" id="s11-bg-1"></div>
           <div class="emoji-fx-layer" id="s11-fx-1"></div>
           <div class="s11-stage-inner">
             <div class="s11-tag" id="s11-tag-1"></div>
@@ -1045,6 +1065,7 @@ html, body {
 
         <!-- Panggung 2: Kopi (bg --ink, aksen --yellow) -->
         <div class="s11-stage" id="s11-st2">
+          <div class="s11-motif-bg" id="s11-bg-2"></div>
           <div class="emoji-fx-layer" id="s11-fx-2"></div>
           <div class="s11-stage-inner">
             <div class="s11-tag" id="s11-tag-2"></div>
@@ -1070,6 +1091,7 @@ html, body {
 
         <!-- Panggung 3: Meeting Room (bg --green, 4 detik penuh) -->
         <div class="s11-stage" id="s11-st3">
+          <div class="s11-motif-bg" id="s11-bg-3"></div>
           <div class="emoji-fx-layer" id="s11-fx-3"></div>
           <div class="s11-stage-inner">
             <div class="s11-tag" id="s11-tag-3"></div>
@@ -1095,6 +1117,7 @@ html, body {
 
         <!-- Panggung 4: Frasa "noted, pak." (bg --coral, huruf per huruf + FREEZE 2 detik) -->
         <div class="s11-stage" id="s11-st4">
+          <div class="s11-motif-bg" id="s11-bg-4"></div>
           <div class="emoji-fx-layer" id="s11-fx-4"></div>
           <div class="s11-stage-inner">
             <div class="s11-tag" id="s11-tag-4"></div>
@@ -1448,30 +1471,93 @@ const CHIP_SVGS = [
 /* ============================================================================
    4. POPULASI DOM & ANGKA EXTRUDED
    ============================================================================ */
-function fillPattern(sel, word) {
+function fillTextPattern(sel, word) {
   const box = $(sel), rows = [];
   for (let r = 0; r < 4; r++) {
     const row = document.createElement('div');
     row.className = 'bg-pat-row';
-    row.textContent = Array(5).fill(word).join(' · ');
+    row.textContent = Array(10).fill(word).join(' · ');
     box.appendChild(row);
     rows.push(row);
   }
   return rows;
 }
+function mountMotif(sel, id, tileW, tileH, svgBody, opts = {}) {
+  const box = $(sel);
+  if (!box) return null;
+  const w = 1920 + tileW * 2, h = 1080 + tileH * 2;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'bg-motif-svg');
+  svg.setAttribute('width', String(w));
+  svg.setAttribute('height', String(h));
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.left = `${-tileW}px`;
+  svg.style.top = `${-tileH}px`;
+  svg.style.opacity = String(opts.opacity || 0.13);
+  svg.innerHTML = `<defs><pattern id="${id}" width="${tileW}" height="${tileH}" patternUnits="userSpaceOnUse">${svgBody}</pattern></defs><rect width="100%" height="100%" fill="url(#${id})"/>`;
+  box.appendChild(svg);
+  return { el: svg, tileW, tileH, speedX: opts.speedX || 0, speedY: opts.speedY || 0 };
+}
+
+const s1TextRows = fillTextPattern('#s1-bg-pattern', 'ACI 2026');
 const patByScene = [
-  fillPattern('#s1-bg-pattern', 'ACI 2026'),
-  fillPattern('#s2-bg-pattern', String(DATA.totalKaryawan)),
-  fillPattern('#s3-bg-pattern', String(DATA.beats[2].nilai)),
-  fillPattern('#s4-bg-pattern', '4 GENERASI'),
-  fillPattern('#s5-bg-pattern', `${DATA.beats[4].nilai} TAHUN`),
-  fillPattern('#s6-bg-pattern', `${DATA.beats[5].nilai.sesi} TRAINING`),
-  fillPattern('#s7-bg-pattern', `${DATA.sistem.length} ${DATA.copy.scene7.heroSatuan}`),
-  fillPattern('#s8-bg-pattern', DATA.menuTop3[0].nama),
-  fillPattern('#s9-bg-pattern', 'JUMAT BUGAR'),
-  fillPattern('#s10-bg-pattern', 'ACI 2026'),
-  fillPattern('#s11-bg-pattern', 'DID YOU KNOW'),
-  fillPattern('#s12-bg-pattern', '2027')
+  null,
+  mountMotif('#s2-bg-pattern', 'm-sc2', 320, 320, `
+    <circle cx="80" cy="68" r="20" fill="var(--ink)"/><path d="M46 132 C46 102 60 92 80 92 C100 92 114 102 114 132 Z" fill="var(--ink)"/>
+    <circle cx="240" cy="210" r="18" fill="var(--paper)"/><path d="M210 266 C210 240 222 230 240 230 C258 230 270 240 270 266 Z" fill="var(--paper)"/>
+    <circle cx="235" cy="70" r="12" fill="var(--yellow)"/><circle cx="155" cy="245" r="10" fill="var(--ink)"/><circle cx="72" cy="252" r="13" fill="var(--yellow)"/>
+  `, { speedX: 26, opacity: 0.14 }),
+  mountMotif('#s3-bg-pattern', 'm-sc3', 320, 320, `
+    <polygon points="82,38 92,66 122,68 98,86 106,116 82,99 58,116 66,86 42,68 72,66" fill="var(--ink)"/>
+    <path d="M215 245 L215 165 M188 192 L215 162 L242 192" fill="none" stroke="var(--ink)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M245 78 L253 96 L271 104 L253 112 L245 130 L237 112 L219 104 L237 96 Z" fill="var(--paper)"/>
+  `, { speedX: 18, speedY: -22, opacity: 0.14 }),
+  mountMotif('#s4-bg-pattern', 'm-sc4', 360, 360, `
+    <rect x="34" y="40" width="96" height="62" rx="8" fill="none" stroke="var(--ink)" stroke-width="7"/><circle cx="64" cy="71" r="11" fill="none" stroke="var(--ink)" stroke-width="6"/><circle cx="100" cy="71" r="11" fill="none" stroke="var(--ink)" stroke-width="6"/>
+    <path d="M216 42 H296 A10 10 0 0 1 306 52 V92 A10 10 0 0 1 296 102 H248 L228 120 V102 H216 A10 10 0 0 1 206 92 V52 A10 10 0 0 1 216 42 Z" fill="none" stroke="var(--paper)" stroke-width="7"/>
+    <path d="M84 210 L95 236 L121 247 L95 258 L84 284 L73 258 L47 247 L73 236 Z" fill="var(--yellow)"/>
+    <polygon points="262,210 302,250 262,290 222,250" fill="none" stroke="var(--ink)" stroke-width="7"/>
+  `, { speedX: -26, opacity: 0.14 }),
+  mountMotif('#s5-bg-pattern', 'm-sc5', 320, 320, `
+    <rect x="44" y="54" width="92" height="84" rx="10" fill="none" stroke="var(--paper)" stroke-width="6"/>
+    <line x1="44" y1="82" x2="136" y2="82" stroke="var(--paper)" stroke-width="6"/>
+    <line x1="70" y1="42" x2="70" y2="64" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round"/>
+    <line x1="110" y1="42" x2="110" y2="64" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="72" cy="108" r="5" fill="var(--paper)"/><circle cx="90" cy="108" r="5" fill="var(--yellow)"/><circle cx="108" cy="108" r="5" fill="var(--paper)"/>
+    <circle cx="220" cy="200" r="8" fill="var(--paper)"/><circle cx="268" cy="200" r="8" fill="var(--yellow)"/><circle cx="220" cy="248" r="8" fill="var(--yellow)"/><circle cx="268" cy="248" r="8" fill="var(--paper)"/>
+  `, { speedX: 32, opacity: 0.14 }),
+  mountMotif('#s6-bg-pattern', 'm-sc6', 340, 340, `
+    <path d="M40 70 Q76 58 100 76 Q124 58 160 70 V132 Q124 120 100 136 Q76 120 40 132 Z" fill="none" stroke="var(--ink)" stroke-width="6"/>
+    <line x1="100" y1="76" x2="100" y2="136" stroke="var(--ink)" stroke-width="5"/>
+    <path d="M225 110 L275 60 L292 77 L242 127 L218 134 Z" fill="none" stroke="var(--paper)" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="170" cy="242" r="26" fill="none" stroke="var(--ink)" stroke-width="6"/><line x1="158" y1="276" x2="182" y2="276" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+  `, { speedX: 24, opacity: 0.13 }),
+  mountMotif('#s7-bg-pattern', 'm-sc7', 320, 320, `
+    <path d="M32 64 H136 V148 H248" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M72 248 H178 V192 H286" fill="none" stroke="var(--paper)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="64" r="10" fill="var(--ink)"/><circle cx="248" cy="148" r="10" fill="var(--yellow)" stroke="var(--ink)" stroke-width="4"/>
+    <circle cx="72" cy="248" r="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/><circle cx="286" cy="192" r="10" fill="var(--ink)"/>
+  `, { speedX: -28, opacity: 0.13 }),
+  mountMotif('#s8-bg-pattern', 'm-sc8', 340, 340, `
+    <circle cx="96" cy="96" r="44" fill="none" stroke="var(--ink)" stroke-width="7"/><circle cx="96" cy="96" r="24" fill="none" stroke="var(--ink)" stroke-width="5"/>
+    <path d="M236 56 V136 M224 56 V88 M248 56 V88 M224 88 Q236 102 248 88" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="182" cy="236" rx="16" ry="24" fill="none" stroke="var(--ink)" stroke-width="6"/><line x1="182" y1="260" x2="182" y2="298" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M74 234 Q64 212 78 192 M100 234 Q90 212 104 192" fill="none" stroke="var(--paper)" stroke-width="6" stroke-linecap="round"/>
+  `, { speedX: 26, opacity: 0.13 }),
+  mountMotif('#s9-bg-pattern', 'm-sc9', 320, 320, `
+    <circle cx="80" cy="84" r="32" fill="none" stroke="var(--ink)" stroke-width="7"/><path d="M56 64 Q80 84 104 104" fill="none" stroke="var(--ink)" stroke-width="5"/>
+    <polyline points="170,74 204,48 232,82 268,54" fill="none" stroke="var(--yellow)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="96" cy="238" rx="16" ry="26" transform="rotate(-18 96 238)" fill="var(--ink)"/>
+    <ellipse cx="148" cy="214" rx="16" ry="26" transform="rotate(-18 148 214)" fill="var(--paper)"/>
+  `, { speedX: -30, opacity: 0.13 }),
+  null,
+  null,
+  mountMotif('#s12-bg-pattern', 'm-sc12', 340, 340, `
+    <polygon points="72,42 104,98 40,98" fill="var(--yellow)"/>
+    <circle cx="240" cy="84" r="22" fill="var(--paper)"/>
+    <rect x="74" y="218" width="42" height="42" rx="6" transform="rotate(20 95 239)" fill="var(--coral)"/>
+    <polygon points="246,198 256,222 282,224 262,240 268,266 246,252 224,266 230,240 210,224 236,222" fill="var(--yellow)"/>
+  `, { speedY: 28, opacity: 0.15 })
 ];
 
 // Scene 1
@@ -1681,14 +1767,40 @@ const s10AngpaoEls = [180, 520, 1340, 1660].map((leftPx, idx) => {
   $('#s10-angpao-layer').appendChild(el);
   return el;
 });
-// Pola bintang geometris tipis untuk Halal bi Halal
-let geoHtml = '';
-for (let gx = 120; gx < 1920; gx += 320) {
-  for (let gy = 110; gy < 1080; gy += 320) {
-    geoHtml += `<g transform="translate(${gx},${gy})"><rect x="-38" y="-38" width="76" height="76" fill="none" stroke="var(--ink)" stroke-width="5"/><rect x="-38" y="-38" width="76" height="76" fill="none" stroke="var(--ink)" stroke-width="5" transform="rotate(45)"/></g>`;
-  }
-}
-$('#s10-geo-bg').innerHTML = geoHtml;
+// Motif bergerak halus per sub-panggung Scene 10 (lampion & bintang geometris)
+const s10Motifs = [
+  mountMotif('#s10-bg-1', 'm-sc10-1', 320, 320, `
+    <ellipse cx="86" cy="96" rx="28" ry="38" fill="none" stroke="var(--ink)" stroke-width="6"/>
+    <line x1="86" y1="36" x2="86" y2="58" stroke="var(--ink)" stroke-width="5"/>
+    <path d="M196 226 Q218 202 246 218 Q272 204 284 228 Z" fill="none" stroke="var(--yellow)" stroke-width="6"/>
+  `, { speedX: 24, opacity: 0.13 }),
+  mountMotif('#s10-bg-2', 'm-sc10-2', 320, 320, `
+    <g transform="translate(160,160)"><rect x="-38" y="-38" width="76" height="76" fill="none" stroke="var(--ink)" stroke-width="5"/><rect x="-38" y="-38" width="76" height="76" fill="none" stroke="var(--ink)" stroke-width="5" transform="rotate(45)"/></g>
+  `, { speedX: -24, opacity: 0.14 })
+];
+// Motif bergerak halus per sub-panggung Scene 11 (gelembung / biji kopi / pintu-kalender / chat)
+const s11Motifs = [
+  mountMotif('#s11-bg-1', 'm-sc11-1', 300, 300, `
+    <circle cx="80" cy="90" r="26" fill="none" stroke="var(--paper)" stroke-width="6"/>
+    <circle cx="220" cy="210" r="18" fill="none" stroke="var(--paper)" stroke-width="5"/>
+    <path d="M150 96 Q180 78 210 96" fill="none" stroke="var(--paper)" stroke-width="6" stroke-linecap="round"/>
+  `, { speedY: -26, opacity: 0.15 }),
+  mountMotif('#s11-bg-2', 'm-sc11-2', 320, 320, `
+    <ellipse cx="90" cy="94" rx="22" ry="32" transform="rotate(-24 90 94)" fill="none" stroke="var(--yellow)" stroke-width="6"/>
+    <path d="M84 68 Q96 94 84 120" fill="none" stroke="var(--yellow)" stroke-width="4"/>
+    <circle cx="236" cy="224" r="30" fill="none" stroke="var(--paper)" stroke-width="5"/>
+  `, { speedX: 26, opacity: 0.14 }),
+  mountMotif('#s11-bg-3', 'm-sc11-3', 320, 320, `
+    <rect x="52" y="54" width="52" height="76" rx="4" fill="none" stroke="var(--ink)" stroke-width="6"/>
+    <circle cx="92" cy="94" r="4" fill="var(--ink)"/>
+    <rect x="202" y="196" width="68" height="58" rx="6" fill="none" stroke="var(--ink)" stroke-width="6"/>
+    <line x1="202" y1="216" x2="270" y2="216" stroke="var(--ink)" stroke-width="5"/>
+  `, { speedX: -26, opacity: 0.13 }),
+  mountMotif('#s11-bg-4', 'm-sc11-4', 320, 320, `
+    <path d="M56 76 H148 A8 8 0 0 1 156 84 V128 A8 8 0 0 1 148 136 H94 L72 156 V136 H56 A8 8 0 0 1 48 128 V84 A8 8 0 0 1 56 76 Z" fill="none" stroke="var(--ink)" stroke-width="6"/>
+    <circle cx="84" cy="106" r="4" fill="var(--ink)"/><circle cx="102" cy="106" r="4" fill="var(--ink)"/><circle cx="120" cy="106" r="4" fill="var(--ink)"/>
+  `, { speedX: 24, opacity: 0.13 })
+];
 // Bunting segitiga warna token untuk ACI Family Festival
 const buntingColors = ['--yellow', '--coral', '--green', '--pink', '--blue', '--paper'];
 let buntingHtml = `<path fill="none" stroke="var(--ink)" stroke-width="8" d="M0 18 Q490 56 980 22 T1960 18"/>`;
@@ -2049,20 +2161,45 @@ function ringWipe(tlRef, atCut, colorVar) {
   tlRef.set('#ring-wipe', { visibility: 'hidden' }, atCut + half + 0.02);
 }
 
+function applyMotifDrift(m, localT) {
+  if (!m) return;
+  const dx = m.speedX ? ((localT * m.speedX) % m.tileW + m.tileW) % m.tileW : 0;
+  const dy = m.speedY ? ((localT * m.speedY) % m.tileH + m.tileH) % m.tileH : 0;
+  m.el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+}
+
 function renderAmbient(t) {
   const sIdx = updateActiveScenes(t);
-  const s2Start = snapRanges[1][0];
-  const s2Local = t - s2Start;
-  const effectiveS2 = s2Local < 4.65 ? s2Local : (s2Local <= 6.65 ? 4.65 : s2Local - 2.0);
-  const rows = patByScene[sIdx] || [];
-  const localT = sIdx === 1 ? Math.max(0, effectiveS2) : Math.max(0, t - snapRanges[sIdx][0]);
-  for (let i = 0; i < rows.length; i++) {
-    const dir = i % 2 === 0 ? -1 : 1;
-    const base = i % 2 === 0 ? -60 : -520;
-    // Scene 5 (sIdx === 4): dots/pattern latar WAJIB diam; scene lain drift sangat pelan (1 siklus 24 dtk)
-    const drift = sIdx === 4 ? 0 : Math.sin((localT / 24) * Math.PI * 2) * 18;
-    rows[i].style.transform = `translateX(${(base + dir * drift).toFixed(1)}px)`;
+  const localT = Math.max(0, t - snapRanges[sIdx][0]);
+  if (sIdx === 0) {
+    const wrapX = (localT * 30) % 1480;
+    for (let i = 0; i < s1TextRows.length; i++) {
+      const dir = i % 2 === 0 ? -1 : 1;
+      const base = i % 2 === 0 ? -120 : -1480;
+      s1TextRows[i].style.transform = `translate3d(${(base + dir * wrapX).toFixed(1)}px, 0, 0)`;
+    }
+    return;
   }
+  if (sIdx === 4) {
+    applyMotifDrift(patByScene[4], localT);
+    const g1 = $('#s5-gear-1'), g2 = $('#s5-gear-2');
+    if (g1) g1.setAttribute('transform', `translate(990,850) rotate(${((localT * 10) % 360).toFixed(2)})`);
+    if (g2) g2.setAttribute('transform', `translate(1760,125) rotate(${((-localT * 8) % 360).toFixed(2)})`);
+    return;
+  }
+  if (sIdx === 9) {
+    applyMotifDrift(s10Motifs[0], Math.max(0, localT - 1.05));
+    applyMotifDrift(s10Motifs[1], Math.max(0, localT - 4.00));
+    return;
+  }
+  if (sIdx === 10) {
+    applyMotifDrift(s11Motifs[0], localT);
+    applyMotifDrift(s11Motifs[1], Math.max(0, localT - 4.00));
+    applyMotifDrift(s11Motifs[2], Math.max(0, localT - 8.00));
+    applyMotifDrift(s11Motifs[3], Math.max(0, localT - 12.00));
+    return;
+  }
+  applyMotifDrift(patByScene[sIdx], localT);
 }
 
 const tl = gsap.timeline({ paused: true });
