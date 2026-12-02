@@ -5,3 +5,5 @@ export-frames/
 *.mp4
 .DS_Store
 Thumbs.db
+fframes-pilot/target/
+fframes-pilot/out/*.mp4

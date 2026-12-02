@@ -7,6 +7,13 @@
       "sourceType": "github",
       "skillPath": "SKILL.md",
       "computedHash": "c83f81593fa6a25c8949b2ab95d8ef5c31da61e60a6d238902e6d1c8c8a2b8f4"
+    },
+    "fframes-video": {
+      "source": "fframes.studio",
+      "sourceUrl": "https://fframes.studio",
+      "sourceType": "well-known",
+      "computedHash": "b80cae3c6f889700eeb11dcefd32c7034de3238277ab4e7c652e3dabd20a4769",
+      "wellKnownDigest": "sha256:bdd500e5ba1126b8629ef07c332832cf95c66c1d9a07860c7a365bb2324deb40"
     }
   }
 }
